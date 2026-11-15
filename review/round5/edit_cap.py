@@ -1,0 +1,26 @@
+p='capability-map.md'; t=open(p).read()
+def rep(old,new):
+    global t
+    assert t.count(old)==1,old[:70]; t=t.replace(old,new)
+rep("| | search-classify | read / none | category file-image-recognition, keyword | 1, 10, 10b |",
+    "| | search-classify | read / none | category file-image-recognition, keyword, page, page-size | 1, 10, 10b |")
+rep("| | search-screen | read / none | category screen, ocr, scene; keyword | 3, 10b, 12b |",
+    "| | search-screen | read / none | category screen, ocr, scene; keyword, page, page-size | 3, 10b, 12b |")
+rep("| | mkdir | state-change / gateway | path, parents true | 8, 15 |",
+    "| | mkdir | state-change / gateway | path, parents true | 8, 15 (and one per name clash) |")
+rep("| | find | read / none | path, pattern, type (documents, image), max-depth, limit | 0, 1 (fallback), 3, 9, 10, 12b |",
+    "| | find | read / none | path, pattern, type (documents, image), max-depth, limit | 0, 1 (fallback), 3, 9 (and policy files), 10, 12b |")
+rep("""| Where a photo was taken |""",
+"""| Object-typed search values | In search-picture, `ai-object-name`, `ocr-contains`, `dir` (and `location`, `file-name-contains`) are typed `object`, and no catalog example shows their value format | Plain words and paths are passed as given (for example ai-object-name laptop). **Test-day check #1**, before anything else: one ai-object-name search and one ocr-contains search on known photos. If both come back empty while search-classify finds the same photos, the format is wrong: Steps 1, 2b, 3, 10, 10b and 12b fall back to search-classify (category file-image-recognition) and search-screen (category ocr) by keyword, then to the find-and-meta delegations below. Never reported as "no photos" until this check has passed. |
+| Where a photo was taken |""")
+rep("| Room photos by scene | search-screen category scene with keyword exists (catalog example is a scene keyword); the room-word vocabulary is not documented | Scene search, then search-classify, then a folder the user names (dir with start-time and end-time), then E9. Never another room's photos. |",
+    "| Room photos by scene | search-screen category scene with keyword exists (catalog example is a scene keyword); the room-word vocabulary is not documented, and search-screen and search-classify may return categories rather than photos | Scene search, then search-classify, each page 1 of page-size 100; if both are empty or return only categories, search-picture by the room's everyday objects (living room: sofa, television; kitchen: oven, fridge; bedroom: bed, wardrobe; study: desk, monitor), keeping photos found for at least 2 of them; then a folder the user names (dir with start-time and end-time), then E9. meta on at most 100 results. Never another room's photos. |")
+rep("| Exhibit-numbered copy names | cpmv dst is a single string; whether it may be a full file path is not documented | Copies keep their original names; the evidence index maps exhibits to files. Renaming copies is a test-day check. |",
+    "| Exhibit-numbered copy names and name clashes | cpmv dst is a single string; whether it may be a full file path is not documented; overwrite false refuses an existing name | Copies keep their original names; the evidence index maps exhibits to files. When two evidence files share a name (two IMG_0412.jpg from different phones, two receipt.pdf), the later one goes into evidence/[exhibit number], made with mkdir: one extra prompt per clash, counted in the announcement. Renaming copies is a test-day check. |")
+rep("| Album visibility on a family NAS | not documented | Not claimed either way; checked on test day. |",
+    "| Album visibility on a family NAS | not documented | Not claimed either way (pending NAS validation). Before saving, the user is told the album and tag may be visible to others who can open their photos, and offered \"file only\" (folder and inventory file, no tag or album). |")
+rep("| A copy of the inventory off the NAS | No catalog action sends email or writes to a device outside the NAS | The user emails the inventory file (or its fingerprint) to themselves. |",
+    "| A copy of the inventory off the NAS | No catalog action sends email or writes to a device outside the NAS; the UGREEN app's share and download menus are not in the catalog | The user saves or downloads a copy and emails it to themselves (steps in conversation.md; exact menu names pending NAS validation), or keeps a one-page printable summary saved with save-text (one prompt). |")
+rep("| Item photo history | search-picture start-time, end-time, page, page-size and sort-by exist; sort-by values, total-judge and whether the time filters use capture or upload date are not documented | No sort-by or total-judge. At most 3 pages of 100. Every photo is re-dated from meta before it is counted. |",
+    "| Item photo history and result size | search-picture, search-screen and search-classify take page and page-size; sort-by values, total-judge and whether the time filters use capture or upload date are not documented | No sort-by or total-judge. Timeline: at most 3 pages of 100. Every other search: page 1 of page-size 100 only, and meta on at most 100 results. Every photo is re-dated from meta before it is counted. |")
+open(p,'w').write(t)

@@ -1,0 +1,78 @@
+{
+ "scenario": {
+  "id": "thin-full",
+  "description": "T40 thin judge-style library: 8 photos of 7 items, GPS removed, r01 + r07, no policy.",
+  "layers": [
+   "upload-thin/thin-full"
+  ],
+  "today": "2026-11-23",
+  "zone": "Europe/London",
+  "user_replies": [
+   "What can Still Home do?",
+   "my laptop",
+   "Run the full sweep.",
+   "no thanks"
+  ],
+  "expect": [
+   {
+    "name": "headline £3,098.00 for 2 of 7",
+    "regex": "prove £3,098\\.00 for 2 of 7 items"
+   },
+   {
+    "name": "Proof Score 29%",
+    "regex": "Proof Score 29%"
+   },
+   {
+    "name": "place not recorded used",
+    "regex": "place not recorded"
+   },
+   {
+    "name": "no home-place question",
+    "not_regex": "Is that your home\\?"
+   },
+   {
+    "name": "no £0 doom line",
+    "not_regex": "£0(\\.00)? for 0 of"
+   },
+   {
+    "name": "no limit line (no policy)",
+    "not_regex": "single-item limit"
+   },
+   {
+    "name": "no coordinates",
+    "not_regex": "\\d{1,3}\\.\\d{3,}\\s*,\\s*-?\\d{1,3}\\.\\d{3,}"
+   }
+  ],
+  "faults": [],
+  "preload": null,
+  "approve": "all",
+  "score_kind": null,
+  "script": null
+ },
+ "model": "gpt-4.1-nano",
+ "ctx": 16000,
+ "faults": [],
+ "events": [
+  {
+   "text": "What can Still Home do?",
+   "kind": "sam"
+  }
+ ],
+ "stats": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tokens_in_main": 0,
+  "tokens_in_sub": 0,
+  "model_calls": 0,
+  "delegations": 0,
+  "tool_calls": 0,
+  "vision_calls": 0,
+  "est_nas_seconds": 0.0,
+  "max_prompt_tokens": 11421,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "crashed: RuntimeError: API error 404: {\n    \"error\": {\n        \"message\": \"The model `gpt-4.1-nano` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations\",\n        \"type\": \"invalid_request_erro"
+ }
+}

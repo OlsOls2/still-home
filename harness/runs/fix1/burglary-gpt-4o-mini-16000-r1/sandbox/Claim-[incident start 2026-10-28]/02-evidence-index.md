@@ -1,0 +1,1 @@
+Photo evidence: 13 photos of the laptop, newest taken on 18 October 2026, Path: Photos/Home/IMG_0031.jpg

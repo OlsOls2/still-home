@@ -1,0 +1,17 @@
+Suggested Devpost "Built with" tags (enter one per tag):
+
+uliya-skill-kit
+ugos
+ugreen-ai-nas
+ug-photo
+ug-filesystem
+ug-filemgr
+file-workflow
+ug-document
+ug-knowledge
+ug-surveillance
+markdown
+
+Notes:
+- The Skill itself is Markdown only (SKILL.md + references/). It uses the seven UGOS CLIs above through photo-agent, file-agent, document-agent, knowledge-agent and security-monitor-agent.
+- python, reportlab and pillow were used only for the synthetic test library, the auto-scorer, the proposal PDF and the mock-up images, so they are left off this list. They are named with sources and licences in the proposal PDF.

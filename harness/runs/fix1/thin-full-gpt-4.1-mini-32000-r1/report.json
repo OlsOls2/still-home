@@ -1,0 +1,100 @@
+{
+ "scenario": "thin-full",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £3,098.00 for 2 of 7",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 29%",
+   "pass": false
+  },
+  {
+   "name": "place not recorded used",
+   "pass": true
+  },
+  {
+   "name": "no home-place question",
+   "pass": true
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  },
+  {
+   "name": "no limit line (no policy)",
+   "pass": false
+  },
+  {
+   "name": "no coordinates",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [
+  "--target file-agent --instruction 'Resolve the user home folder with get-user-dir and return its path. Use ls on HomeInventory, HomeInventory/Claims and Still H"
+ ],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [],
+ "user_turns": 11,
+ "skill_cap_breaches": [
+  "photo-agent: 37 calls (on \"Run health for the photo domain and report indexing status. Search for pho...)"
+ ],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 0,
+  "denied": 0,
+  "save_prompts": 0,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 637450,
+  "tokens_out": 10979,
+  "tokens_in_main": 287178,
+  "tokens_in_sub": 350272,
+  "tokens_in_user": 11981,
+  "tokens_out_user": 87,
+  "model_calls": 75,
+  "delegations": 13,
+  "tool_calls": 100,
+  "vision_calls": 16,
+  "est_nas_seconds": 239.5,
+  "max_prompt_tokens": 20147,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.2744
+ },
+ "score_py": [],
+ "pass": false
+}

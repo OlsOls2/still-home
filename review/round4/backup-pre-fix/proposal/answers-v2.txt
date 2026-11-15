@@ -1,0 +1,50 @@
+Home Inventory Claim Pack: Round 1 proposal answers (Skill v2.1.0, 4 November 2026)
+
+Header line: Prove what you owned, what it cost and that it was still at home, from your own photos.
+Tiles (Synthetic data): £4,598 over the single-item limit, not specified; 11 of 12 months the red bike was seen at home; +2 items Room Recall found you never listed; 7 of 7 files unchanged since the inventory
+
+1. One sentence: what does the Skill do?
+It turns photos and receipts already on your NAS into a fingerprinted home inventory and, after a burglary, flood or fire, an insurer-ready claim pack.
+
+2. Who is the target user and problem?
+Insured households. After a break-in, the insurer asks: can you prove you owned it, and what did it cost? Most of us took that proof years ago in photos and receipts. Nobody can find it that morning.
+
+3. What is your proposed solution?
+Inventory mode matches valuables in photos to receipts or statement lines, keeps ownership and value proof apart, quotes policy limits and fingerprints every proof file. Incident mode re-checks those fingerprints and builds a theft or damage pack.
+
+4. What is the core user flow?
+You: "Make a list of my valuables for insurance."
+Skill: "You could prove £12,584.92 for 10 of 12 items. Laptop and camera: over your £1,500 limit, not specified."
+You: "We were burgled last night: laptop, wristwatch, console."
+Skill: "18:00 to 08:00? Slim pack: 7 files, 12 approvals, all unchanged since inventory. £6,458.99."
+
+5. What substantive difference does it offer compared with existing tools or conventional AI?
+Proof it was still at home, not just bought: each item gets a 12-month strip of at-home photos (positions never saved). After a fire, Room Recall spots unlisted items in a year of everyday room photos; only ticked items are added. UK single-item and valuables limits are checked before a loss and at each renewal (Renewal Watch). Inventory apps need typing; chat AIs can’t see your files.
+
+6. Which UGREEN AI NAS capabilities are used, and at which step?
+Agent (CLI) | Steps | Actions
+photo-agent (ug-photo) | 1–2b find, at home; 3 receipts; 8 albums; 10b Room Recall | search-classify, search-picture, search-screen, meta, vision-vlm, vision-ocr, create-album, create-album-condition
+document-agent (ug-document) | 4–5b value, policy, renewal; 14 letter | extract, qa, reconcile, writing
+file-agent (ug-filesystem, ug-filemgr) | 7, 11 baseline; 8 tag; 15 copies | sha256sum, tag-add-file, mkdir, cpmv
+knowledge-agent (ug-knowledge) | 8, 15 save | save-text
+security-monitor-agent (ug-surveillance) | 12a cameras | cameras, event-timeline, event-evidence
+
+7. What was your technical approach?
+Pure-orchestration SKILL.md (Uliya standard) delegating to five registered experts with real values from the previous step. Each write announces its approval count; files are copied, never moved. A run budget caps model calls. No face recognition.
+
+8. What is the current development status?
+Implemented: SKILL.md v2.1.0, twelve references. Checker: 0 errors, 0 warnings. 33 catalog actions verified. Scorer: perfect fixtures pass all 112 checks; all 11 flawed fixtures caught.
+Not yet implemented: no NAS run yet. Out of scope: replacement-cost lookup, mailbox import.
+Pending NAS validation: OCR, photo place data, Room Recall vision, smart-album updates, approval counts, snapshot export.
+
+9. What is your final validation plan?
+- Core 1, inventory: ≥10/12 items; ≥8/10 receipts, one only by text; Proof Score 83%; 30 fingerprints.
+- Core 2, burglary: 7 files, 12 approvals announced; all unchanged since inventory; letter £6,458.99.
+- Edge, Room Recall: unlisted soundbar and stand mixer found in 4 photos; none added before a tick.
+
+10. Are there any known limitations?
+Depends on photo quality and indexing. Unphotographed items can’t be found; emailed receipts must be saved first. Purchase prices only. If the NAS itself is stolen or burnt, only your off-site copy survives.
+
+Figure 1 text: On your NAS photos, receipts, policy, cameras Inventory mode match, seen at home, limits You check Home Inventory + proof baseline after a loss Incident mode Room Recall, re-verify You approve Claim Pack letter, E01… evidence index
+
+Word count of the ten substantive responses: 454 whitespace-separated; 493 strict (limit 500).

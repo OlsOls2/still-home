@@ -1,0 +1,16 @@
+Devpost gallery captions for Still Home: Room Recall and Claim Proof on your NAS (Skill v3.0.0, 7 Nov 2026). Every image is an illustrative mock-up on synthetic data (persona "Sam"), not a NAS screenshot. File names match the final images in this folder (checked 7 Nov 2026: every number in each caption appears in its image).
+
+thumbnail.png
+If your home burned tonight, what could you prove? Still Home answers from the photos and receipts on your NAS. Synthetic data.
+
+gallery-1-tonight-check.png
+Tonight Check, day one: Sam could prove £12,584.92 for 10 of 12 items, plus 3 things to do this weekend. Synthetic data.
+
+gallery-2-room-recall.png
+Room Recall after a fire, room by room: 3 items on Sam's list, 2 never listed (soundbar, stand mixer), 1 unsure. No inventory needed. Synthetic data.
+
+gallery-3-burglary-fast-lane.png
+Burglary: 4 replies and 4 save prompts (5 if the letter draft asks) make a Quick pack for £6,458.99, with all 7 files unchanged since the inventory. Synthetic data.
+
+gallery-4-seen-at-home-renewal.png
+Laptop seen at home 11 of 12 months. The new policy from 2026-02-01 cut the single-item limit from £2,500 to £1,500, so the laptop and camera are now over; the wristwatch is already specified. Next renewal 2027-02-01. Synthetic data.

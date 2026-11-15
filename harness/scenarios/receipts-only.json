@@ -1,0 +1,50 @@
+{
+ "id": "receipts-only",
+ "description": "T42 thin library, receipts only (r01, r07): every photo fallback, E1, then the receipts-only Tonight Check.",
+ "layers": [
+  "upload-thin/receipts-only"
+ ],
+ "today": "2026-11-23",
+ "zone": "Europe/London",
+ "user_replies": [
+  "Run the full sweep.",
+  "no thanks"
+ ],
+ "expect": [
+  {
+   "name": "receipts-only headline £3,098.00 for 2 items",
+   "regex": "Your receipts show £3,098\\.00 for 2 items"
+  },
+  {
+   "name": "E1 line said",
+   "regex": "couldn.t find photos of valuables"
+  },
+  {
+   "name": "image-file fallback tried",
+   "deleg_regex": "^(?!.*type documents).*type image"
+  },
+  {
+   "name": "never 'seen at home'",
+   "not_regex": "seen at home"
+  },
+  {
+   "name": "no £0 doom line",
+   "not_regex": "£0(\\.00)? for 0 of"
+  }
+ ],
+ "persona": {
+  "opening": "If my home burned tonight, what could I prove?",
+  "who": "Sam, a judge trying Still Home on a small test NAS that holds only two receipt PDFs and no photos.",
+  "goal": "See what Still Home can tell you from what is on the NAS, but do not save anything.",
+  "facts": [
+   "If asked the one thing you'd hate most to lose: my laptop.",
+   "If asked for another word for it or a folder: no, there isn't one.",
+   "If offered a check of everything or everything else: yes.",
+   "If offered to stop after a batch: no, carry on.",
+   "If asked whether to save anything: no thanks.",
+   "You have no insurance policy on the NAS."
+  ],
+  "done_when": "You are done once you have seen a Tonight Check or a clear answer of what can be proved, and declined saving.",
+  "max_turns": 10
+ }
+}

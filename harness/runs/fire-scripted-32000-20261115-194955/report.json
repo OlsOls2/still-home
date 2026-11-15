@@ -1,0 +1,88 @@
+{
+ "scenario": "fire",
+ "model": "scripted",
+ "ctx": 32000,
+ "faults": [],
+ "end": "user replies exhausted",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "2 you never listed",
+   "pass": true
+  },
+  {
+   "name": "Soundbar and Stand mixer found",
+   "pass": true
+  },
+  {
+   "name": "nothing added without a tick",
+   "pass": true
+  },
+  {
+   "name": "no writes",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 0,
+  "denied": 0,
+  "save_prompts": 0,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 51679,
+  "tokens_out": 764,
+  "tokens_in_main": 46817,
+  "tokens_in_sub": 4862,
+  "model_calls": 11,
+  "delegations": 1,
+  "tool_calls": 6,
+  "vision_calls": 4,
+  "est_nas_seconds": 49.0,
+  "max_prompt_tokens": 11930,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "user replies exhausted",
+  "est_cost_usd": 0.0
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/fire-scripted-32000-20261115-194955/transcript.md --kind walkthrough",
+   "passed": 10,
+   "checks": 10,
+   "exit": 0,
+   "fails": [],
+   "error": ""
+  }
+ ],
+ "pass": true
+}

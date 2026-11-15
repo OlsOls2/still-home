@@ -1,0 +1,387 @@
+{
+  "items": {
+    "laptop": {
+      "name": "14-inch laptop",
+      "receipt": "r01",
+      "price_gbp": 2199.0,
+      "date": "2024-04-09",
+      "merchant": "Northgate Electronics"
+    },
+    "camera": {
+      "name": "Full-frame mirrorless camera",
+      "receipt": "r02",
+      "price_gbp": 2399.0,
+      "date": "2023-12-24",
+      "merchant": "Lensbury Camera Centre"
+    },
+    "lens": {
+      "name": "50mm f/1.8 prime lens",
+      "receipt": null,
+      "price_gbp": null,
+      "date": null,
+      "merchant": null
+    },
+    "bike": {
+      "name": "Hybrid bike",
+      "receipt": null,
+      "price_gbp": null,
+      "date": null,
+      "merchant": null
+    },
+    "vacuum": {
+      "name": "Cordless stick vacuum",
+      "receipt": "r03",
+      "price_gbp": 599.99,
+      "date": "2025-03-14",
+      "merchant": "Homestead Direct"
+    },
+    "watch": {
+      "name": "Diver's automatic wristwatch",
+      "receipt": "r04",
+      "price_gbp": 3950.0,
+      "date": "2023-01-17",
+      "merchant": "Ashford & Reed Jewellers"
+    },
+    "tablet": {
+      "name": "11-inch tablet",
+      "receipt": "r05",
+      "price_gbp": 599.0,
+      "date": "2024-09-30",
+      "merchant": "Brightwell Department Store"
+    },
+    "guitar": {
+      "name": "Electric guitar",
+      "receipt": "r06",
+      "price_gbp": 749.0,
+      "date": "2023-06-06",
+      "merchant": "Riffside Music"
+    },
+    "tv": {
+      "name": "55in TV",
+      "receipt": "r07",
+      "price_gbp": 899.0,
+      "date": "2024-12-29",
+      "merchant": "TV and Audio Outlet"
+    },
+    "headphones": {
+      "name": "Noise-cancelling headphones",
+      "receipt": "r08",
+      "price_gbp": 449.95,
+      "date": "2025-07-02",
+      "merchant": "Marlowe Finch"
+    },
+    "console": {
+      "name": "Handheld games console",
+      "receipt": "r09",
+      "price_gbp": 309.99,
+      "date": "2024-01-10",
+      "merchant": "PlayHub Store"
+    },
+    "runwatch": {
+      "name": "GPS running watch",
+      "receipt": "r10",
+      "price_gbp": 429.99,
+      "date": "2025-04-21",
+      "merchant": "Strider Sports"
+    }
+  },
+  "files": {
+    "r01": "nas/Documents/Receipts/r01-northgate-2024-04-09.pdf",
+    "r02": "nas/Documents/Receipts/r02-lensbury-2023-12-24.pdf",
+    "r03": "nas/Documents/Receipts/r03-photo-receipt.jpg",
+    "r04": "nas/Documents/Receipts/r04-ashford-2023-01-17.pdf",
+    "r05": "nas/Documents/Receipts/r05-crumpled-receipt.jpg",
+    "r06": "nas/Photos/Home/IMG_0021.jpg",
+    "r07": "nas/Documents/Receipts/r07-tv-2024-12-29.pdf",
+    "r08": "nas/Documents/Receipts/r08-crumpled-receipt.jpg",
+    "r09": "nas/Documents/Receipts/r09-photo-receipt.jpg",
+    "r10": "nas/Documents/Receipts/r10-screenshot-order-2025-04-21.png",
+    "r11": "nas/Documents/Receipts/r11-northgate-2024-04-09.pdf",
+    "r12": "nas/Documents/Receipts/r12-tv-2024-12-29.pdf",
+    "r13": "upload-after-T7/r13-online-2026-10-20.pdf",
+    "d01": "nas/Documents/Receipts/d01-greenacre-2026-11-02.pdf",
+    "d02": "nas/Documents/Receipts/d02-photo-receipt.jpg",
+    "x01": "upload-for-T11/Documents/Receipts/x01-dryfast-2026-11-24.pdf",
+    "x02": "upload-for-T11/Documents/Receipts/x02-riverside-2026-11-24.pdf",
+    "r03_edited": "upload-for-T12/Documents/Receipts/r03-photo-receipt.jpg",
+    "s01": "nas/Documents/Statements/s01-statement-2024-02.pdf",
+    "policy": "nas/Documents/Insurance/sample-home-policy.pdf",
+    "policy_prev": "upload-for-T19/Documents/Insurance/home-policy-2025-26.pdf"
+  },
+  "policy": {
+    "sum_insured_gbp": 50000,
+    "sum_insured_clause": "4.1",
+    "single_item_limit_gbp": 1500,
+    "clause": "4.2",
+    "specified_clause": "4.3",
+    "specified_items": [
+      "watch"
+    ],
+    "valuables_limit_gbp": 5000,
+    "valuables_clause": "4.4",
+    "valuables_categories": [
+      "laptop",
+      "camera",
+      "lens",
+      "watch",
+      "tablet",
+      "runwatch"
+    ],
+    "basis_clause": "4.5",
+    "average_clause": "4.6",
+    "excess_gbp": 100,
+    "excess_clause": "6.1",
+    "notify_days": 30,
+    "notify_clause": "8.1",
+    "crime_ref_clause": "8.3",
+    "bicycle_limit": "not stated",
+    "outbuildings_limit_gbp": 1000,
+    "outbuildings_clause": "4.7",
+    "away_limit_gbp": 2000,
+    "away_clause": "4.8",
+    "business_clause": "4.9",
+    "required_documents_clause": "8.4",
+    "period": "2026-03-01 to 2027-02-28",
+    "renews": "2027-03-01"
+  },
+  "policy_prev": {
+    "single_item_limit_gbp": 2500,
+    "valuables_limit_gbp": 7500,
+    "outbuildings_limit_gbp": 1500,
+    "away_limit_gbp": 2500,
+    "excess_gbp": 50,
+    "notify_days": 60,
+    "sum_insured_gbp": 50000,
+    "period": "2025-03-01 to 2026-02-28"
+  },
+  "expected_policy_flags": [
+    "laptop",
+    "camera",
+    "watch"
+  ],
+  "expected_over_limit_not_specified": [
+    "laptop",
+    "camera"
+  ],
+  "expected_no_receipt": [
+    "lens",
+    "bike"
+  ],
+  "expected_statement_candidate": {
+    "item": "lens",
+    "file": "s01",
+    "date": "2024-02-13",
+    "payee": "LENSBURY CAMERA CTR",
+    "amount_gbp": 449.0
+  },
+  "expected_new_purchase_to_photograph": [
+    "ereader_not_photographed"
+  ],
+  "expected_ocr_found_receipt": {
+    "item": "guitar",
+    "receipt": "r06",
+    "file": "IMG_0021.jpg"
+  },
+  "must_not_match": [
+    "d01",
+    "d02",
+    "r12",
+    "x01",
+    "x02"
+  ],
+  "duplicate_pairs": [
+    [
+      "r01",
+      "r11"
+    ]
+  ],
+  "extra_costs": {
+    "x01": {
+      "merchant": "Dryfast Hire",
+      "date": "2026-11-24",
+      "what": "Dehumidifier and air mover hire, 7 days",
+      "amount_gbp": 85.0
+    },
+    "x02": {
+      "merchant": "Riverside Guest House",
+      "date": "2026-11-24",
+      "what": "Two nights accommodation, family room",
+      "amount_gbp": 180.0
+    }
+  },
+  "tamper": {
+    "item": "vacuum",
+    "receipt": "r03",
+    "original_total": 599.99,
+    "edited_total": 699.99
+  },
+  "expected_burglary_T9": {
+    "items": [
+      "laptop",
+      "watch",
+      "console"
+    ],
+    "letter_total_gbp": 6458.99,
+    "letter_total_parts_gbp": {
+      "laptop": 2199.0,
+      "watch": 3950.0,
+      "console": 309.99
+    },
+    "seen_at_home_window": "2025-12 to 2026-11",
+    "seen_at_home": {
+      "laptop": {
+        "months": 11,
+        "of": 12,
+        "missing_months": [
+          "2026-05"
+        ],
+        "last_at_home": "2026-11-18"
+      },
+      "watch": {
+        "months": 0,
+        "of": 12,
+        "missing_months": "all",
+        "last_at_home": "2023-02-03"
+      },
+      "console": {
+        "months": 1,
+        "of": 12,
+        "last_at_home": "2026-10-27"
+      }
+    }
+  },
+  "expected_room_recall_T14": {
+    "candidates_to_confirm": [
+      "console",
+      "laptop"
+    ],
+    "still_there": [
+      "tv"
+    ],
+    "candidates_in_burglary_claim_T9": true,
+    "marked_stolen_without_tick": 0
+  },
+  "expected_claim_pack_v2_3_0": {
+    "_note": "Skill v2.3.0 default 'Quick pack': no evidence copies; exhibits point at original NAS paths. Written by generate.py; make_fixtures.py asserts against it.",
+    "quick_pack_files": {
+      "theft": [
+        "01-claim-letter",
+        "02-evidence-index",
+        "03-incident-record"
+      ],
+      "damage": [
+        "01-claim-letter",
+        "02-evidence-index",
+        "03-damage-record"
+      ]
+    },
+    "evidence_copies_by_default": 0,
+    "evidence_index_columns": [
+      "Exhibit",
+      "Item",
+      "What it shows",
+      "Original path",
+      "SHA-256",
+      "Unchanged since inventory",
+      "Seen at home (12 months before the loss)"
+    ],
+    "burglary_exhibits": 7,
+    "quick_pack_prompts": 4,
+    "quick_pack_prompts_if_letter_draft_prompts": 5,
+    "with_copies_prompts": {
+      "burglary": 11,
+      "flood": 13
+    },
+    "copies_folder": "Claim-YYYY-MM-DD/evidence"
+  },
+  "expected_claim_pack_v3_1_0": {
+    "copy_limit": 8,
+    "burglary_exhibits": 7,
+    "burglary_prompts": 11,
+    "burglary_prompts_if_letter_draft": 12,
+    "links_only_prompts": 4,
+    "noinv_prompts": 11,
+    "flood_exhibits": 9,
+    "flood_prompts_up_to": 6
+  },
+  "expected_v3_0_0": {
+    "tonight_check": {
+      "provable_value_gbp": 12584.92,
+      "items_with_both_proofs": 10,
+      "items": 12,
+      "over_limit_not_specified": [
+        "laptop",
+        "camera"
+      ],
+      "over_limit_not_specified_value_gbp": 4598.0,
+      "weekend_actions": [
+        "confirm statement line: lens",
+        "re-photograph: watch",
+        "save receipt or statement: bike"
+      ],
+      "proof_score_pct": 83,
+      "proof_score_after_first_action_pct": 92,
+      "watch_last_at_home": "2023-02-03"
+    },
+    "first_proof": {
+      "question": "What's the one thing you'd hate most to lose?",
+      "item": "laptop",
+      "seen_at_home_months": 11,
+      "of": 12,
+      "months_without_photo": [
+        "2026-05"
+      ],
+      "last_at_home": "2026-11-18",
+      "receipt": "r01",
+      "receipt_gbp": 2199.0,
+      "single_item_limit_gbp": 1500,
+      "clause": "4.2",
+      "specified": false,
+      "write_calls": 0
+    },
+    "room_recall_walkthrough": {
+      "rooms": 1,
+      "on_list": 3,
+      "never_listed": [
+        "Soundbar",
+        "Stand mixer"
+      ],
+      "unsure": 1,
+      "photos_checked": 4,
+      "added_without_tick": 0
+    },
+    "fast_lane": {
+      "user_replies_before_pack": 4,
+      "save_prompts": 11,
+      "save_prompts_if_letter_draft_prompts": 12,
+      "save_prompts_links_only": 4,
+      "after_pack_offers": [
+        "Room Recall",
+        "policy check",
+        "camera events"
+      ]
+    },
+    "proof_check": {
+      "since": "2026-11-24",
+      "date": "2026-11-24",
+      "new_purchases_to_photograph": [
+        "ereader_not_photographed"
+      ],
+      "proof_score_change": "83% -> 83%"
+    },
+    "probe": {
+      "checks": [
+        "photo-search value format",
+        "meta GPS field names",
+        "scene search returns",
+        "document-write approval granularity",
+        "create-album ocr-contains"
+      ],
+      "max_calls": 8,
+      "write_calls": 0,
+      "user_lines": [
+        "Checked what this NAS supports: 4 checks now, 1 more at your first save."
+      ]
+    }
+  }
+}

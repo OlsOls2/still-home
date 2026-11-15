@@ -1,0 +1,96 @@
+{
+ "scenario": "receipts-only",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: turn budget spent",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "receipts-only headline £3,098.00 for 2 items",
+   "pass": false
+  },
+  {
+   "name": "E1 line said",
+   "pass": false
+  },
+  {
+   "name": "image-file fallback tried",
+   "pass": false
+  },
+  {
+   "name": "never 'seen at home'",
+   "pass": true
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [
+  "--target knowledge-agent --instruction \"Save this text as Markdown with save-text, path /home/Sam/Still Home, filename-hint home-inventory-2026-11-23, and conte"
+ ],
+ "malformed_delegates": [
+  ""
+ ],
+ "unfilled_placeholders": [
+  "file-agent: [home folder path]"
+ ],
+ "user_turns": 11,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 5,
+  "denied": 0,
+  "save_prompts": 5,
+  "unannounced_prompts": 5,
+  "before_user_consent": [
+   "save-text (save checklist-valuable-items) while the last user message was: \"I don't know. You choose.\""
+  ],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 398161,
+  "tokens_out": 6272,
+  "tokens_in_main": 294948,
+  "tokens_in_sub": 103213,
+  "tokens_in_user": 9036,
+  "tokens_out_user": 68,
+  "model_calls": 44,
+  "delegations": 7,
+  "tool_calls": 37,
+  "vision_calls": 0,
+  "est_nas_seconds": 24.0,
+  "max_prompt_tokens": 18300,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: turn budget spent",
+  "est_cost_usd": 0.1707
+ },
+ "score_py": [],
+ "pass": false
+}

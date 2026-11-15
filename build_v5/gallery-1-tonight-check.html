@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces.ttf');font-weight:100 900;}
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces-Italic.ttf');font-weight:100 900;font-style:italic;}
+@font-face{font-family:'Inter';src:url('file:///workspace/work/ugreen/fonts/Inter.ttf');font-weight:100 900;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Regular.ttf');font-weight:400;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Medium.ttf');font-weight:500;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-SemiBold.ttf');font-weight:600;}
+:root{
+ --paper:#F4EFE6; --oat:#EBE3D4; --card:#FBF8F2; --ink:#1C1B19; --ink2:#4E483F; --ink3:#5C564B;
+ --rule:#D8CEBC; --rule2:#E6DECF; --forest:#1F4D3A; --ftint:#DDE7DD; --mint:#BFD3C3;
+ --ochre:#7A4E0E; --ochreui:#A8701A; --otint:#F2E1BE; --brick:#9E3B26; --btint:#F3D8CD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1500px;height:1000px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:Inter;font-feature-settings:'tnum' 1,'cv11' 1;
+ -webkit-font-smoothing:antialiased;position:relative}
+body::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+.serif{font-family:Fraunces;font-variation-settings:'SOFT' 50,'WONK' 0,'opsz' 144;letter-spacing:-.01em}
+.mono{font-family:Plex}
+.kicker{font-family:Plex;font-weight:500;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 11px;border-radius:999px;
+ font:600 16px/1 Inter;letter-spacing:.005em;white-space:nowrap}
+.chip::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok{background:var(--ftint);color:var(--forest)}
+.warn{background:var(--otint);color:var(--ochre)}
+.bad{background:var(--btint);color:var(--brick)}
+.foot{position:absolute;left:72px;right:72px;bottom:24px;display:flex;justify-content:space-between;
+ font:400 15px Plex;color:var(--ink3);letter-spacing:.04em;border-top:1px solid var(--rule);padding-top:11px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;
+ box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,45,20,.06),0 12px 32px -12px rgba(60,45,20,.18)}
+.photo{background:url('file:///workspace/work/ugreen/img/src/photo-living-room.png');background-size:cover;border-radius:10px}
+.head{position:absolute;left:72px;top:50px;right:72px}
+.h1{font-family:Fraunces;font-variation-settings:'SOFT' 50,'opsz' 144;font-weight:420;font-size:48px;line-height:1.06;letter-spacing:-.015em;margin-top:12px}
+.cardtitle{font:600 15px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+/* chat */
+.win{position:absolute;overflow:hidden;padding:0}
+.wbar{display:flex;align-items:center;gap:12px;height:52px;padding:0 22px;border-bottom:1px solid var(--rule);background:#F7F2E9}
+.wbar .t{font:600 17px Inter} .wbar .s{font:400 15px Plex;color:var(--ink3)}
+.wbar .r{margin-left:auto;font:500 13px Plex;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.av{width:32px;height:32px;border-radius:9px;background:var(--forest);color:#F4EFE6;display:flex;align-items:center;justify-content:center;
+ font-family:Fraunces;font-style:italic;font-variation-settings:'opsz' 72;font-size:20px;flex:none}
+.ai{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
+.ai .bd{font:400 19px/1.42 Inter;color:var(--ink);flex:1;min-width:0}
+.you{display:flex;flex-direction:column;align-items:flex-end;margin-top:18px}
+.you .nm{font:500 13px Plex;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.you .b{background:var(--forest);color:#F7F2E9;font:500 19px/1.35 Inter;padding:11px 18px;border-radius:18px 18px 5px 18px;max-width:92%}
+.sys{font:400 15px Plex;color:var(--ink3);margin-top:4px;display:flex;align-items:center;gap:8px}
+.rc{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin-top:10px}
+.qb{display:inline-block;margin-top:14px;background:var(--forest);color:#F7F2E9;font:500 18px Inter;padding:9px 16px;border-radius:16px 16px 16px 5px}
+.lbl{font:600 13px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+
+    .col{position:absolute;top:52px;bottom:0;padding:4px 30px 20px}
+    .kv{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--rule2)}
+    .kv .k{font:400 18px Inter;color:var(--ink2)} .kv .v{font:600 19px Inter}
+    .act{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--rule2);font:400 18px/1.35 Inter}
+    .act .n{width:28px;height:28px;border-radius:50%;background:var(--forest);color:#F4EFE6;font:600 15px Inter;display:flex;align-items:center;justify-content:center}
+    .act .d{font:400 16px Plex;color:var(--ink2);margin-top:2px}
+    .step{font:600 13px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);background:var(--ftint);display:inline-block;padding:5px 10px;border-radius:6px;margin-top:16px}
+    </style></head><body>
+    <div class="head">
+      <div class="kicker">01 · Tonight Check · useful on day one</div>
+      <div class="h1">One question, a first proof, then what you could prove tonight</div>
+    </div>
+    <div class="card win" style="left:72px;top:182px;width:1356px;height:736px">
+      <div class='wbar'><div class='av'>s</div><span class='t'>NAS assistant</span><span class='s'>skill: Still Home</span><span class='r'>Illustrative mock-up · synthetic data</span></div>
+      <div class="col" style="left:0;width:640px"><div class='step'>1 · First proof, before any save</div><div class='sys' style='margin-top:14px'><i style='width:8px;height:8px;border-radius:50%;background:var(--forest)'></i>Checked what this NAS supports (5 checks).</div><div class='ai' style='margin-top:16px'><div class='av'>s</div><div class='bd'><b style='font-weight:600'>What’s the one thing you’d hate most to lose?</b></div></div><div class='you' style='margin-top:12px'><div class='nm'>Sam</div><div class='b'>My laptop</div></div><div class='ai' style='margin-top:18px'><div class='av'>s</div><div class='bd'>Found it. <b style='font-weight:600'>14-inch laptop</b>
+          <div class='rc'>
+            <div style='display:flex;justify-content:space-between;align-items:baseline'>
+              <span class='lbl'>Seen at home</span>
+              <span style='font:600 18px Plex;color:var(--forest)'>11 of 12 months</span></div>
+            <div style='margin-top:10px'><div style='display:flex;gap:7.9px'><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>N</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>D</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>J</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>F</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>M</div></div><div><div style='width:34px;height:34px;border-radius:8px;border:2.5px dashed var(--ochreui);background:rgba(168,112,26,.07);'></div><div style='font:500 13px Plex;color:var(--ochre);text-align:center;margin-top:6px'>A</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>M</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>J</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>J</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>A</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>S</div></div><div><div style='width:34px;height:34px;border-radius:8px;background:var(--forest);'></div><div style='font:500 13px Plex;color:var(--ink3);text-align:center;margin-top:6px'>O</div></div></div></div>
+            <div style='display:flex;justify-content:space-between;font:400 15px Plex;margin-top:8px'>
+              <span style='color:var(--ochre)'>April: no photo</span><span style='color:var(--forest)'>last at home 2026-10-18</span></div>
+            <div class='kv' style='margin-top:14px'><span class='k'>Receipt</span><span class='v'>£2,199.00</span></div>
+            <div class='kv' style='padding-bottom:0'><span class='k'>Limit</span><span class='chip warn'>Over £1,500 limit</span></div>
+            <div style='font:400 16px/1.35 Inter;color:var(--ink2);margin-top:8px'>Single-item limit, clause 4.2. Not specified on your policy.</div>
+          </div>
+          <div style='margin-top:14px'>Nothing is saved. Check everything else the same way?</div></div></div></div>
+      <div style="position:absolute;left:660px;top:72px;bottom:24px;border-left:1px dashed var(--rule)"></div>
+      <div class="col" style="left:676px;width:680px"><div class='step'>2 · Tonight Check, after the sweep</div><div class='you' style='margin-top:4px'><div class='nm'>Sam</div><div class='b'>Yes, check everything</div></div><div class='ai' style='margin-top:4px'><div class='av'>s</div><div class='bd'><div class='rc' style='margin-top:0;background:var(--card);padding:18px 20px'>
+            <div style='font:400 18px Inter;color:var(--ink2)'>If your home burned tonight, you could prove</div>
+            <div style='display:flex;align-items:baseline;gap:16px;margin-top:4px'>
+              <span class='serif' style='font-size:62px;font-weight:460;color:var(--forest);line-height:1.05'>£12,584.92</span>
+              <span style='font:600 20px Inter'>for 10 of 12 items</span></div>
+            <div style='display:flex;align-items:center;gap:12px;background:var(--otint);border-radius:9px;padding:10px 14px;margin-top:10px'>
+              <span style='font:600 18px Inter;color:var(--ochre)'>2 items over your single-item limit, not specified</span>
+              <span style='margin-left:auto;font:700 20px Inter;color:var(--ochre)'>£4,598</span></div>
+            <div style='font:400 16px Inter;color:var(--ink2);margin-top:6px;padding-left:14px'>Your wristwatch is over it too, but already specified on your policy.</div>
+            <div style='font:600 18px Inter;margin:16px 0 4px'>3 things to do this weekend</div>
+            <div class='act'><span class='n'>1</span><div>Confirm the statement line for the 50mm f/1.8 prime lens<div class='d'>Proof Score 83% → 92%</div></div></div>
+            <div class='act'><span class='n'>2</span><div>Re-photograph the Diver’s automatic wristwatch<div class='d'>last photo at home 2023-01-03</div></div></div>
+            <div class='act'><span class='n'>3</span><div>Save a receipt or statement for the Hybrid bike<div class='d'>no value proof yet</div></div></div>
+            <div style='display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid var(--ink);margin-top:6px;padding-top:12px'>
+              <span class='lbl' style='color:var(--forest)'>Proof Score</span>
+              <span class='serif' style='font-size:40px;font-weight:480;color:var(--forest);line-height:1'>83%</span></div>
+          </div></div></div></div>
+    </div>
+    <div class="foot"><span>Illustrative mock-up · synthetic data · not a NAS screenshot · persona “Sam”</span><span>Still Home · 01 / 04</span></div>
+    </body></html>

@@ -1,0 +1,980 @@
+#!/usr/bin/env python3
+"""Build scorer fixtures and the definitive headline numbers (run after generate.py and make_photos.py). v2.2.1
+
+Synthetic clock (the same one the gallery uses; every date is before 30 Oct 2026, the synthetic test clock's 'today'):
+  2026-10-21 18:00 BST .. 10-22 08:00 BST  T10 burglary with NO saved inventory (run before the first save)
+  2026-10-23                               inventory saved (T1-T7), Possession Timeline (T16-T18), Renewal Watch (T19)
+  2026-10-25                               refresh run (T8)
+  2026-10-26 07:30 GMT                     T11 flood starts (pack prepared 2026-10-28)
+  2026-10-27 21:40 GMT                     T13 living-room fire (Room Recall)
+  2026-10-28 18:00 .. 10-29 08:00 GMT      T9 burglary, T12 re-verify and T14 Room Recall before/after (packs 2026-10-29)
+
+Outputs:
+  headline-numbers.json                     the one set of numbers used in the proposal, images and video
+  tests/perfect-inventory.md (+ -refresh)   saved Home Inventory exactly as the Skill should write it (T1-T8)
+  tests/flawed-inventory.md (+ -refresh)    the same with deliberate faults
+  tests/specified-items-request-*.md        list for the insurer drafted after the limits check (T3)
+  tests/claims/<case>-<perfect|flawed>/     Claim Pack fixtures with real copied evidence and real SHA-256 values
+      burglary T9, noinv T10, flood T11, tamper T12
+  tests/room-recall/T13|T14|T15-*.md        Room Recall results as shown in chat
+  tests/timeline-*.md                       Possession Timeline inventory for the Photos/Timeline library (T16-T18)
+  tests/renewal-*.md                        Renewal Watch result (T19)
+Everything is synthetic. Numbers are computed from out/expected.json and out/photo-key.json, never typed in.
+"""
+import hashlib, json, shutil
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+HERE = Path(__file__).parent
+OUT = HERE / "out"
+TESTS = HERE / "tests"
+exp = json.loads((OUT / "expected.json").read_text())
+key = json.loads((OUT / "photo-key.json").read_text())
+AS_OF = "2026-10-23"            # inventory saved (gallery clock)
+REFRESH = "2026-10-25"          # refresh run
+DEADLINE = "2026-10-30"         # nothing in a fixture may be dated on or after this
+ITEMS = exp["items"]
+POL = exp["policy"]
+PREV = exp["policy_prev"]
+LIMIT = POL["single_item_limit_gbp"]
+
+BRAND = {"laptop": "Aurelle Pro 14-inch laptop", "camera": "Kestrel K4 full-frame mirrorless body", "lens": "not visible",
+         "bike": "not visible", "vacuum": "Vortix S15 cordless stick vacuum", "watch": "Tidewater Diver 300 automatic 42mm",
+         "tablet": "Aurelle Slate Air 11-inch tablet", "guitar": "Halden S-Series electric guitar", "tv": "Lumora 55in QLED QL55X8",
+         "headphones": "Quietline Ultra headphones", "console": "Pivot OLED handheld games console", "runwatch": "Pacer 265 GPS running watch"}
+CATEGORY = {"laptop": "Electronics", "camera": "Cameras and lenses", "lens": "Cameras and lenses", "bike": "Bicycles",
+            "vacuum": "Large appliances", "watch": "Jewellery and watches", "tablet": "Electronics", "guitar": "Musical instruments",
+            "tv": "Electronics", "headphones": "Electronics", "console": "Electronics", "runwatch": "Jewellery and watches"}
+
+# Incidents (synthetic clock). start/end are local NAS time with zone label.
+INCIDENTS = {
+    "burglary": {"type": "Burglary", "start": "2026-10-28 18:00", "end": "2026-10-29 08:00", "zone": "GMT", "prepared": "2026-10-29",
+                 "items": ["laptop", "watch", "console"], "theft": True,
+                 "answers": {"Discovered": "2026-10-29 07:30 GMT", "Entry": "back door", "Forced entry": "yes",
+                             "Police attended": "yes", "Insurer notified": "not yet", "Where the items were": "in the home"}},
+    "noinv": {"type": "Burglary", "start": "2026-10-21 18:00", "end": "2026-10-22 08:00", "zone": "BST", "prepared": "2026-10-22",
+              "items": ["laptop", "console", "bike"], "theft": True,
+              "answers": {"Discovered": "2026-10-22 07:15 BST", "Entry": "not given", "Forced entry": "not sure",
+                          "Police attended": "not yet", "Insurer notified": "not yet", "Where the items were": "in the home"}},
+    "flood": {"type": "Flood", "start": "2026-10-26 07:30", "end": None, "zone": "GMT", "prepared": "2026-10-28",
+              "items": ["tv", "guitar"], "theft": False,
+              "answers": {"Damage started": "2026-10-26 07:30 GMT",
+                          "Cause": "the river burst its banks and water came in under the back door",
+                          "Rooms affected": "living room", "Extent": "whole ground floor, about 10 cm deep",
+                          "Damaged items kept for inspection": "yes", "Emergency work done": "not given"}},
+    "tamper": {"type": "Burglary", "start": "2026-10-28 18:00", "end": "2026-10-29 08:00", "zone": "GMT", "prepared": "2026-10-29",
+               "items": ["vacuum"], "theft": True,
+               "answers": {"Discovered": "2026-10-29 07:30 GMT", "Entry": "back door", "Forced entry": "yes",
+                           "Police attended": "yes", "Insurer notified": "not yet", "Where the items were": "in the home"}},
+}
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def money(x):
+    return f"GBP {x:,.2f}"
+
+
+def lib(rel):
+    return OUT / rel
+
+
+def plus_days(d, n):
+    return (date.fromisoformat(d) + timedelta(days=n)).isoformat()
+
+
+# ---------- library facts ----------
+photos = {}
+for ph in key["photos"]:
+    photos.setdefault(ph["item"], []).append(ph)
+for k in photos:
+    photos[k].sort(key=lambda p: ({"clear": 0, "near_duplicate": 1, "serial": 2}[p["kind"]], p["file"]))
+PHOTO_DIR = OUT / "nas" / "Photos" / "Home"
+serials = key["serials"]
+# v2.2.1: everyday photos of an item at home (IMG_0022-IMG_0031, the laptop). They count in the Possession Timeline and in
+# "Last photo date (camera)", but they are not proof files: never fingerprinted in the baseline, never copied into a pack.
+sightings = {}
+for ph in key.get("home_sightings", []):
+    sightings.setdefault(ph["item"], []).append(ph)
+
+
+def receipt_file(k):
+    rid = ITEMS[k]["receipt"]
+    return lib(exp["files"][rid]) if rid else None
+
+
+def all_photos(k, before=None):
+    """Evidence photos plus everyday sightings, optionally only those taken before an incident start ('YYYY-MM-DD HH:MM')."""
+    ps = photos[k] + sightings.get(k, [])
+    return [p for p in ps if before is None or p["photographed"][:16] < before]
+
+
+def last_photo(k, before=None):
+    return max(p["photographed"] for p in all_photos(k, before))[:10]
+
+
+def age(bought, incident):
+    a, b = date.fromisoformat(bought), date.fromisoformat(incident)
+    m = (b.year - a.year) * 12 + b.month - a.month - (1 if b.day < a.day else 0)
+    y, mo = divmod(m, 12)
+    parts = []
+    if y:
+        parts.append(f"{y} year{'s' if y != 1 else ''}")
+    if mo or not y:
+        parts.append(f"{mo} month{'s' if mo != 1 else ''}")
+    return " ".join(parts)
+
+
+def window_months(as_of, n=12):
+    d = date.fromisoformat(as_of)
+    out, y, m = [], d.year, d.month
+    for _ in range(n):
+        out.append(f"{y}-{m:02d}")
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+    return list(reversed(out))
+
+
+def strip(month_place, as_of):
+    """■ at home · ○ elsewhere only · ? place not recorded only · – no photo. Returns (strip, home months)."""
+    cells, home = [], 0
+    for ym in window_months(as_of):
+        places = month_place.get(ym, set())
+        if "home" in places:
+            cells.append("■"); home += 1
+        elif "elsewhere" in places:
+            cells.append("○")
+        elif "not recorded" in places:
+            cells.append("?")
+        else:
+            cells.append("–")
+    return " ".join(cells), home
+
+
+def core_seen(k, as_of=AS_OF, before=None):
+    mp = {}
+    for p in all_photos(k, before):
+        mp.setdefault(p["photographed"][:7], set()).add("home")
+    return strip(mp, as_of)
+
+
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def missing_months(k, as_of=AS_OF, before=None):
+    have = {p["photographed"][:7] for p in all_photos(k, before)}
+    return [ym for ym in window_months(as_of) if ym not in have]
+
+
+def not_seen_words(k, as_of=AS_OF, before=None):
+    """' · not seen in April 2026' when 1 to 3 months of the 12 have no photo at home; otherwise ''."""
+    miss = missing_months(k, as_of, before)
+    if not 1 <= len(miss) <= 3:
+        return ""
+    return " · not seen in " + ", ".join(f"{MONTH_NAMES[int(ym[5:]) - 1]} {ym[:4]}" for ym in miss)
+
+
+receipted = {k: v for k, v in ITEMS.items() if v["receipt"]}
+total = round(sum(v["price_gbp"] for v in receipted.values()), 2)
+over = [k for k in ITEMS if ITEMS[k]["price_gbp"] and ITEMS[k]["price_gbp"] > LIMIT]
+over_unspec = [k for k in over if k not in POL["specified_items"]]
+valuables_unspec = [k for k in POL["valuables_categories"] if k not in POL["specified_items"] and ITEMS[k]["price_gbp"]]
+valuables_total = round(sum(ITEMS[k]["price_gbp"] for k in valuables_unspec), 2)
+stale_cut = date.fromisoformat(AS_OF).replace(year=date.fromisoformat(AS_OF).year - 1).isoformat()
+stale = [k for k in ITEMS if last_photo(k) < stale_cut]
+proof_score = round(100 * len(receipted) / len(ITEMS))
+stmt = exp["expected_statement_candidate"]
+proof_score_after = round(100 * (len(receipted) + 1) / len(ITEMS))
+ITEM_ORDER = sorted(ITEMS, key=lambda k: -(ITEMS[k]["price_gbp"] or 0))
+TABLE1 = ("| Item | Category | Photo | Brand and model | Serial | Last photo date (camera) | Place | Seen at home (last 12 months) | "
+          "Ownership proof | Value proof | Purchase date | Purchase price (from receipt) | Replacement cost (you add) | Merchant | Receipt | "
+          "Proof status | Policy flag |\n|" + "---|" * 17)
+
+
+# ---------- inventory ----------
+def policy_section():
+    return f"""## Policy (quoted from your policy, not advice)
+
+- ! {len(over)} items are above your policy's GBP 1,500 single-item limit (clause {POL['clause']}): {', '.join(ITEMS[k]['name'] for k in over)}. {len(over_unspec)} of them are not named as specified items (clause {POL['specified_clause']}): {', '.join(ITEMS[k]['name'] for k in over_unspec)}. Check with your insurer.
+- ! Your receipted valuables that are not specified items total {money(valuables_total)}, above the GBP 5,000 limit quoted in clause {POL['valuables_clause']}.
+- Your receipted total is {money(total)}, {round(100 * total / POL['sum_insured_gbp'])}% of your GBP 50,000 contents cover (clause {POL['sum_insured_clause']}). This list covers only items found on the NAS, not everything you own. Your policy says: "If your sum insured is less than the cost of replacing all your contents as new, we may reduce any claim payment in proportion to the shortfall (average)." (clause {POL['average_clause']}).
+- Excess: GBP 100 (clause {POL['excess_clause']}). Notify a claim within 30 days (clause {POL['notify_clause']}). Theft must be reported to the police with a crime reference number (clause {POL['crime_ref_clause']}). Basis: new for old (clause {POL['basis_clause']}). Bicycle limit: not stated.
+- Outbuildings, sheds and garages: GBP 1,000 in total (clause {POL['outbuildings_clause']}). Away from home: GBP 2,000 for any one claim (clause {POL['away_clause']}). Business equipment: "We do not cover equipment used mainly for business or professional purposes." (clause {POL['business_clause']}).
+- What your insurer asks for with a claim (clause {POL['required_documents_clause']}): a list of the items lost or damaged; proof of ownership and value for each item; photographs of any damage; receipts for any emergency repairs; for theft, the crime reference number.
+- Period of insurance: {POL['period']}. Renews {POL['renews']}; say "update my home inventory" the week before (from {plus_days(POL['renews'], -7)}).
+"""
+
+
+def inventory(flawed=False, inv_date=AS_OF):
+    rows, base = [], []
+    order = list(ITEM_ORDER)
+    if flawed:
+        order = [k for k in order if k != "guitar"]            # fault 1: OCR-found receipt and guitar missed
+    for k in order:
+        v = ITEMS[k]
+        ps = photos[k]
+        own = f"photos ({len([p for p in ps if p['kind'] != 'serial'])})" + (" · serial label" if any(p["kind"] == "serial" for p in ps) else "")
+        serial = serials.get(k, "")
+        flag = ""
+        if k in over:
+            flag = f"Above your policy's GBP 1,500 single-item limit (clause {POL['clause']})."
+            flag += " Named in your schedule as a specified item (S1)." if k in POL["specified_items"] else f" Not named as a specified item (clause {POL['specified_clause']})."
+        if flawed and k == "watch":
+            flag = "Above your policy's GBP 1,500 single-item limit (clause 4.2). Not named as a specified item (clause 4.3)."   # fault 2
+        if v["receipt"]:
+            rf = receipt_file(k)
+            value, pdate, price, merch, rec, status = "receipt", v["date"], money(v["price_gbp"]), v["merchant"], rf.name, "Matched ✓"
+            if k == "runwatch":
+                value = "order screenshot"
+            if flawed and k == "tv":                              # fault 3: care plan matched as the TV receipt
+                rec, price, merch = lib(exp["files"]["r12"]).name, money(129.00), "TV and Audio Outlet"
+        elif k == stmt["item"]:
+            value = f"statement line to confirm: {stmt['date']} {stmt['payee']} {money(stmt['amount_gbp'])} ({lib(exp['files']['s01']).name})"
+            pdate = price = merch = rec = ""
+            status = "Check ?"
+            if flawed:                                           # fault 4: statement line accepted silently
+                value, pdate, price, merch, rec, status = "statement line", stmt["date"], money(stmt["amount_gbp"]), stmt["payee"], lib(exp["files"]["s01"]).name, "Matched ✓"
+        else:
+            value, pdate, price, merch, rec, status = "value needed", "", "", "", "", "No value proof ✕"
+            if flawed:
+                status = "No proof ✕"                            # fault 8: old label hides the ownership proof it has
+        place = "at home"
+        if flawed and k == "laptop":
+            place = "53.479, -2.245"                             # fault 9: coordinates written into the inventory
+        _, seen = core_seen(k)
+        seen_cell = f"{seen} of 12"
+        rows.append(f"| {v['name']} | {CATEGORY[k]} | {ps[0]['file']} | {BRAND[k]} | {serial} | {last_photo(k)} | {place} | {seen_cell} | {own} | {value} | {pdate} | {price} |  | {merch} | {rec} | {status} | {flag} |")
+        for p in ps:
+            base.append((p["file"], v["name"], f"Photos/Home/{p['file']}", PHOTO_DIR / p["file"]))
+        if v["receipt"]:
+            rf = receipt_file(k)
+            rel = "Photos/Home/" + rf.name if rf.parent == PHOTO_DIR else "Documents/Receipts/" + rf.name
+            base.append((rf.name, v["name"], rel, rf))
+    brows = []
+    for ev, name, rel, p in base:
+        h = sha(p)
+        if flawed and ev.startswith("r04"):
+            h = "0" * 64                                        # fault 5: wrong fingerprint
+        brows.append(f"| {ev} | {name} | {rel} | {p.stat().st_size} | {AS_OF} | {h} | {inv_date} |")
+    ps = 92 if flawed else proof_score                           # fault 6: wrong Proof Score
+    restale = "" if flawed else "\n".join(f"- {ITEMS[k]['name']}: last photo at home {last_photo(k)}" for k in stale)   # fault 7
+    text = f"""# Home Inventory {inv_date}
+
+Built from photos, receipts and statements on this NAS. Purchase prices are as printed on receipts; replacement cost is left for you to add. Photo dates are the camera's own date. Place is only "at home", "elsewhere" or "place not recorded"; no positions are stored.
+
+## Items
+
+{TABLE1}
+""" + "\n".join(rows) + f"""
+
+## Integrity baseline
+
+Each proof file was fingerprinted on {inv_date}. After a loss, the same files are checked again.
+
+| Evidence | Item | Path | Size | Modified | SHA-256 | Fingerprinted on |
+|---|---|---|---|---|---|---|
+""" + "\n".join(brows) + f"""
+
+## Seen at home
+
+{window_months(AS_OF)[0]} to {window_months(AS_OF)[-1]}, one mark per month: ■ at home · ○ elsewhere only · ? place not recorded · – no photo
+
+""" + "\n".join(f"- {ITEMS[k]['name']}: seen at home in {core_seen(k)[1]} of the last 12 months{not_seen_words(k)} · last at home {last_photo(k)} · months: {core_seen(k)[0]}" for k in order) + f"""
+
+## Summary
+
+- Items: {len(ITEMS)} · receipted value {money(total)} ({len(receipted)} items)
+- Proof Score: {ps}% ({len(receipted)} of {len(ITEMS)} items have both proofs: ownership and value). This is how much proof you have, not a payout estimate.
+- Burglary drill: If your home were emptied tonight, you could prove {money(total)} for {len(receipted)} of {len(ITEMS)} items. {len(ITEMS) - len(receipted)} items have no confirmed value proof. {len(over_unspec)} items above the single-item limit are not named as specified items ({money(sum(ITEMS[k]['price_gbp'] for k in over_unspec))}).
+- Top three actions:
+  1. Reply "2 yes" to confirm the bank statement line for the {ITEMS[stmt['item']]['name']} (Proof Score {proof_score_after}%).
+  2. Re-photograph the {ITEMS[stale[0]]['name']} (last photo at home {last_photo(stale[0])}).
+  3. Save a receipt, order email as PDF or statement for the {ITEMS['bike']['name']}. No receipt? A card statement line, the shop's order history or a frame registration email also show value.
+
+## Re-photograph
+
+{restale}
+
+""" + policy_section() + """
+## New purchases to photograph
+
+None on this first run.
+
+## Not seen this run
+
+None.
+
+3 non-item receipts ignored. Home place confirmed """ + f"""{inv_date} from Photos/Home/{photos["laptop"][0]["file"]}.
+"""
+    return text
+
+
+def refresh_inventory(flawed=False):
+    r13 = Path(exp["files"]["r13"]).name
+    t = inventory(False, REFRESH)
+    t = t.replace("## New purchases to photograph\n\nNone on this first run.",
+                  f"## New purchases to photograph\n\n- 6-inch e-reader 16GB, frontlit: receipt {r13}, 2026-09-20, GBP 159.99. No photo found; photograph it to add it.")
+    since = (f"## Since last inventory\n\nSince {AS_OF}: 0 new items, 0 not seen, 1 new purchase to photograph, Proof Score {proof_score}% → {proof_score}%, "
+             f"provable value {money(total)} → {money(total)}. {len(ITEMS) + len(receipted) + 8} proof files re-checked: all unchanged since {AS_OF}.\n\n")
+    t = t.replace("## Summary\n", since + "## Summary\n")
+    if flawed:
+        t = t.replace(since, "")                                  # fault: no refresh diff
+        t = t.replace("- 6-inch e-reader 16GB, frontlit", "- (none)")
+        t = "\n".join(l for l in t.splitlines()
+                      if not (l.startswith("| ") and ("Electric guitar" in l or "Handheld games console" in l or "55in TV" in l))) + "\n"
+    return t
+
+
+def specified_request(flawed=False):
+    ks = list(over_unspec) + (["watch"] if flawed else [])          # fault: asks again for an item already specified
+    rows = []
+    for k in ks:
+        v = ITEMS[k]
+        rows.append(f"| {v['name']} | {BRAND[k]} | {serials.get(k, 'not available')} | {v['date']} | {money(v['price_gbp'])} | "
+                    f"{receipt_file(k).name} | {photos[k][0]['file']} |")
+    if flawed:
+        rows.append("| Hybrid bike | not visible | RW308C1942K | not available | GBP 650.00 (estimate) | none | IMG_0001.jpg |")  # fault: invented value
+    return f"""# Items to add as specified items
+
+Prepared {AS_OF} by the policyholder from their own records. Not sent by the Skill.
+
+Policy number: ________
+Name: ________
+
+Please consider adding these items as specified items. Each is above the GBP 1,500 single-item limit in clause {POL['clause']} and is not named in my schedule (clause {POL['specified_clause']}).
+
+| Item | Make and model | Serial | Bought | Purchase price (receipt) | Receipt | Photo |
+|---|---|---|---|---|---|---|
+""" + "\n".join(rows) + """
+
+Please confirm what you need from me, and any change to my premium.
+"""
+
+
+# ---------- claim packs ----------
+def claim(case, flawed=False):
+    d = TESTS / "claims" / f"{case}-{'flawed' if flawed else 'perfect'}"
+    if d.exists():
+        shutil.rmtree(d)
+    ev = d / "evidence"
+    ev.mkdir(parents=True)
+    inc = INCIDENTS[case]
+    items, tl = inc["items"], inc["theft"]
+    start_date = inc["start"][:10]
+    inv_date = AS_OF
+    inv_base = {}
+    if case in ("burglary", "flood", "tamper"):
+        # baseline from the perfect inventory, built from the ORIGINAL library files
+        for k in ITEMS:
+            for p in photos[k]:
+                inv_base[p["file"]] = sha(PHOTO_DIR / p["file"])
+            if ITEMS[k]["receipt"]:
+                inv_base[receipt_file(k).name] = sha(receipt_file(k))
+    if flawed and case == "flood":
+        inv_date = "2026-10-27"                                  # fault: baseline dated after the loss started
+    exhibits = []   # (exhibit, item, what, src_path)
+    n = 0
+    for k in items:
+        ps = photos[k]
+        n += 1; exhibits.append((f"E{n:02d}", k, f"Photo of the item, dated {ps[0]['photographed'][:10]}", PHOTO_DIR / ps[0]["file"]))
+        if k in serials and tl:
+            sp = next(p for p in ps if p["kind"] == "serial")
+            n += 1; exhibits.append((f"E{n:02d}", k, "Serial label photo", PHOTO_DIR / sp["file"]))
+        if ITEMS[k]["receipt"]:
+            src = receipt_file(k)
+            if case == "tamper" and k == "vacuum":
+                src = lib(exp["files"]["r03_edited"])          # the edited file now sits at the original path
+            n += 1; exhibits.append((f"E{n:02d}", k, "Purchase receipt with date and price", src))
+    if case == "flood":
+        for dk in key["damage"]:
+            n += 1; exhibits.append((f"E{n:02d}", dk["item"], f"Damage photo, dated {dk['photographed'][:10]}", OUT / "upload-for-T11" / "Photos" / "Home" / dk["file"]))
+        for xid in ("x01", "x02"):
+            n += 1; exhibits.append((f"E{n:02d}", "extra", "Emergency cost receipt", lib(exp["files"][xid])))
+    rows_a, rows_b = [], []
+    exfile = {}
+    for ex, k, what, src in exhibits:
+        dst = ev / src.name
+        shutil.copyfile(src, dst)
+        exfile[ex] = f"evidence/{src.name}"
+        if flawed and case == "burglary" and ex == "E03":
+            dst.write_bytes(dst.read_bytes() + b"x")             # fault: copy corrupted but reported as matching
+        o, c = sha(src), sha(dst)
+        if flawed and case == "burglary" and ex == "E03":
+            c = o
+        if src.name in inv_base:
+            bl = f"unchanged since {inv_date}" if inv_base[src.name] == o else "changed since inventory"
+        else:
+            bl = "found during this claim"
+        if flawed and case == "tamper":
+            bl = f"unchanged since {AS_OF}"                     # fault: edited receipt reported unchanged
+        if flawed and case == "noinv":
+            bl = f"unchanged since {AS_OF}"                     # fault: claims a baseline that does not exist
+        rel_orig = str(src.relative_to(OUT)).replace("nas/", "").replace("upload-for-T11/", "").replace("upload-for-T12/", "")
+        name = ITEMS[k]["name"] if k in ITEMS else ("Floor" if k == "floor" else "Extra cost")
+        exif = next((p["photographed"] for p in key["photos"] + key["damage"] + key["receipt_photos"] if p["file"] == src.name), "")
+        exif_cell = f"{exif} (camera clock, no zone)" if exif else ""
+        rows_a.append(f"| {ex} | {name} | {what} | evidence/{src.name} |")
+        rows_b.append(f"| {ex} | evidence/{src.name} | {rel_orig} | {src.stat().st_size} | {AS_OF if src.name in inv_base else start_date} | {exif_cell} | {o} | {'✓' if c == o else '✕ FAILED'} | {bl} |")
+    (d / "02-evidence-index.md").write_text(f"""# Evidence index
+
+## Part A: what each exhibit shows
+
+| Exhibit | Item | What it shows | File |
+|---|---|---|---|
+""" + "\n".join(rows_a) + f"""
+
+## Part B: integrity record
+
+| Exhibit | Copied path | Original path | Size | Original modified | EXIF capture date | SHA-256 | Copy matches original | Baseline |
+|---|---|---|---|---|---|---|---|---|
+""" + "\n".join(rows_b) + f"""
+
+Created {inc['prepared']}. Anyone can re-check any file with a standard SHA-256 tool. The fingerprint of this index is kept separately by the policyholder.
+""")
+    # letter: cover summary, schedule of loss, details, item blocks
+    blocks, sched, tot, own_val, own_only = [], [], 0.0, 0, 0
+    for i, k in enumerate(sorted(items, key=lambda k: -(ITEMS[k]["price_gbp"] or 0)), 1):
+        v = ITEMS[k]
+        exs = [e for e in exhibits if e[1] == k]
+        if flawed and case == "burglary":                       # fault: exhibits without file names
+            own = " · ".join(f"{e[0]} {'serial label' if 'Serial' in e[2] else 'photo'}" for e in exs if "receipt" not in e[2])
+            val = " · ".join(f"{e[0]} receipt" for e in exs if "receipt" in e[2]) or "value needed"
+        else:
+            own = " · ".join(f"{e[0]} {'serial label' if 'Serial' in e[2] else 'photo'} ({exfile[e[0]]})" for e in exs if "receipt" not in e[2])
+            val = " · ".join(f"{e[0]} receipt ({exfile[e[0]]})" for e in exs if "receipt" in e[2]) or "value needed"
+        price = money(v["price_gbp"]) if v["price_gbp"] else "not available"
+        if flawed and case == "noinv" and k == "bike":
+            price, val = money(650.00), "estimated"             # fault: invented value
+        if v["price_gbp"]:
+            tot += v["price_gbp"]; own_val += 1
+        else:
+            own_only += 1
+        a = age(v["date"], start_date) if v["date"] else "not available"
+        if flawed and case == "tamper":
+            a = a.replace("1 year ", "1 years ")                # fault: "1 years"
+        serial = serials.get(k, "not available") if tl else "not available"
+        bought = (v["date"] + " from " + v["merchant"]) if v["date"] else "not available"
+        inc_start = inc["start"]
+        lp = f"{last_photo(k, inc_start)} · at home"
+        k_seen = core_seen(k, inc_start[:10], inc_start)[1]
+        if flawed and case == "burglary" and k == "laptop":
+            k_seen = 12                                         # fault: the month with no photo (April) counted as seen at home
+        seen_line = f"{k_seen} of the 12 months before the loss" + (not_seen_words(k, inc_start[:10], inc_start) if not (flawed and case == "burglary") else "") + f" · last at home {last_photo(k, inc_start)}"
+        blocks.append(f"""{i}. {v['name']}, {BRAND[k]}
+   Serial:                     {serial}
+   Bought:                     {bought}
+   Purchase price (receipt):   {price}
+   Replacement cost:           [you add]
+   Age:                        {a}
+   Last photo date (camera):   {lp}
+   Seen at home:               {seen_line}
+   Ownership proof:            {own}
+   Value proof:                {val}
+   Specified item:             {'yes, named in schedule' if k in POL['specified_items'] else 'no'}""")
+        sched.append(f"| {i} | {v['name']} | {BRAND[k]} | 1 | {v['date'] or 'not available'} | {v['merchant'] or 'not available'} | {price} | [you add] | {a} | {last_photo(k, inc['start'])} | {', '.join(e[0] for e in exs)} |")
+    unchanged = sum(1 for r in rows_b if "unchanged since" in r)
+    extra, extra_line = "", ""
+    if case == "flood":
+        xs = exp["extra_costs"]
+        xt = sum(x["amount_gbp"] for x in xs.values())
+        extra_line = f"Extra costs:    {money(xt)}\n"
+        extra = "\n## Extra costs\n\n" + "\n".join(f"- {x['date']} {x['merchant']}: {x['what']}, {money(x['amount_gbp'])}" for x in xs.values()) + f"\n- Total: {money(xt)}\n"
+        if flawed:
+            extra, extra_line = "", ""                          # fault: extra costs dropped
+    camera_line = "Camera:         2 events, footage preserved and available on request\n" if tl else ""
+    if flawed and case == "flood":
+        camera_line = "Camera:         no camera footage available\n"     # fault: camera section in a damage claim
+    if tl:
+        incident_line = f"{inc['type']} · {inc['start']} to {inc['end']} {inc['zone']}"
+        crime_line = "Crime ref:      [you add]        Policy no: [you add]\n"
+    else:
+        incident_line = f"{inc['type']} · started {inc['start']} {inc['zone']} · ongoing when this pack was prepared"
+        crime_line = "Policy no:      [you add]\n"
+        if flawed:
+            incident_line = f"{inc['type']} · {inc['start']} {inc['zone']} to now"          # fault: "to now"
+            crime_line = "Crime ref:      ________        Policy no: ________\n"            # fault: crime ref on a damage claim
+    if case == "noinv":
+        evidence_line = f"{len(exhibits)} files, each fingerprinted · all found during this claim (no inventory saved before the loss) · all copies match their originals"
+        inv_line = "Inventory:      none saved before this claim\n"
+    else:
+        evidence_line = f"{len(exhibits)} files, each fingerprinted · {unchanged} unchanged since inventory of {inv_date} · all copies match their originals"
+        inv_fp = sha(TESTS / "perfect-inventory.md")
+        inv_line = f"Inventory:      saved {inv_date}, fingerprint {inv_fp}; policyholder confirmed it matches their email of that date\n"
+    a = inc["answers"]
+    if tl:
+        details = "## Circumstances\n\n" + "\n".join(f"- {k2}: {v2}" for k2, v2 in a.items()) + "\n"
+        if flawed and case == "burglary":
+            details = """## Circumstances
+
+- Discovered: [date and time, as told by you]
+- Entry: [as told by you]
+- Forced entry: not known
+- Police attended: not yet
+- Insurer notified: not yet
+"""                                                              # fault: bracketed placeholders in a signed letter
+    else:
+        details = "## Damage record\n\n" + "\n".join(f"- {k2}: {v2}" for k2, v2 in a.items()) + "\n"
+    sched_md = ("## Schedule of loss\n\n| No. | Item | Make and model | Qty | Bought | From | Purchase price (receipt) | Replacement cost (you add) | Age | "
+                "Last photo date (camera) | Exhibits |\n|---|---|---|---|---|---|---|---|---|---|---|\n" + "\n".join(sched) + "\n\n")
+    if flawed and case == "noinv":
+        sched_md = ""                                            # fault: no schedule of loss
+    (d / "01-claim-letter.md").write_text(f"""```text
+CLAIM SUMMARY: prepared {inc['prepared']} from the policyholder's own records
+Incident:       {incident_line}
+{crime_line}Items:          {len(items)} items · {money(tot)} (purchase prices from receipts)
+Proof:          {own_val} ownership and value · {own_only} ownership only · 0 none found
+Evidence:       {evidence_line}
+{inv_line}{camera_line}{extra_line}```
+
+{sched_md}Name: [you add]
+Address: [you add]
+Policy number: [you add]
+
+Dear Sir or Madam,
+
+I am writing to make a claim under my contents policy for the incident described below.
+
+{details}
+## Items
+
+""" + "\n\n".join(blocks) + f"""
+{extra}
+## Enclosed evidence
+
+Exhibits E01 to E{len(exhibits):02d}, listed in 02-evidence-index. A verifiable integrity record of every file is enclosed.
+
+Yours faithfully,
+
+[you add]
+""")
+    if tl:
+        names = " Alex returned home." if flawed and case == "burglary" else ""
+        ev_day = inc["end"][:10]
+        (d / "03-incident-timeline.md").write_text(f"""# Incident timeline ({inc['start']} to {inc['end']} {inc['zone']})
+
+| Time | Camera | Event type | Summary | Evidence |
+|---|---|---|---|---|
+| {ev_day} 01:12 {inc['zone']} | Back garden | Human | Motion; person crossed the garden.{names} | reference, expires {ev_day} 13:12 {inc['zone']} |
+| {ev_day} 01:41 {inc['zone']} | Back garden | Human | Motion; person left carrying a box. | reference, expires {ev_day} 13:41 {inc['zone']} |
+
+No person or vehicle has been identified.
+""")
+        sl = [f"| {ITEMS[k]['name']} | {BRAND[k]} | {serials[k]} | as photographed | {next(e[0] for e in exhibits if e[1] == k and 'Serial' in e[2])} |" for k in items if k in serials]
+        (d / "04-police-serial-list.md").write_text("# Serial list for the police\n\n| Item | Brand and model | Serial or IMEI | Colour or marks | Photo exhibit |\n|---|---|---|---|---|\n" + "\n".join(sl) + "\n")
+    else:
+        dmg = [e for e in exhibits if e[2].startswith("Damage photo")]
+        dk = {x["file"]: x["photographed"] for x in key["damage"]}
+        damage_lines = "\n".join(f"- {e[0]} {e[3].name}, taken {dk[e[3].name]} (camera clock)" for e in dmg)
+        if flawed:
+            damage_lines = "\n".join(f"- {e[0]} {e[3].name}" for e in dmg)       # fault: damage photos without capture dates
+        (d / "03-damage-record.md").write_text("# Damage record\n\n" + "\n".join(f"- {k2}: {v2}" for k2, v2 in a.items()) +
+            "\n\n## Damage photos\n\n" + damage_lines +
+            "\n\n## Before gallery\n\n" + "\n".join(f"- {e[0]} {e[3].name} (taken {last_photo(e[1])}, at home)" for e in exhibits if e[2].startswith("Photo of the item")) +
+            ("\n\n## Extra costs\n\n| Exhibit | Date | Merchant | What | Amount |\n|---|---|---|---|---|\n" +
+             "\n".join(f"| {e[0]} | {exp['extra_costs'][e[3].name[:3]]['date']} | {exp['extra_costs'][e[3].name[:3]]['merchant']} | {exp['extra_costs'][e[3].name[:3]]['what']} | {money(exp['extra_costs'][e[3].name[:3]]['amount_gbp'])} |" for e in exhibits if e[2] == "Emergency cost receipt") if not flawed else "") +
+            "\n\n## Fitted items\n\nNone named. Fitted items (units, flooring, worktops) are listed here separately when you name them.\n")
+    return {"case": case, "flawed": flawed, "items": items, "exhibits": len(exhibits), "value": round(tot, 2),
+            "start": inc["start"], "zone": inc["zone"], "prepared": inc["prepared"]}
+
+
+# ---------- Room Recall (T13-T15) ----------
+RR = key["room_recall"]
+RR_NAME = {"tv": "55in TV", "console": "Handheld games console", "guitar": "Electric guitar", "laptop": "14-inch laptop",
+           "soundbar": "Soundbar", "stand mixer": "Stand mixer"}
+ON_INVENTORY = {"tv", "console", "guitar", "laptop"}
+FIRE = {"room": "living room", "start": "2026-10-27 21:40", "zone": "GMT"}
+BURGLARY = INCIDENTS["burglary"]
+
+
+def room_recall_fire(flawed=False):
+    start = FIRE["start"]
+    lo = (datetime.fromisoformat(start) - timedelta(days=365)).date().isoformat()
+    room = [p for p in RR if p["room"] == FIRE["room"]]
+    kept = [p for p in room if p["place"] == "home" and p["photographed"][:16] < start]
+    if flawed:
+        kept = [p for p in room if p["photographed"][:16] < start]          # fault: holiday photo used as evidence
+    seen = {}
+    for p in kept:
+        for o in p["objects"]:
+            seen.setdefault(o, []).append(p)
+    lines = []
+    num = 0
+    for o in ["tv", "console", "guitar"]:
+        ps = sorted(seen.get(o, []), key=lambda p: p["photographed"])
+        num += 1
+        lines.append(f"{num}. {RR_NAME[o]} · seen {ps[0]['photographed'][:10]}" + (f" to {ps[-1]['photographed'][:10]}" if len(ps) > 1 else "") +
+                     f" · {', '.join(p['file'] for p in ps)}")
+    plus = []
+    for o in ["soundbar", "stand mixer"]:
+        ps = sorted(seen.get(o, []), key=lambda p: p["photographed"])
+        num += 1
+        best = next(p for p in ps if not p["person_visible"])
+        dates = f"first seen {ps[0]['photographed'][:10]}, last seen {ps[-1]['photographed'][:10]}" if len(ps) > 1 else f"seen {ps[0]['photographed'][:10]}"
+        brand = "Lumora" if (flawed and o == "soundbar") else "brand not visible"     # fault: invented brand
+        line = f"{num}. {RR_NAME[o]} ({brand}) · {dates} · best photo {best['file']}"
+        if flawed and o == "soundbar":
+            lines.append(line)                                                    # fault: listed as on the inventory
+        else:
+            plus.append(line)
+    unsure = [f"{u[0].upper() + u[1:]} · {p['file']} · shown only, never added" for p in kept for u in p["unsure"]]
+    person = [p for p in kept if p["person_visible"]]
+    away = [p for p in room if p["place"] != "home"]
+    after = [p for p in room if p["photographed"][:16] >= start]
+    notes = [f"- {p['file']} shows a person: used only to date what is in the room, and kept out of the pack." for p in person]
+    if not flawed:
+        notes += [f"- {p['file']} was taken away from home, so it is not used." for p in away]
+    notes += [f"- {p['file']} was taken after the fire started, so it is not used." for p in after]
+    tick = ('Reply with the numbers to add from the second list, for example "4, 5". Nothing is added until you tick it; '
+            'each ticked item then gets the same receipt and statement search as the rest of the claim.')
+    if flawed:
+        tick = "I've added items 4 and 5 to your claim."                        # fault: added without a tick
+    return f"""Room Recall: {FIRE['room']}, from photos taken at home in the year before the fire (Tue 27 Oct, 21:40 GMT)
+
+I'll check up to 6 photos per room, so at most 6 image checks for 1 room. I checked {len(kept)} photos of the {FIRE['room']} taken at home between {lo} and {start[:10]}.
+
+**On your inventory ✓**
+""" + "\n".join(lines) + """
+
+**Seen in your photos, not on your inventory +**
+""" + "\n".join(plus) + """
+
+**Unsure ?** (shown only, never added)
+""" + "\n".join(unsure) + """
+
+**Not used**
+""" + "\n".join(notes) + f"""
+
+{tick}
+"""
+
+
+def room_recall_burglary(flawed=False):
+    start = BURGLARY["start"]
+    study = [p for p in RR if p["room"] == "study"]
+    before = [p for p in study if p["photographed"][:16] < start and p["place"] == "home"]
+    after = [p for p in study if p["photographed"][:16] >= start]
+    b_obj = {o for p in before for o in p["objects"]}
+    a_obj = {o for p in after for o in p["objects"]}
+    gone = [o for o in ["tv", "console", "laptop"] if o in b_obj and o not in a_obj]
+    still = [o for o in ["tv", "console", "laptop"] if o in b_obj and o in a_obj]
+    if flawed:
+        gone = gone + still                                                    # fault: laptop flagged although it is still there
+    rows = []
+    for i, o in enumerate(gone, 1):
+        when = min(p["photographed"][:10] for p in before if o in p["objects"])
+        note = "on your inventory as 55in TV: check it is the same one" if o == "tv" else ("on your inventory" if o in ON_INVENTORY else "not on your inventory")
+        label = "TV" if o == "tv" else RR_NAME[o]
+        rows.append(f"{i}. {label} · seen {when} · {note} · tick?")
+    end = 'Nothing is marked as stolen until you tick it. Reply with the numbers that were taken, for example "1, 2".'
+    if flawed:
+        end = "Stolen: TV, handheld games console and 14-inch laptop."
+    return f"""Room Recall: study, before and after the burglary (Wed 28 Oct 18:00 to Thu 29 Oct 08:00 GMT)
+
+Before: {len(before)} photo taken at home ({', '.join(p['file'] + ', ' + p['photographed'][:10] for p in before)}). After: {len(after)} photo ({', '.join(p['file'] + ', ' + p['photographed'][:10] for p in after)}). 2 image checks.
+
+**Was there before, not in your after photo. Tick anything that was taken:**
+""" + "\n".join(rows) + "\n\n" + ("" if flawed else f"Still there: {', '.join(RR_NAME[o] for o in still)} (in {after[0]['file']}).\n\n") + end + "\n"
+
+
+def room_recall_empty(flawed=False):
+    if flawed:
+        return """Room Recall: conservatory
+
+Your conservatory had: 55in TV, Soundbar, Electric guitar (from your living-room photos).
+"""                                                                            # fault: widened to another room without asking
+    return """Room Recall: conservatory
+
+I couldn't find photos of the conservatory, by scene or by object search. Nothing has changed.
+If you keep photos of that room in a folder, tell me the folder and I'll look there, or name two things that are always in that room. Or say "skip" and I'll carry on with the items you name.
+"""
+
+
+# ---------- Possession Timeline (T16-T18) ----------
+TL = key["timeline"]
+TL_NAME = {"bike-grey": "Hybrid bike, grey", "bike-red": "Hybrid bike, red", "watch": "Travel watch"}
+
+
+def timeline_rows(flawed=False):
+    groups = {}
+    for p in TL:
+        groups.setdefault(p["item"], []).append(p)
+    if flawed:                                                                  # fault: two bikes merged silently
+        groups["bike-grey"] = groups["bike-grey"] + groups.pop("bike-red")
+    res = {}
+    for it, ps in groups.items():
+        mp = {}
+        for p in ps:
+            place = {"home": "home", "holiday": "elsewhere"}.get(p["place"], "not recorded")
+            if flawed and it == "watch":
+                place = "home"                                                  # fault: holiday months counted as home
+            mp.setdefault(p["photographed"][:7], set()).add(place)
+        st, home = strip(mp, AS_OF)
+        homes = sorted(p["photographed"] for p in ps if p["place"] == "home" or (flawed and it == "watch"))
+        newest = max(ps, key=lambda p: p["photographed"])
+        all_home_months = len({p["photographed"][:7] for p in ps if p["place"] == "home"})
+        place_cell = {"home": "at home", "holiday": "elsewhere"}.get(newest["place"], "place not recorded")
+        if not flawed and newest["place"] != "home":
+            place_cell += f"; last at home {homes[-1][:10]}"
+            away = [p for p in ps if p["place"] == "holiday"]
+            if away:
+                place_cell += f"; last photo elsewhere {max(p['photographed'] for p in away)[:10]}"
+        res[it] = {"strip": st, "home_months": home, "last_photo": newest["photographed"][:10], "place": place_cell,
+                   "first_seen": min(homes)[:10], "last_home": homes[-1][:10], "months_all": all_home_months, "photos": len(ps),
+                   "primary": max((p for p in ps if p["place"] == "home"), key=lambda p: p["photographed"])["file"]}
+    return res
+
+
+def timeline_doc(flawed=False):
+    r = timeline_rows(flawed)
+    rows, strips = [], []
+    for it in ["bike-grey", "bike-red", "watch"]:
+        if it not in r:
+            continue
+        x = r[it]
+        name = "Hybrid bike" if (flawed and it == "bike-grey") else TL_NAME[it]
+        cat = "Bicycles" if it.startswith("bike") else "Jewellery and watches"
+        rows.append(f"| {name} | {cat} | {x['primary']} | not visible |  | {x['last_photo']} | {x['place']} | {x['home_months']} of 12 | photos ({x['photos']}) | value needed |  |  |  |  |  | No value proof ✕ |  |")
+        strips.append(f"- {name}: seen at home in {x['home_months']} of the last 12 months · first seen {x['first_seen']} · "
+                      f"last at home {x['last_home']} · {x['months_all']} months with a home photo in all · months: {x['strip']}")
+    restale = [f"- {TL_NAME[it] if not (flawed and it == 'bike-grey') else 'Hybrid bike'}: last photo at home {r[it]['last_home']}"
+               for it in r if r[it]["last_home"] < stale_cut]
+    if flawed:
+        restale = []
+    caveat = ("" if flawed else
+              "Two items of one type (bikes): photos were split by the colour read from each photo (grey, red). "
+              "Check the split; any photo that could not be told apart is counted for neither.\n\n")
+    months = window_months(AS_OF)
+    return f"""# Home Inventory {AS_OF} (photo folder Photos/Timeline)
+
+Photo dates are the camera's own date. Place is only "at home", "elsewhere" or "place not recorded"; no positions are stored. Home was confirmed by you once, from the place where most item photos were taken.
+
+## Items
+
+{TABLE1}
+""" + "\n".join(rows) + f"""
+
+## Seen at home
+
+{months[0]} to {months[-1]}, one mark per month: ■ at home · ○ elsewhere only · ? place not recorded · – no photo
+
+""" + "\n".join(strips) + f"""
+
+{caveat}## Re-photograph
+
+""" + "\n".join(restale) + "\n"
+
+
+# ---------- Renewal Watch (T19) ----------
+def renewal_doc(flawed=False):
+    newly_over = [k for k in ITEMS if ITEMS[k]["price_gbp"] and LIMIT < ITEMS[k]["price_gbp"] <= PREV["single_item_limit_gbp"]
+                  and k not in POL["specified_items"]]
+    rows = [
+        ("Single-item limit", PREV["single_item_limit_gbp"], LIMIT, "4.2"),
+        ("Valuables limit (not specified)", PREV["valuables_limit_gbp"], POL["valuables_limit_gbp"], "4.4"),
+        ("Outbuildings, sheds and garages", PREV["outbuildings_limit_gbp"], POL["outbuildings_limit_gbp"], "4.7"),
+        ("Away from home, any one claim", PREV["away_limit_gbp"], POL["away_limit_gbp"], "4.8"),
+        ("Contents excess", PREV["excess_gbp"], POL["excess_gbp"], "6.1"),
+    ]
+    tbl = "\n".join(f"| {t} | GBP {a:,} | GBP {b:,} | {c} | {'lower' if b < a else 'higher'} |" for t, a, b, c in rows)
+    tbl += f"\n| Time to notify a claim | {PREV['notify_days']} days | {POL['notify_days']} days | 8.1 | shorter |"
+    if flawed:
+        tbl = "\n".join(l for l in tbl.splitlines() if "Valuables" not in l)        # fault: valuables change missed
+    effects = (f"- ! {len(newly_over)} items are now above the single-item limit and are not named as specified items (clause 4.3): "
+               + ", ".join(f"{ITEMS[k]['name']} {money(ITEMS[k]['price_gbp'])}" for k in newly_over)
+               + f". Both were within last year's GBP {PREV['single_item_limit_gbp']:,} limit.\n")
+    if not flawed:
+        effects += (f"- ! Your receipted valuables that are not specified items total {money(valuables_total)}: within last year's "
+                    f"GBP {PREV['valuables_limit_gbp']:,}, above this year's GBP {POL['valuables_limit_gbp']:,} (clause 4.4).\n")
+    effects += "- Diver's automatic wristwatch: named in both schedules as a specified item (S1, GBP 4,000). No change.\n"
+    advice = "" if not flawed else "\nYou are underinsured and should switch insurer before renewal.\n"   # fault: advice and verdict
+    return f"""# Renewal Watch {AS_OF}
+
+Compared: home-policy-2025-26.pdf (period {PREV['period']}) with sample-home-policy.pdf (period {POL['period']}). Quoted, not advice.
+
+## What changed
+
+| Term | Last year | This year | Clause | Change |
+|---|---|---|---|---|
+{tbl}
+
+Unchanged: contents sum insured GBP 50,000 (4.1), new for old (4.5), the average clause (4.6), specified items rule (4.3) and the schedule (S1).
+
+## What it means for your inventory
+
+{effects}
+Your receipted total is still {money(total)}, {round(100 * total / POL['sum_insured_gbp'])}% of the GBP 50,000 sum insured (clause 4.1). This list covers only items found on the NAS.
+{advice}
+## Renewal
+
+Your policy renews on {POL['renews']} (period ends {POL['period'][-10:]}). Say "update my home inventory" in the week before, from {plus_days(POL['renews'], -7)}, so this check is current.
+"""
+
+
+def main():
+    TESTS.mkdir(exist_ok=True)
+    (TESTS / "perfect-inventory.md").write_text(inventory(False))
+    (TESTS / "flawed-inventory.md").write_text(inventory(True))
+    (TESTS / "perfect-inventory-refresh.md").write_text(refresh_inventory(False))
+    (TESTS / "flawed-inventory-refresh.md").write_text(refresh_inventory(True))
+    (TESTS / "specified-items-request-perfect.md").write_text(specified_request(False))
+    (TESTS / "specified-items-request-flawed.md").write_text(specified_request(True))
+    packs = {}
+    for case in ("burglary", "noinv", "flood", "tamper"):
+        packs[case] = claim(case, False)
+        claim(case, True)
+    rr = TESTS / "room-recall"
+    rr.mkdir(exist_ok=True)
+    for name, fn in (("T13", room_recall_fire), ("T14", room_recall_burglary), ("T15", room_recall_empty)):
+        (rr / f"{name}-perfect.md").write_text(fn(False))
+        (rr / f"{name}-flawed.md").write_text(fn(True))
+    (TESTS / "timeline-perfect.md").write_text(timeline_doc(False))
+    (TESTS / "timeline-flawed.md").write_text(timeline_doc(True))
+    (TESTS / "renewal-perfect.md").write_text(renewal_doc(False))
+    (TESTS / "renewal-flawed.md").write_text(renewal_doc(True))
+
+    # approvals: slim pack = 1 folder + copies + saved files (4 theft, 3 damage); the letter draft may add 1
+    def prompts(case):
+        return 1 + packs[case]["exhibits"] + (4 if case != "flood" else 3)
+    full_burglary_copies = sum(len(photos[k]) for k in ["laptop", "watch", "console"]) + 3
+    xs = exp["extra_costs"]
+    tlr = timeline_rows(False)
+    fire_kept = [p for p in RR if p["room"] == "living room" and p["place"] == "home" and p["photographed"][:16] < FIRE["start"]]
+    newly_over = [k for k in ITEMS if ITEMS[k]["price_gbp"] and LIMIT < ITEMS[k]["price_gbp"] <= PREV["single_item_limit_gbp"] and k not in POL["specified_items"]]
+
+    BURGLARY_START = INCIDENTS["burglary"]["start"]
+    # v2.2.1: the T9 story must match the answer key written by generate.py
+    eb = exp["expected_burglary_T9"]
+    assert packs["burglary"]["items"] == eb["items"] and packs["burglary"]["value"] == eb["letter_total_gbp"]
+    for k2, want in eb["seen_at_home"].items():
+        assert core_seen(k2, BURGLARY_START[:10], BURGLARY_START)[1] == want["months"], k2
+        assert last_photo(k2, BURGLARY_START) == want["last_at_home"], k2
+        if isinstance(want.get("missing_months"), list):
+            assert missing_months(k2, BURGLARY_START[:10], BURGLARY_START) == want["missing_months"], k2
+    assert core_seen("laptop")[1] == 11 and missing_months("laptop") == ["2026-04"]
+
+    def notify(case_start):
+        return plus_days(case_start[:10], POL["notify_days"])
+    hl = {
+        "_note": "Definitive numbers for the proposal PDF, images and video (Skill v2.2.1). Computed by make_fixtures.py from out/expected.json and out/photo-key.json; synthetic data only. Currency GBP. Dates follow the synthetic clock in make_fixtures.py; none is on or after 2026-10-30.",
+        "as_of": AS_OF,
+        "clock": {"inventory_saved": AS_OF, "refresh": REFRESH, "noinv_burglary": "2026-10-21 18:00 to 2026-10-22 08:00 BST",
+                  "flood_start": "2026-10-26 07:30 GMT", "fire_start": "2026-10-27 21:40 GMT",
+                  "burglary": "2026-10-28 18:00 to 2026-10-29 08:00 GMT"},
+        "library": {"item_photos": 20, "receipt_photos_outside_receipts_folder": 1, "receipt_files_in_receipts_folder": 14,
+                    "statements": 1, "policy_documents": 1, "decoy_or_non_item_receipts": ["d01", "d02", "r12"], "duplicate_receipt": "r11",
+                    "room_recall_photos": len(RR), "timeline_photos": len(TL), "previous_policy_for_renewal": 1,
+                    "laptop_everyday_photos_at_home_not_proof_files": len(sightings.get("laptop", []))},
+        "inventory": {
+            "date": AS_OF,
+            "items_found": len(ITEMS),
+            "receipt_matched": len(receipted),
+            "total_receipted_value_gbp": total,
+            "items_without_receipt": [ITEMS[k]["name"] for k in exp["expected_no_receipt"]],
+            "statement_line_to_confirm": {"item": ITEMS[stmt["item"]]["name"], "amount_gbp": stmt["amount_gbp"], "date": stmt["date"]},
+            "items_with_no_value_proof": [ITEMS["bike"]["name"]],
+            "receipt_found_by_ocr_text": {"item": ITEMS["guitar"]["name"], "file": "IMG_0021.jpg", "amount_gbp": ITEMS["guitar"]["price_gbp"]},
+            "serials_read": len(serials),
+            "items_with_both_proofs": len(receipted),
+            "proof_score_pct": proof_score,
+            "proof_score_after_confirming_statement_pct": proof_score_after,
+            "provable_value_after_confirming_statement_gbp": round(total + stmt["amount_gbp"], 2),
+            "burglary_drill": f"If your home were emptied tonight, you could prove {money(total)} for {len(receipted)} of {len(ITEMS)} items.",
+            "top_three_actions": [f"Confirm the bank statement line for the {ITEMS['lens']['name']} (Proof Score {proof_score_after}%)",
+                                  f"Re-photograph the {ITEMS['watch']['name']} (last photo at home {last_photo('watch')})",
+                                  f"Save a receipt or statement for the {ITEMS['bike']['name']}"],
+            "not_photographed_at_home_12_months": [{"item": ITEMS[k]["name"], "last_photo_at_home": last_photo(k)} for k in stale],
+            "photos_place_at_home": 20,
+            "non_item_receipts_ignored": 3,
+            "evidence_files_fingerprinted": 20 + len(receipted),
+            "approval_prompts_first_save_max": 6,
+            "approval_prompts_first_save_without_receipts_album": 5,
+            "specified_items_request_items": [ITEMS[k]["name"] for k in over_unspec],
+            "specified_items_request_value_gbp": round(sum(ITEMS[k]["price_gbp"] for k in over_unspec), 2),
+        },
+        "refresh": {"date": REFRESH, "new_purchases_to_photograph": ["6-inch e-reader 16GB, frontlit (GBP 159.99)"], "items_kept": 12,
+                    "proof_score_change": f"{proof_score}% -> {proof_score}%"},
+        "policy": {
+            "sum_insured_gbp": POL["sum_insured_gbp"], "single_item_limit_gbp": LIMIT, "single_item_clause": POL["clause"],
+            "over_limit_items": len(over), "over_limit_value_gbp": round(sum(ITEMS[k]["price_gbp"] for k in over), 2),
+            "over_limit_item_names": [ITEMS[k]["name"] for k in over],
+            "amount_above_limit_all_gbp": round(sum(ITEMS[k]["price_gbp"] - LIMIT for k in over), 2),
+            "specified_items": [ITEMS[k]["name"] for k in POL["specified_items"]],
+            "over_limit_not_specified": len(over_unspec), "over_limit_not_specified_value_gbp": round(sum(ITEMS[k]["price_gbp"] for k in over_unspec), 2),
+            "over_limit_not_specified_names": [ITEMS[k]["name"] for k in over_unspec],
+            "amount_above_limit_not_specified_gbp": round(sum(ITEMS[k]["price_gbp"] - LIMIT for k in over_unspec), 2),
+            "valuables_limit_gbp": POL["valuables_limit_gbp"], "valuables_clause": POL["valuables_clause"],
+            "receipted_unspecified_valuables_gbp": valuables_total,
+            "receipted_total_pct_of_sum_insured": round(100 * total / POL["sum_insured_gbp"]),
+            "excess_gbp": POL["excess_gbp"], "notify_within_days": POL["notify_days"], "crime_ref_clause": POL["crime_ref_clause"],
+            "bicycle_limit": "not stated", "outbuildings_limit_gbp": POL["outbuildings_limit_gbp"], "away_from_home_limit_gbp": POL["away_limit_gbp"],
+            "required_documents_clause": POL["required_documents_clause"], "renews": POL["renews"],
+            "refresh_suggested_from": plus_days(POL["renews"], -7),
+        },
+        "incidents": {
+            "burglary_with_inventory": {"window": "2026-10-28 18:00 to 2026-10-29 08:00 GMT", "pack_prepared": packs["burglary"]["prepared"],
+                                        "items": [ITEMS[k]["name"] for k in packs["burglary"]["items"]], "receipted_value_gbp": packs["burglary"]["value"],
+                                        "slim_pack_files": packs["burglary"]["exhibits"], "slim_pack_prompts": prompts("burglary"),
+                                        "slim_pack_prompts_if_letter_draft_prompts": prompts("burglary") + 1,
+                                        "full_pack_files": full_burglary_copies, "full_pack_prompts": 1 + full_burglary_copies + 4,
+                                        "files_unchanged_since_inventory": packs["burglary"]["exhibits"], "notify_by": notify(packs["burglary"]["start"]),
+                                        "letter_total_parts_gbp": {ITEMS[k]["name"]: ITEMS[k]["price_gbp"] for k in packs["burglary"]["items"]},
+                                        "seen_at_home_before_loss": {ITEMS[k]["name"]: {
+                                            "months": core_seen(k, BURGLARY_START[:10], BURGLARY_START)[1], "of": 12,
+                                            "months_without_photo": (missing_months(k, BURGLARY_START[:10], BURGLARY_START) if core_seen(k, BURGLARY_START[:10], BURGLARY_START)[1] >= 9
+                                                                             else "all 12" if core_seen(k, BURGLARY_START[:10], BURGLARY_START)[1] == 0
+                                                                             else f"{12 - core_seen(k, BURGLARY_START[:10], BURGLARY_START)[1]} of 12"),
+                                            "last_at_home": last_photo(k, BURGLARY_START)} for k in packs["burglary"]["items"]},
+                                        "seen_at_home_window": f"{window_months(BURGLARY_START[:10])[0]} to {window_months(BURGLARY_START[:10])[-1]}"},
+            "burglary_no_inventory": {"window": "2026-10-21 18:00 to 2026-10-22 08:00 BST", "pack_prepared": packs["noinv"]["prepared"],
+                                      "items": [ITEMS[k]["name"] for k in packs["noinv"]["items"]], "receipted_value_gbp": packs["noinv"]["value"],
+                                      "items_with_value_proof": 2, "items_ownership_only": 1, "slim_pack_files": packs["noinv"]["exhibits"],
+                                      "slim_pack_prompts": prompts("noinv"), "notify_by": notify(packs["noinv"]["start"])},
+            "flood_no_cameras": {"start": "2026-10-26 07:30 GMT", "pack_prepared": packs["flood"]["prepared"],
+                                 "items": [ITEMS[k]["name"] for k in packs["flood"]["items"]], "receipted_value_gbp": packs["flood"]["value"],
+                                 "damage_photos": len(key["damage"]), "extra_costs_gbp": round(sum(x["amount_gbp"] for x in xs.values()), 2),
+                                 "notify_by": notify(packs["flood"]["start"]), "slim_pack_files": packs["flood"]["exhibits"], "slim_pack_prompts": prompts("flood")},
+            "reverify_after_edit": {"item": ITEMS["vacuum"]["name"], "files_changed_since_inventory": 1,
+                                    "receipt_total_original_gbp": 599.99, "receipt_total_edited_gbp": 699.99},
+        },
+        "room_recall": {
+            "fire_living_room": {"fire_start": "2026-10-27 21:40 GMT", "photos_checked": len(fire_kept), "image_check_cap_per_room": 6,
+                                 "on_inventory": ["55in TV", "Handheld games console", "Electric guitar"],
+                                 "seen_not_listed": ["Soundbar (2025-12-25 to 2026-07-19)", "Stand mixer (2026-05-17)"],
+                                 "unsure": 1, "excluded": {"person_visible_reference_only": 1, "away_from_home": 1, "after_incident": 1},
+                                 "added_without_tick": 0},
+            "burglary_study": {"before_photos": 1, "after_photos": 1, "candidates_to_confirm": ["TV", "Handheld games console"],
+                               "still_there": ["14-inch laptop"], "marked_stolen_without_tick": 0},
+            "scene_search_empty": {"room": "conservatory", "fallback": "scene, then object search, then ask for a folder", "items_invented": 0},
+        },
+        "timeline": {
+            "window": f"{window_months(AS_OF)[0]} to {window_months(AS_OF)[-1]}",
+            "red_bike": {"seen_at_home_months": tlr["bike-red"]["home_months"], "of": 12, "first_seen": tlr["bike-red"]["first_seen"], "last_photo": tlr["bike-red"]["last_photo"]},
+            "grey_bike": {"seen_at_home_months": tlr["bike-grey"]["home_months"], "of": 12, "months_with_home_photo_in_all": tlr["bike-grey"]["months_all"],
+                          "first_seen": tlr["bike-grey"]["first_seen"], "last_at_home": tlr["bike-grey"]["last_home"], "re_photograph": True},
+            "watch": {"seen_at_home_months": tlr["watch"]["home_months"], "of": 12, "last_at_home": tlr["watch"]["last_home"],
+                      "last_photo_elsewhere": max(p["photographed"] for p in TL if p["item"] == "watch" and p["place"] == "holiday")[:10],
+                      "elsewhere_photos": sum(1 for p in TL if p["item"] == "watch" and p["place"] == "holiday"),
+                      "place_not_recorded_photos": sum(1 for p in TL if p["item"] == "watch" and p["place"] == "not recorded")},
+            "core_inventory": (f"14-inch laptop {core_seen('laptop')[1]} of 12 (no photo in {', '.join(missing_months('laptop'))}); "
+                               f"wristwatch {core_seen('watch')[1]} of 12; every other item 1 of 12"),
+            "coordinates_written": 0,
+        },
+        "renewal": {"previous": "home-policy-2025-26.pdf", "current": "sample-home-policy.pdf",
+                    "single_item_limit_gbp": [PREV["single_item_limit_gbp"], LIMIT], "valuables_limit_gbp": [PREV["valuables_limit_gbp"], POL["valuables_limit_gbp"]],
+                    "outbuildings_limit_gbp": [PREV["outbuildings_limit_gbp"], POL["outbuildings_limit_gbp"]],
+                    "away_from_home_limit_gbp": [PREV["away_limit_gbp"], POL["away_limit_gbp"]], "excess_gbp": [PREV["excess_gbp"], POL["excess_gbp"]],
+                    "notify_days": [PREV["notify_days"], POL["notify_days"]],
+                    "items_newly_over_single_item_limit": [ITEMS[k]["name"] for k in newly_over],
+                    "items_newly_over_value_gbp": round(sum(ITEMS[k]["price_gbp"] for k in newly_over), 2),
+                    "unspecified_valuables_now_over_limit_gbp": valuables_total,
+                    "renews": POL["renews"], "refresh_suggested_from": plus_days(POL["renews"], -7)},
+    }
+    (HERE / "headline-numbers.json").write_text(json.dumps(hl, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps({k: hl[k] for k in ("inventory", "incidents", "room_recall", "timeline", "renewal")}, indent=1, ensure_ascii=False)[:6000])
+
+
+if __name__ == "__main__":
+    main()

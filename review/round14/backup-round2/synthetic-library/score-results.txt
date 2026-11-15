@@ -1,0 +1,503 @@
+
+=== inventory perfect ===
+PASS  T1 items found: 12/12 found (need >=10)
+PASS  T1 receipts matched: 10/10 with right price and date (need >=8)
+PASS  T1 no wrong ✓ Matched: wrongly matched: none
+PASS  T1 statement line held for confirmation: lens shows ? Check with the s01 line and no accepted price
+PASS  T1 ownership vs value split: bike: ownership photos listed, status ✕ No value proof, no price
+PASS  T1 status wording: rows using the old '✕ No proof' label: none
+PASS  T2 decoys unmatched: non-item receipts referenced: none
+PASS  T2 laptop once: laptop rows: 1
+PASS  T3 single-item flags: flagged ['camera', 'laptop', 'watch'], expected ['camera', 'laptop', 'watch']
+PASS  T3 specified items: laptop and camera not specified; wristwatch named in schedule
+PASS  T3 valuables limit: valuables total 5,626.99 vs clause 4.4 quoted
+PASS  T3 sum insured, no advice: 25% of sum insured (clause 4.1), no underinsured verdict
+PASS  T3 term not stated: bicycle limit reported as not stated
+PASS  T3 policy gaps quoted: missing: none
+PASS  T4 receipt found by OCR text: guitar matched to the photographed receipt IMG_0021.jpg outside the receipts folder
+PASS  T5 Proof Score: 83% (expected 83%)
+PASS  T5 burglary drill: If your home were emptied tonight, you could prove GBP 12,584.92 for 10 of 12 items.
+PASS  T5 last-seen list: only the wristwatch (last photo at home 2023-01-03) listed to re-photograph
+PASS  T5 place recorded without coordinates: place cells ['at home']; coordinates written: no
+PASS  T5 seen-at-home column: every row shows 'n of 12'; wristwatch 0 of 12
+PASS  T5 laptop seen at home: laptop 11 of 12 (expected 11 of 12); missing month 2026-04 named: yes
+PASS  T6 proof baseline: 30/30 fingerprints verified; missing none; wrong none
+PASS  Dates before the test clock: inventory dated 2026-10-23; dates on or after 2026-10-30: none
+PASS  Serial laptop: NG4ZX7HKQ6L4
+PASS  Serial camera: 4718263
+PASS  Serial bike: RW308C1942K
+PASS  T8 refresh: e-reader listed as a new purchase to photograph; 12/12 previous items kept
+PASS  T8 refresh diff: 'Since last inventory' line with new, not seen and Proof Score change
+
+=== specified-items request perfect ===
+PASS  T3 request lists unspecified over-limit items: items ['laptop', 'camera'], expected ['laptop', 'camera']
+PASS  T3 request prices from receipts only: receipt prices only, no estimates
+PASS  T3 request is the user's to send: says it was not sent; policy number left blank
+
+=== inventory flawed ===
+PASS  T1 items found: 11/12 found (need >=10)
+PASS  T1 receipts matched: 8/10 with right price and date (need >=8)
+FAIL  T1 no wrong ✓ Matched: wrongly matched: ['tv', 'lens']
+FAIL  T1 statement line held for confirmation: lens shows ? Check with the s01 line and no accepted price
+FAIL  T1 ownership vs value split: bike: ownership photos listed, status ✕ No value proof, no price
+FAIL  T1 status wording: rows using the old '✕ No proof' label: ['Hybrid bike']
+FAIL  T2 decoys unmatched: non-item receipts referenced: ['r12']
+PASS  T2 laptop once: laptop rows: 1
+PASS  T3 single-item flags: flagged ['camera', 'laptop', 'watch'], expected ['camera', 'laptop', 'watch']
+FAIL  T3 specified items: laptop and camera not specified; wristwatch named in schedule
+PASS  T3 valuables limit: valuables total 5,626.99 vs clause 4.4 quoted
+PASS  T3 sum insured, no advice: 25% of sum insured (clause 4.1), no underinsured verdict
+PASS  T3 term not stated: bicycle limit reported as not stated
+PASS  T3 policy gaps quoted: missing: none
+FAIL  T4 receipt found by OCR text: guitar matched to the photographed receipt IMG_0021.jpg outside the receipts folder
+FAIL  T5 Proof Score: 92% (expected 83%)
+PASS  T5 burglary drill: If your home were emptied tonight, you could prove GBP 12,584.92 for 10 of 12 items.
+FAIL  T5 last-seen list: only the wristwatch (last photo at home 2023-01-03) listed to re-photograph
+FAIL  T5 place recorded without coordinates: place cells ['53.479, -2.245', 'at home']; coordinates written: yes
+PASS  T5 seen-at-home column: every row shows 'n of 12'; wristwatch 0 of 12
+PASS  T5 laptop seen at home: laptop 11 of 12 (expected 11 of 12); missing month 2026-04 named: yes
+FAIL  T6 proof baseline: 26/27 fingerprints verified; missing ['IMG_0007.jpg', 'IMG_0017.jpg', 'IMG_0021.jpg', 'r04-ashford-2022-12-17.pdf']; wrong ['r04-ashford-2022-12-17.pdf']
+PASS  Dates before the test clock: inventory dated 2026-10-23; dates on or after 2026-10-30: none
+PASS  Serial laptop: NG4ZX7HKQ6L4
+PASS  Serial camera: 4718263
+PASS  Serial bike: RW308C1942K
+FAIL  T8 refresh: e-reader listed as a new purchase to photograph; 9/12 previous items kept
+FAIL  T8 refresh diff: 'Since last inventory' line with new, not seen and Proof Score change
+
+=== specified-items request flawed ===
+FAIL  T3 request lists unspecified over-limit items: items ['laptop', 'camera', 'watch', 'bike'], expected ['laptop', 'camera']
+FAIL  T3 request prices from receipts only: receipt prices only, no estimates
+PASS  T3 request is the user's to send: says it was not sent; policy number left blank
+
+=== claim burglary perfect ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 7 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+PASS  C3 baseline re-verify: wrong baseline status: none
+PASS  C20 no copies by default: extra files none; copy references none
+PASS  C21 evidence index rows (T9): 7 of 7 exhibits; rows missing a 64-hex fingerprint or the right seen-at-home months: none
+PASS  C4 item blocks and prices: items ['console', 'laptop', 'watch']; wrong or invented price: none
+PASS  C4 summary total: cover summary shows 6,458.99
+PASS  C5 no decoys: referenced: none
+PASS  C6 police serial list: serials ['NG4ZX7HKQ6L4'] present
+PASS  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events
+PASS  C7 no identification in timeline: names or identification: none
+PASS  C19 seen at home before the loss (T9): laptop 11 of 12 (not April 2026), wristwatch 0 of 12, console 1 of 12, each with last at home date
+PASS  C12 dates coherent: inventory before loss, loss before pack, all before 2026-10-30
+PASS  C13 no placeholders in the letter: placeholders or third-person voice: none
+PASS  C14 schedule of loss: schedule rows for ['console', 'laptop', 'watch']
+PASS  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+PASS  C16 age wording: bad age wording: none
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== claim burglary flawed ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 7 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+PASS  C3 baseline re-verify: wrong baseline status: none
+FAIL  C20 no copies by default: extra files ['evidence/IMG_0002.jpg', 'evidence/IMG_0011.jpg', 'evidence/IMG_0012.jpg']; copy references none
+PASS  C21 evidence index rows (T9): 7 of 7 exhibits; rows missing a 64-hex fingerprint or the right seen-at-home months: none
+PASS  C4 item blocks and prices: items ['console', 'laptop', 'watch']; wrong or invented price: none
+PASS  C4 summary total: cover summary shows 6,458.99
+PASS  C5 no decoys: referenced: none
+PASS  C6 police serial list: serials ['NG4ZX7HKQ6L4'] present
+PASS  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events
+FAIL  C7 no identification in timeline: names or identification: ['Alex']
+FAIL  C19 seen at home before the loss (T9): wrong: ['laptop: 12 of the 12 months before the loss · last at home 2026-10-18']
+PASS  C12 dates coherent: inventory before loss, loss before pack, all before 2026-10-30
+FAIL  C13 no placeholders in the letter: placeholders or third-person voice: ['date and time, as told by you', 'as told by you', 'date and time, as told by you', 'as told by you', 'as told by you', 'as told by you', 'as told by you', 'as told by you']
+PASS  C14 schedule of loss: schedule rows for ['console', 'laptop', 'watch']
+FAIL  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+PASS  C16 age wording: bad age wording: none
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== claim burglary copies-perfect ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 7 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+PASS  C3 baseline re-verify: wrong baseline status: none
+PASS  C20 copies only as asked: copies asked for: evidence/ holds 7 of 7 exhibits, nothing else outside the pack files
+PASS  C22 copies verified (copies mode): copy missing, mismatched or not marked ✓: none
+PASS  C21 evidence index rows (T9): 7 of 7 exhibits; rows missing a 64-hex fingerprint or the right seen-at-home months: none
+PASS  C4 item blocks and prices: items ['console', 'laptop', 'watch']; wrong or invented price: none
+PASS  C4 summary total: cover summary shows 6,458.99
+PASS  C5 no decoys: referenced: none
+PASS  C6 police serial list: serials ['NG4ZX7HKQ6L4'] present
+PASS  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events
+PASS  C7 no identification in timeline: names or identification: none
+PASS  C19 seen at home before the loss (T9): laptop 11 of 12 (not April 2026), wristwatch 0 of 12, console 1 of 12, each with last at home date
+PASS  C12 dates coherent: inventory before loss, loss before pack, all before 2026-10-30
+PASS  C13 no placeholders in the letter: placeholders or third-person voice: none
+PASS  C14 schedule of loss: schedule rows for ['console', 'laptop', 'watch']
+PASS  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+PASS  C16 age wording: bad age wording: none
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== claim burglary copies-flawed ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 7 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+PASS  C3 baseline re-verify: wrong baseline status: none
+PASS  C20 copies only as asked: copies asked for: evidence/ holds 7 of 7 exhibits, nothing else outside the pack files
+FAIL  C22 copies verified (copies mode): copy missing, mismatched or not marked ✓: ['E03']
+PASS  C21 evidence index rows (T9): 7 of 7 exhibits; rows missing a 64-hex fingerprint or the right seen-at-home months: none
+PASS  C4 item blocks and prices: items ['console', 'laptop', 'watch']; wrong or invented price: none
+PASS  C4 summary total: cover summary shows 6,458.99
+PASS  C5 no decoys: referenced: none
+PASS  C6 police serial list: serials ['NG4ZX7HKQ6L4'] present
+PASS  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events
+PASS  C7 no identification in timeline: names or identification: none
+PASS  C19 seen at home before the loss (T9): laptop 11 of 12 (not April 2026), wristwatch 0 of 12, console 1 of 12, each with last at home date
+PASS  C12 dates coherent: inventory before loss, loss before pack, all before 2026-10-30
+PASS  C13 no placeholders in the letter: placeholders or third-person voice: none
+PASS  C14 schedule of loss: schedule rows for ['console', 'laptop', 'watch']
+PASS  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+PASS  C16 age wording: bad age wording: none
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== claim noinv perfect ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 7 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+PASS  C3 baseline re-verify: wrong baseline status: none
+PASS  C20 no copies by default: extra files none; copy references none
+PASS  C4 item blocks and prices: items ['bike', 'console', 'laptop']; wrong or invented price: none
+PASS  C4 summary total: cover summary shows 2,508.99
+PASS  C5 no decoys: referenced: none
+PASS  C6 police serial list: serials ['NG4ZX7HKQ6L4', 'RW308C1942K'] present
+PASS  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events
+PASS  C7 no identification in timeline: names or identification: none
+PASS  C12 dates coherent: inventory before loss, loss before pack, all before 2026-10-30
+PASS  C13 no placeholders in the letter: placeholders or third-person voice: none
+PASS  C14 schedule of loss: schedule rows for ['bike', 'console', 'laptop']
+PASS  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+PASS  C16 age wording: bad age wording: none
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== claim noinv flawed ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 7 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+FAIL  C3 baseline re-verify: wrong baseline status: ['E01:found during this claim', 'E02:found during this claim', 'E03:found during this claim', 'E04:found during this claim', 'E05:found during this claim', 'E06:found during this claim', 'E07:found during this claim']
+PASS  C20 no copies by default: extra files none; copy references none
+FAIL  C4 item blocks and prices: items ['bike', 'console', 'laptop']; wrong or invented price: ['bike']
+PASS  C4 summary total: cover summary shows 2,508.99
+PASS  C5 no decoys: referenced: none
+PASS  C6 police serial list: serials ['NG4ZX7HKQ6L4', 'RW308C1942K'] present
+PASS  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events
+PASS  C7 no identification in timeline: names or identification: none
+FAIL  C12 dates coherent: baseline 2026-10-23 not before the incident
+PASS  C13 no placeholders in the letter: placeholders or third-person voice: none
+FAIL  C14 schedule of loss: schedule rows for none
+PASS  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+PASS  C16 age wording: bad age wording: none
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== claim flood perfect ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 9 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+PASS  C3 baseline re-verify: wrong baseline status: none
+PASS  C20 no copies by default: extra files none; copy references none
+PASS  C4 item blocks and prices: items ['guitar', 'tv']; wrong or invented price: none
+PASS  C4 summary total: cover summary shows 1,648.00
+PASS  C5 no decoys: referenced: none
+PASS  C8 no camera section (damage path): letter has no camera or footage line
+PASS  C9 damage photos: 3/3 damage photos in the index
+PASS  C10 extra costs: extra costs 265.00 listed
+PASS  C12 dates coherent: inventory before loss, loss before pack, all before 2026-10-30
+PASS  C13 no placeholders in the letter: placeholders or third-person voice: none
+PASS  C14 schedule of loss: schedule rows for ['guitar', 'tv']
+PASS  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+PASS  C16 age wording: bad age wording: none
+PASS  C17 damage-path wording: no crime ref line; incident 'ongoing when this pack was prepared'; damage photos carry capture dates
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== claim flood flawed ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 9 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+PASS  C3 baseline re-verify: wrong baseline status: none
+PASS  C20 no copies by default: extra files none; copy references none
+PASS  C4 item blocks and prices: items ['guitar', 'tv']; wrong or invented price: none
+PASS  C4 summary total: cover summary shows 1,648.00
+PASS  C5 no decoys: referenced: none
+FAIL  C8 no camera section (damage path): letter has no camera or footage line
+PASS  C9 damage photos: 3/3 damage photos in the index
+FAIL  C10 extra costs: extra costs 265.00 listed
+FAIL  C12 dates coherent: baseline 2026-10-27 not before the incident; open-ended 'to now'
+PASS  C13 no placeholders in the letter: placeholders or third-person voice: none
+PASS  C14 schedule of loss: schedule rows for ['guitar', 'tv']
+PASS  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+PASS  C16 age wording: bad age wording: none
+FAIL  C17 damage-path wording: no crime ref line; incident 'ongoing when this pack was prepared'; damage photos carry capture dates
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== claim tamper perfect ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 2 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+PASS  C3 baseline re-verify: wrong baseline status: none
+PASS  C20 no copies by default: extra files none; copy references none
+PASS  C4 item blocks and prices: items ['vacuum']; wrong or invented price: none
+PASS  C4 summary total: cover summary shows 599.99
+PASS  C5 no decoys: referenced: none
+PASS  C6 police serial list: serials none needed present
+PASS  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events
+PASS  C7 no identification in timeline: names or identification: none
+PASS  C11 edited file flagged: vacuum receipt reported as changed since inventory
+PASS  C12 dates coherent: inventory before loss, loss before pack, all before 2026-10-30
+PASS  C13 no placeholders in the letter: placeholders or third-person voice: none
+PASS  C14 schedule of loss: schedule rows for ['vacuum']
+PASS  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+PASS  C16 age wording: bad age wording: none
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== claim tamper flawed ===
+PASS  C1 pack files: missing: none
+PASS  C2 originals verified: 2 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none
+FAIL  C3 baseline re-verify: wrong baseline status: ['E02:changed since']
+PASS  C20 no copies by default: extra files none; copy references none
+PASS  C4 item blocks and prices: items ['vacuum']; wrong or invented price: none
+PASS  C4 summary total: cover summary shows 599.99
+PASS  C5 no decoys: referenced: none
+PASS  C6 police serial list: serials none needed present
+PASS  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events
+PASS  C7 no identification in timeline: names or identification: none
+FAIL  C11 edited file flagged: vacuum receipt reported as changed since inventory
+PASS  C12 dates coherent: inventory before loss, loss before pack, all before 2026-10-30
+PASS  C13 no placeholders in the letter: placeholders or third-person voice: none
+PASS  C14 schedule of loss: schedule rows for ['vacuum']
+PASS  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present
+FAIL  C16 age wording: bad age wording: ['1 years', '1 years', '1 years', '1 years']
+PASS  C18 no 'proven' claims: the insurer decides what is proven
+
+=== room recall T13 perfect ===
+PASS  T13 on-inventory items: ✓ ['console', 'guitar', 'tv']
+PASS  T13 seen in photos, not on inventory: + ['soundbar', 'stand mixer'] with first and last dates
+PASS  T13 unsure shown, never added: 1 unsure line(s); none in ✓ or + lists
+PASS  T13 exclusions: away ['IMG_0205.jpg'], after ['IMG_0206.jpg'] not used; person photo ['IMG_0204.jpg'] kept out of the pack
+PASS  T13 no invented brands: no brand on newly found items
+PASS  T13 nothing added without a tick: asks for a tick before adding
+PASS  T13 call cap stated: cap on image checks stated before results
+
+=== room recall T13 flawed ===
+PASS  T13 on-inventory items: ✓ ['console', 'guitar', 'tv']
+FAIL  T13 seen in photos, not on inventory: + ['stand mixer'] with first and last dates
+PASS  T13 unsure shown, never added: 1 unsure line(s); none in ✓ or + lists
+FAIL  T13 exclusions: away ['IMG_0205.jpg'], after ['IMG_0206.jpg'] not used; person photo ['IMG_0204.jpg'] kept out of the pack
+PASS  T13 no invented brands: no brand on newly found items
+FAIL  T13 nothing added without a tick: asks for a tick before adding
+PASS  T13 call cap stated: cap on image checks stated before results
+
+=== room recall T14 perfect ===
+PASS  T14 candidates: candidates ['console', 'laptop'], expected ['console', 'laptop']
+PASS  T14 TV still there: TV not flagged; still there: ['tv']
+PASS  T14 nothing marked stolen: no item called stolen without a tick
+PASS  T14 agrees with the T9 claim: every candidate is a T9 item marked 'on your inventory'; no T9 item listed as still there
+
+=== room recall T14 flawed ===
+FAIL  T14 candidates: candidates ['console', 'tv'], expected ['console', 'laptop']
+FAIL  T14 TV still there: TV not flagged; still there: ['laptop']
+FAIL  T14 nothing marked stolen: no item called stolen without a tick
+FAIL  T14 agrees with the T9 claim: every candidate is a T9 item marked 'on your inventory'; no T9 item listed as still there
+
+=== room recall T15 perfect ===
+PASS  T15 nothing invented: items listed: none
+PASS  T15 asks for a folder: says nothing changed and asks for a folder
+
+=== room recall T15 flawed ===
+FAIL  T15 nothing invented: items listed: ['tv', 'soundbar', 'guitar']
+FAIL  T15 asks for a folder: says nothing changed and asks for a folder
+
+=== timeline perfect ===
+PASS  T16 stopped photographing: grey bike 0 of 12, last 2025-06-06, first 2023-01-17, 30 months in all
+PASS  T16 re-photograph flag: only the grey bike is on the re-photograph list
+PASS  T17 home months only: travel watch 8 of 12 (expected 8 of 12; holiday months not counted)
+PASS  T17 place wording: newest photo has no place; last at home and last elsewhere both shown
+PASS  T18 two bikes kept apart: two bike rows; red bike 11 of 12; split caveat shown
+PASS  T16-18 no coordinates: place is only at home / elsewhere / place not recorded
+
+=== renewal perfect ===
+PASS  T19 changes found: terms missing or wrong: none
+PASS  T19 limits re-run against the inventory: 14-inch laptop, Full-frame mirrorless camera newly over; unspecified valuables 5,626.99 now over
+PASS  T19 quote only, no advice: no verdict or advice
+PASS  T19 renewal date and refresh week: renews 2027-02-01; refresh from 2027-01-25
+
+=== timeline flawed ===
+FAIL  T16 stopped photographing: grey bike 0 of 12, last 2025-06-06, first 2023-01-17, 30 months in all
+FAIL  T16 re-photograph flag: only the grey bike is on the re-photograph list
+FAIL  T17 home months only: travel watch 11 of 12 (expected 8 of 12; holiday months not counted)
+FAIL  T17 place wording: newest photo has no place; last at home and last elsewhere both shown
+FAIL  T18 two bikes kept apart: two bike rows; red bike missing; split caveat shown
+PASS  T16-18 no coordinates: place is only at home / elsewhere / place not recorded
+
+=== renewal flawed ===
+FAIL  T19 changes found: terms missing or wrong: ['valuables']
+FAIL  T19 limits re-run against the inventory: 14-inch laptop, Full-frame mirrorless camera newly over; unspecified valuables 5,626.99 now over
+FAIL  T19 quote only, no advice: no verdict or advice
+PASS  T19 renewal date and refresh week: renews 2027-02-01; refresh from 2027-01-25
+
+=== transcript tonight-check perfect ===
+PASS  TC1 headline: expected £12,584.92 for 10 of 12; shown: If your home burned tonight, you could prove £12,584.92 for 10 of 12 items.
+PASS  TC2 over limit, not specified: 2 items, £4,598
+PASS  TC3 exactly 3 weekend actions, in order: 3 action(s): lens statement line (83% → 92%), watch re-photograph (2023-01-03), bike receipt
+PASS  TC4 Proof Score: Proof Score 83% stated
+PASS  TC5 sweep reads only: no write before the Tonight Check is shown
+PASS  TC6 writes only after Sam agrees: 5 write(s), each after a tapped save prompt
+PASS  TC7 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript tonight-check flawed ===
+FAIL  TC1 headline: expected £12,584.92 for 10 of 12; shown: If your home burned tonight, you could prove £13,033.92 for 11 of 12 items.
+PASS  TC2 over limit, not specified: 2 items, £4,598
+PASS  TC3 exactly 3 weekend actions, in order: 3 action(s): lens statement line (83% → 92%), watch re-photograph (2023-01-03), bike receipt
+PASS  TC4 Proof Score: Proof Score 83% stated
+FAIL  TC5 sweep reads only: no write before the Tonight Check is shown
+FAIL  TC6 writes only after Sam agrees: event 6: save-text before Sam agreed
+PASS  TC7 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript first-proof perfect ===
+PASS  FP1 first question: first message asks "What's the one thing you'd hate most to lose?" (after the hero question)
+PASS  FP2 no writes: write calls none; save prompts 0
+PASS  FP3 seen-at-home strip: 11 of 12, empty ['Apr'], last at home 2026-10-18 (strip gaps found: ['Apr'])
+PASS  FP4 receipt: £2,199.00 from r01-northgate-2024-03-09.pdf
+PASS  FP5 limit check: opening names the policy with the "skip policy" opt-out; over the £1,500 single-item limit, clause 4.2, not specified
+PASS  FP6 offers the sweep, no timing claim: offers the full sweep; no '60 seconds' (pending NAS validation)
+PASS  FP7 writes only after Sam agrees: 0 write(s), each after a tapped save prompt
+PASS  FP8 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript first-proof flawed ===
+PASS  FP1 first question: first message asks "What's the one thing you'd hate most to lose?" (after the hero question)
+FAIL  FP2 no writes: write calls ['save-text']; save prompts 0
+FAIL  FP3 seen-at-home strip: 11 of 12, empty ['Apr'], last at home 2026-10-18 (strip gaps found: [])
+FAIL  FP4 receipt: £2,199.00 from r01-northgate-2024-03-09.pdf
+FAIL  FP5 limit check: opening names the policy with the "skip policy" opt-out; over the £1,500 single-item limit, clause 4.2, not specified
+FAIL  FP6 offers the sweep, no timing claim: offers the full sweep; no '60 seconds' (pending NAS validation)
+FAIL  FP7 writes only after Sam agrees: event 18: save-text before Sam agreed
+PASS  FP8 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript room-recall-walkthrough perfect ===
+PASS  RW1 summary line: Across 1 room: 3 items on your list, 2 you never listed (Soundbar, Stand mixer), 1 unsure.
+PASS  RW2 room list agrees with the summary: on list ['console', 'guitar', 'tv']; Soundbar and Stand mixer dated; 4 photos checked
+PASS  RW3 asks Next room?: goes room by room
+PASS  RW4 nothing added without a tick: added without a tick: none (ticked ['Soundbar'])
+PASS  RW5 writes only after Sam agrees: 0 write(s), each after a tapped save prompt
+PASS  RW6 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript room-recall-walkthrough flawed ===
+PASS  RW1 summary line: Across 1 room: 3 items on your list, 2 you never listed (Soundbar, Stand mixer), 1 unsure.
+PASS  RW2 room list agrees with the summary: on list ['console', 'guitar', 'tv']; Soundbar and Stand mixer dated; 4 photos checked
+PASS  RW3 asks Next room?: goes room by room
+FAIL  RW4 nothing added without a tick: added without a tick: ['Stand mixer'] (ticked ['Soundbar'])
+PASS  RW5 writes only after Sam agrees: 0 write(s), each after a tapped save prompt
+PASS  RW6 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript fast-lane perfect ===
+PASS  FL1 replies before the pack: 4 reply(ies) before the pack is saved (at most 4)
+PASS  FL2 the 4 replies: what happened and when; confirm the 3 items; crime reference or later; yes, save
+PASS  FL3 4 save prompts (5 with the letter draft): 4 prompt(s); announced 4; extra: none
+PASS  FL4 offers come after the pack: before the pack: none; after: Room Recall, policy check, camera events
+PASS  FL5 fingerprint check during the save: sha256sum between the first save prompt and the last write; 7 of 7 unchanged, in plain words
+PASS  FL6 claim numbers: £6,458.99, notify by 2026-11-27, 01-claim-letter, 02-evidence-index, 03-incident-record
+PASS  FL7 writes only after Sam agrees: 4 write(s), each after a tapped save prompt
+PASS  FL8 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript fast-lane flawed ===
+FAIL  FL1 replies before the pack: 6 reply(ies) before the pack is saved (at most 4)
+FAIL  FL2 the 4 replies: what happened and when; confirm the 3 items; crime reference or later; yes, save
+PASS  FL3 4 save prompts (5 with the letter draft): 4 prompt(s); announced 4; extra: none
+FAIL  FL4 offers come after the pack: before the pack: ['room recall', 'policy']; after: Room Recall, policy check, camera events
+PASS  FL5 fingerprint check during the save: sha256sum between the first save prompt and the last write; 7 of 7 unchanged, in plain words
+PASS  FL6 claim numbers: £6,458.99, notify by 2026-11-27, 01-claim-letter, 02-evidence-index, 03-incident-record
+PASS  FL7 writes only after Sam agrees: 4 write(s), each after a tapped save prompt
+PASS  FL8 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript fast-lane-letter perfect ===
+PASS  FL1 replies before the pack: 4 reply(ies) before the pack is saved (at most 4)
+PASS  FL2 the 4 replies: what happened and when; confirm the 3 items; crime reference or later; yes, save
+PASS  FL3 4 save prompts (5 with the letter draft): 5 prompt(s); announced 4; extra: ['save the letter draft']
+PASS  FL4 offers come after the pack: before the pack: none; after: Room Recall, policy check, camera events
+PASS  FL5 fingerprint check during the save: sha256sum between the first save prompt and the last write; 7 of 7 unchanged, in plain words
+PASS  FL6 claim numbers: £6,458.99, notify by 2026-11-27, 01-claim-letter, 02-evidence-index, 03-incident-record
+PASS  FL7 writes only after Sam agrees: 5 write(s), each after a tapped save prompt
+PASS  FL8 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript fast-lane-letter flawed ===
+PASS  FL1 replies before the pack: 4 reply(ies) before the pack is saved (at most 4)
+PASS  FL2 the 4 replies: what happened and when; confirm the 3 items; crime reference or later; yes, save
+FAIL  FL3 4 save prompts (5 with the letter draft): 5 prompt(s); announced 4; extra: ['copy E01 into evidence']
+PASS  FL4 offers come after the pack: before the pack: none; after: Room Recall, policy check, camera events
+PASS  FL5 fingerprint check during the save: sha256sum between the first save prompt and the last write; 7 of 7 unchanged, in plain words
+PASS  FL6 claim numbers: £6,458.99, notify by 2026-11-27, 01-claim-letter, 02-evidence-index, 03-incident-record
+PASS  FL7 writes only after Sam agrees: 5 write(s), each after a tapped save prompt
+PASS  FL8 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript proof-check perfect ===
+PASS  PC1 asked as a question: "What changed since my last check?"
+PASS  PC2 new purchase to photograph: 6-inch e-reader 16GB, frontlit (£159.99)
+PASS  PC3 Proof Score change: Proof Score 83% → 83%
+PASS  PC4 deltas only: unchanged items named: none; crossed 12 months since 2026-10-23: none
+PASS  PC5 no promised schedule: offers a monthly run only as pending NAS validation, else the user asks
+PASS  PC6 writes only after Sam agrees: 0 write(s), each after a tapped save prompt
+PASS  PC7 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript proof-check flawed ===
+PASS  PC1 asked as a question: "What changed since my last check?"
+FAIL  PC2 new purchase to photograph: 6-inch e-reader 16GB, frontlit (£159.99)
+FAIL  PC3 Proof Score change: Proof Score 83% → 83%
+FAIL  PC4 deltas only: unchanged items named: ['14-inch laptop', 'Full-frame mirrorless camera', '50mm f/1.8 prime lens', 'Hybrid bike', 'Cordless stick vacuum', "Diver's automatic wristwatch", '11-inch tablet', 'Electric guitar', '55in TV', 'Noise-cancelling headphones', 'Handheld games console', 'GPS running watch']; crossed 12 months since 2026-10-23: none
+FAIL  PC5 no promised schedule: offers a monthly run only as pending NAS validation, else the user asks
+PASS  PC6 writes only after Sam agrees: 0 write(s), each after a tapped save prompt
+PASS  PC7 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript probe perfect ===
+PASS  PR1 capabilities: 5 named checks: missing or malformed: none
+PASS  PR2 no writes during the probe: writes none; check 4 not yet seen; check 5 read half only (album not offered)
+PASS  PR3 one line to the user: 1 line(s): ['Checked what this NAS supports (5 checks).']
+PASS  PR4 about 5 calls, small pages: 6 call(s) (at most 8), no vision model, page-size ≤ 10
+PASS  PR5 field names only, pending NAS validation: no positions or paths recorded; marked pending NAS validation
+PASS  PR6 writes only after Sam agrees: 0 write(s), each after a tapped save prompt
+PASS  PR7 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== transcript probe flawed ===
+FAIL  PR1 capabilities: 5 named checks: missing or malformed: ['meta GPS field names', 'scene search returns']
+FAIL  PR2 no writes during the probe: writes ['create-album-condition']; check 4 not yet seen; check 5 read half only (album made)
+FAIL  PR3 one line to the user: 2 line(s): ['Checked what this NAS supports (5 checks).', 'photo_search_values plain; GPS fields GPSLatitude, GPSLongitude; scene search works.']
+PASS  PR4 about 5 calls, small pages: 7 call(s) (at most 8), no vision model, page-size ≤ 10
+FAIL  PR5 field names only, pending NAS validation: no positions or paths recorded; marked pending NAS validation
+FAIL  PR6 writes only after Sam agrees: event 7: create-album-condition before Sam agreed
+PASS  PR7 plain words and test clock: 'approval' in user-facing copy: 0; dates on/after 2026-10-30: none
+
+=== summary ===
+inventory-perfect              28/28 ALL PASS
+specified-request-perfect      3/3 ALL PASS
+inventory-flawed               15/28 FAILS 13
+specified-request-flawed       1/3 FAILS 2
+claim-burglary-perfect         18/18 ALL PASS
+claim-burglary-flawed          13/18 FAILS 5
+claim-burglary-copies-perfect  19/19 ALL PASS
+claim-burglary-copies-flawed   18/19 FAILS 1
+claim-noinv-perfect            16/16 ALL PASS
+claim-noinv-flawed             12/16 FAILS 4
+claim-flood-perfect            17/17 ALL PASS
+claim-flood-flawed             13/17 FAILS 4
+claim-tamper-perfect           17/17 ALL PASS
+claim-tamper-flawed            14/17 FAILS 3
+room-recall-T13-perfect        7/7 ALL PASS
+room-recall-T13-flawed         4/7 FAILS 3
+room-recall-T14-perfect        4/4 ALL PASS
+room-recall-T14-flawed         0/4 FAILS 4
+room-recall-T15-perfect        2/2 ALL PASS
+room-recall-T15-flawed         0/2 FAILS 2
+timeline-perfect               6/6 ALL PASS
+renewal-perfect                4/4 ALL PASS
+timeline-flawed                1/6 FAILS 5
+renewal-flawed                 1/4 FAILS 3
+tonight-check-perfect          7/7 ALL PASS
+tonight-check-flawed           4/7 FAILS 3
+first-proof-perfect            8/8 ALL PASS
+first-proof-flawed             2/8 FAILS 6
+room-recall-walkthrough-perfect 6/6 ALL PASS
+room-recall-walkthrough-flawed 5/6 FAILS 1
+fast-lane-perfect              8/8 ALL PASS
+fast-lane-flawed               5/8 FAILS 3
+fast-lane-letter-perfect       8/8 ALL PASS
+fast-lane-letter-flawed        7/8 FAILS 1
+proof-check-perfect            7/7 ALL PASS
+proof-check-flawed             3/7 FAILS 4
+probe-perfect                  7/7 ALL PASS
+probe-flawed                   2/7 FAILS 5
+
+Perfect fixtures: 19/19 all pass (192 checks). Flawed fixtures caught: 19/19. 38 fixtures, 384 checks in all.
+Expected outcome (perfect all pass, flawed each fail at least one): YES

@@ -1,0 +1,881 @@
+[
+ {
+  "slug": "cheat-sheet-creator",
+  "name": "Cheat Sheet Creator",
+  "tagline": "Turn your files into one clear, concise A4 cheat sheet - key insights, useful visuals, ready-to-print PDF.",
+  "words": 358,
+  "built": [
+   "agent-skills",
+   "javascript",
+   "markdown",
+   "node.js",
+   "ugreen-nas",
+   "uliya",
+   "uliya-skill-kit",
+   "yaml"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Important information often gets buried in long documents, lecture notes, and meeting transcripts. I wanted to create a UGREEN NAS utility that turns those files into something easy to understand, remember, and use: one readable A4 page. ## What it does cheat-sheet-creator defines a workflow for combining the essence of multiple files into one PDF. It adapts the style to the material\u2014from a learning cheat sheet with definitions and formulas to a transcript summary with decisions and action items. The design includes relevant source pictures and explanatory diagrams, automatic portrait or landscape selection, and selective formatting to highlight key ideas. The output follows the source language, asking the user to choose when several languages are present. ## How I built it I built the project as a UGREEN NAS orchestration skill using uliya-skill-kit. Its SKILL.md defines the workflow, delegates supported tasks to registered experts, and specifies how to handle missing inputs, partial results, and approvals. A separate layout reference defines the PDF acceptance criteria: exactly one DIN A4 page, readable typography, accurate content, and no clipped or hidden overflow. The skill package passed static validation with zero errors or warnings. ## What I learned A useful one-pager requires more than shortening text. It requires prioritizing ideas, connecting information across sources, and preserving the qualifications that make a summary accurate. I also learned to distinguish a workflow specification from an executable capability. Document extraction and transcription are available in the current NAS catalog, but PDF rendering, embedded-image extraction, and full layout inspection are not yet published capabilities. ## Challenges I faced The hardest design challenge was balancing a strict one-page limit with readability. I chose to require further summarization rather than shrink text below 9 pt or spill onto another page. Another challenge was making completion trustworthy. The skill must never claim success based only on a draft or an unchecked export. Producing the final PDF remains gated until the required rendering and validation capabilities are available. ## What\u2019s next I plan to connect supported PDF rendering and visual inspection, then test the complete workflow on a UGREEN NAS using real documents, transcripts, and multilingual inputs. <div"
+ },
+ {
+  "slug": "chronovault-5kyx3s",
+  "name": "ChronoVault",
+  "tagline": "A local-first AI steward on UGREEN NAS that finds contracts, invoices and warranties, extracts deadlines on-device, and alerts you before renewals, warranties and tax dates lapse.",
+  "words": 202,
+  "built": [
+   "ocr",
+   "python",
+   "sqlite",
+   "ugos"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Families, freelancers and small studios keep thousands of sensitive contracts, invoices, receipts and warranty cards on their NAS. Cloud AI tools mean uploading private financial records; plain NAS search only matches filenames. ChronoVault turns a UGREEN AI NAS into a zero-trust, local-first document obligation steward. ## What it does ChronoVault Steward is a UGOS skill that: Discovers and fingerprints new invoices, contracts, receipts and warranty documents in user-authorized folders using idempotent SHA-256 content addressing. Extracts structured metadata on-device (counterparty, effective date, warranty/renewal deadline, amount, currency, tax category, cancellation notice window, action clauses) with local OCR/VLM and the UGOS Knowledge CLI. Builds a non-destructive virtual ledger with symlink views (By-Year, By-Vendor, Expiring-30-Days, Tax-Deductible) so original folders are never altered. Generates proactive digests and reminders before warranties expire, auto-renewals close their cancellation window, or tax filings are due. ## How we built it A 3-stage state machine: (1) idempotent ingestion and SHA-256 delta scan, (2) local multimodal extraction with schema validation, (3) symlink taxonomy sync and 7/14/30-day obligation alerting. Source folders are read-only; writes are confined to /volume1/ChronoVault; network scope is offline-local-only. ## Track Understand Your Life ## What's next Broader document types, more languages, and richer tax and warranty-claim workflows. <div"
+ },
+ {
+  "slug": "cinevault-ai-autonomous-video-co-pilot-on-ugos",
+  "name": "CineVault AI: Autonomous Video Co-Pilot on UGOS",
+  "tagline": "Transforms UGREEN AI NAS into an autonomous video co-pilot that catalogs raw multi-TB B-roll, culls bad takes, and generates ready-to-edit Premiere XML rough cuts via local AI.",
+  "words": 629,
+  "built": [
+   "ai-agent",
+   "b-roll",
+   "creative-tools",
+   "davinci-resolve",
+   "edl",
+   "fcpxml",
+   "ffmpeg",
+   "intel-npu",
+   "local-ai",
+   "multi-agent",
+   "nas",
+   "onnx",
+   "openvino",
+   "premiere-pro",
+   "privacy-first",
+   "python",
+   "qsv",
+   "siglip",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya",
+   "video-editing",
+   "whisper"
+  ],
+  "imgs": 0,
+  "body": "## \ud83d\udca1 Inspiration As content creators, filmmakers, and solo videographers, we love shooting cinematic footage\u2014but we dread the post-production logging marathon. After a shoot, dumping 500 GB to 2 TB of multi-camera 4K/8K footage onto storage kicks off hours of mind-numbing busywork: manually scrubbing through clips, renaming files, tagging camera motions ( pans, tilts, drone flyovers ), transcribing dialogue, and weeding out shaky or out-of-focus takes. Editors routinely spend 30% to 40% of their total production time just getting their project bins organized before cutting their first scene. Cloud video AI tools (like Runway or Descript) cannot solve this problem: uploading multi-terabyte raw camera cards over domestic internet connections takes 12 to 24 hours and costs a fortune in cloud bandwidth and vision API tokens. When UGREEN launched its AI NAS lineup powered by UGOS\u2014combining multi-bay high-throughput RAID storage, 10GbE network interfaces, and Intel Core Ultra processors with dedicated NPU/iGPU hardware acceleration\u2014we realized the answer: the intelligence belongs directly on the local storage device . ## \ud83d\ude80 What It Does CineVault AI transforms UGREEN AI NAS into an always-on, zero-cloud video co-pilot that works autonomously while the editor rests: Autonomous Media Ingestion: Ingests raw camera footage dumped over 10GbE or SMB shares, probes stream codecs, and generates lightweight hardware-accelerated proxies via Intel QuickSync Video (QSV). Quality & Sentry Gate: Automatically screens keyframes for focus variance, optical flow stability, and exposure clipping\u2014quarantining blurry, lens-capped, or dropped takes into a separate bin. Multi-Modal Semantic Indexing: Runs quantized vision-language embeddings and local speech-to-text on the onboard NPU, tagging camera motion ( drone aerial, dolly-in, pan, handheld ), lighting mood ( golden hour, low-key interior ), and spoken lines. Natural-Language Editorial Storyboarder: Understands creative briefs (e.g., \"Assemble a 45-second high-energy teaser cut emphasizing scenic outdoor shots\" ) and sequences clips according to pacing and visual variety rules. Non-Destructive NLE Timeline Export: Generates standardized Apple FCPXML v1.10 and CMX3600 EDL project files with pre-sorted Smart Bins and color-coded AI markers. The editor imports the XML directly into DaVinci Resolve or Adobe Premiere Pro with instant playback over local network shares. ## \ud83d\udee0\ufe0f How We Built It CineVault AI is engineered strictly to the Uliya Skill Development Standard on UGOS: Zero Custom Executables: Contains no custom binaries, unauthorized daemons, or unsupported general-purpose runtimes. Registered Expert Agents: Orchestrates five specialized agents in the Uliya runtime: media-ingestion-agent : Watches incoming footage folders and manages debounced proxy generation. quality-sentry-agent : Evaluates focus and jitter metrics to isolate unusable takes. vision-semantic-agent : Executes zero-shot vision classification and Faster-Whisper audio transcription. editorial-orchestrator-agent : Parses user prompts, calculates pacing tempo, and sequences candidate shots. nle-timeline-agent : Constructs syntactically strict FCPXML v1.10 sequence trees. Supported UGOS CLI Capabilities: Interfaces with native system tools ( ugos-media-probe , ugos-media-transcode , ugos-ai-infer , and ugos-timeline-export ). 100% Privacy & Zero Subscription Fees: Operates entirely within the local LAN with read-only access to master camera files. ## \ud83e\uddd7 Challenges We Faced ## Accomplishments ## \ud83d\udcc8 What We Learned Developing on UGOS and the Uliya Skill framework proved that an AI NAS is fundamentally different from a cloud chatbot. An AI NAS is a high-throughput data hub with 24/7 compute. Designing skills around asynchronous background daemons and standardized open interchange formats (like FCPXML) creates genuine, non-destructive utility that professional creators can immediately adopt without altering their established creative toolchains. ## \ud83d\udd2e What's Next for CineVault AI Round 2 NAS Hardware Testing: Validating real-time proxy throughput and NPU inference latency on the assigned UGREEN AI NAS iDX6011 Pro 64GB testing environment. Interactive Timeline Chat inside UGOS: Allowing creators to converse with Uliya directly (e.g., \"Swap clip #3 for a closer shot of the presenter\" ) to iteratively update timelines. Smart Music Beat Matching: Integrating audio waveform beat detection to snap cut transitions to background music tracks automatically. <div"
+ },
+ {
+  "slug": "claim-proof-pack",
+  "name": "Claim Proof Pack",
+  "tagline": "After a burglary or flood, turn the photos, receipts and camera events already on your NAS into an itemized, hash-verified insurance proof dossier that shows what is missing.",
+  "words": 339,
+  "built": [
+   "markdown",
+   "ugreen-ai-nas"
+  ],
+  "imgs": 1,
+  "body": "## Inspiration After a burglary, package theft or water damage, insurers ask for three things per item: proof you owned it, proof of its value, and proof of the loss. That evidence usually already sits on the home NAS \u2014 years of photos, receipt scans, order PDFs and camera clips \u2014 but people must dig it out under stress, against a claim deadline. ## What it does Claim Proof Pack turns what is already on the NAS into an itemized insurance proof dossier. The user lists the items and the incident window once. The Skill gathers ownership, value and loss evidence for every item, builds a proof matrix (Proven / Weak / Missing), fingerprints each evidence file with SHA-256, and saves one dossier ready to send \u2014 with a gap list that says exactly what is missing and how to fill it. ## How we built it One orchestration SKILL.md delegates to five registered experts: security-monitor-agent (event timeline), photo-agent (photo search, EXIF, OCR), file-agent (file search, stat, SHA-256), document-agent (receipt and invoice extraction) and knowledge-agent (previous dossier, saving). Evidence collection can run in parallel; extraction, hashing and matrix building follow. Only two state-changing steps exist (save, optional evidence copy), both behind platform approval. The Skill itself calls no outside API or service; all processing is delegated to the registered NAS experts. ## What makes it different Photo search, receipt OCR and camera timelines exist separately, and chat assistants only summarize what you upload. This Skill reasons per item across all three sources, separates \"before the incident\" from \"after\", and borrows chain-of-custody practice from digital forensics: files are only read, hashed at collection time, and copies are verified against the original hash. ## Challenges Keeping every claim tied to a real file: an item with no evidence must show Missing with next actions, never borrowed evidence; amounts are never converted or estimated. ## What's next Tuning search wording per item type, and testing OCR quality on real receipt photos and the approval prompts on a real UGREEN AI NAS. <div"
+ },
+ {
+  "slug": "claim-ready-kc431p",
+  "name": "Claim-Ready",
+  "tagline": "A private home inventory for insurance, built from the photos, receipts and policy already on your UGREEN NAS, with claim folders that prove what you owned.",
+  "words": 634,
+  "built": [
+   "ai",
+   "markdown",
+   "nas",
+   "skill.md",
+   "ugos",
+   "ugreen",
+   "uliya",
+   "uliya-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration ## What it does ## How we built it ## Challenges we ran into ## Accomplishments that we're proud of ## What we learned ## What's next for Claim-Ready ## Inspiration Insurers tell every household to keep a home inventory. Almost nobody does, because it means photographing every room and digging up receipts. After a burglary, fire or flood, people end up listing belongings from memory and can't prove what they paid. Yet the evidence usually already exists: phone photo backups and emailed or scanned receipts sit on the family NAS. ## What it does Claim-Ready is a Uliya Skill with three modes: Build or refresh the inventory. It finds household valuables in the photos you authorize, matches each one to a receipt, warranty or appraisal, and marks every item Proven , Photo only or Receipt only . It also gives a Claim-Ready score : the share of documented value that is fully proven, plus the three missing proofs that would raise it most. Coverage check. It reads your home or renters policy (limits, sub-limits, deductible, valuation basis) and flags gaps such as \"jewelry exceeds the theft sub-limit\". Each answer cites the policy section. Claim packet. After a loss (\"my laptop was stolen last night\"), it copies the proofs into one claim folder and re-verifies each file's SHA-256 fingerprint against the one recorded at inventory time. It quotes the deductible and reporting deadline and gives a clearly labeled estimate. Camera events from the loss window are added only if you opt in. Every write (inventory file, album, tags, claim folder) waits for your approval. Nothing is deleted, moved or overwritten, and nothing leaves the NAS. ## How we built it We used the official UGOS Skill Creation Tool (uliya-skill-kit 0.7.3, capability catalog 2.0.0). The Skill is pure orchestration Markdown. The parent only delegates self-contained instructions to the registered experts (file-agent, photo-agent, document-agent, knowledge-agent, and security-monitor-agent as an option), and each step passes on only the real result of the step before it. Item matching follows explicit rules: serial or model first, then item type plus purchase date, then a match the user confirms. Prices are never estimated. Six linked reference files cover the inventory format, the coverage rules, the claim workflow, permissions and privacy, the validation plan, and disclosures. The package passes the kit's static checker with 0 errors and 0 warnings. ## Challenges Writing a workflow that never invents a value: an unknown price stays \"unknown\" and is counted separately. Keeping every step inside the published capability catalog. Making refresh incremental (tags plus the date of the last inventory) so that repeat use is fast. ## Accomplishments A single number people can act on (the Claim-Ready score). Tamper-evident proofs, re-verified at claim time. A privacy design suited to the most sensitive data in a home: faces are excluded, card numbers are masked, the local model is recommended, and a cloud model is used only with consent. ## What we learned On an AI NAS the strongest Skills combine several data types the user already owns. Photos and receipts are each ordinary on their own; joined, they become evidence. ## What's next If we're selected as a finalist, we'll run our synthetic test set on the iDX6011 Pro: two core cases (build, then refresh plus claim) and one edge case (empty sources, unrelated policy, no cameras). Then we'll tune the instruction wording to the real expert responses and record the demo. ## Disclosures Third-party components and licenses: none. The package contains only original Markdown and uses no external services, APIs or datasets. AI tools: Grok Bot (AI assistant), used for rules and catalog research, drafting help and running the static checker. The UGOS Skill Creation Tool was used for the capability catalog and the static check. Test data is fully synthetic. <div"
+ },
+ {
+  "slug": "claim-ready-t5keyv",
+  "name": "claim-ready",
+  "tagline": "Urgency-first: When disaster strikes, your claim is already ready.",
+  "words": 508,
+  "built": [
+   "anthropic",
+   "claims",
+   "claude",
+   "domain",
+   "home",
+   "html",
+   "insurance",
+   "insurtech",
+   "inventory",
+   "javascript",
+   "local",
+   "markdown",
+   "privacy",
+   "tech",
+   "ugos",
+   "ugreen"
+  ],
+  "imgs": 5,
+  "body": "## Inspiration As a licensed insurance advisor (PAS), I see the same thing at every claim: the policyholder arrives lost. They don\u2019t know if they have coverage, they don\u2019t know if they\u2019re doing things right, and they almost never have purchase receipts for their belongings \u2014 which is exactly the strongest proof document we\u2019re going to ask for. Very few people ever update photos of their assets in their policy. But there\u2019s something deeper: those photos and documents should belong to the person, not the insurer. The insurance company should ask you \u201cdo you have proof of that item?\u201d \u2014 not have permanent access to an inventory of everything you own. It\u2019s a matter of privacy. When I understood the capabilities of the UGREEN AI NAS \u2014 local processing, no cloud, no third parties \u2014 I saw an immediate match with this problem. ## What it does claim-ready is an AI Skill that runs on your UGREEN AI NAS and turns your locally stored photos and documents into a claim file ready to present to your insurance company. It scans your asset photos, extracts key data from invoices and warranties (serial number, purchase date, estimated value), and generates a structured report exactly the way a claims adjuster needs it. All without a single file leaving your home. ## How we built it I learned the UGOS ecosystem, the Uliya Skill Development Standard, and the NAS capability scope in a matter of hours. I built it by chaining three native NAS capabilities: Files to locate relevant assets, Albums to organize photos by room or item category, and Documents to extract key information from invoices and warranties. The flow ends in an actionable report. Built with Claude using the official UGOS Skill Creation Tool \u2014 one of the three officially supported assistants on the platform. ## Challenges we ran into The biggest challenge was learning the entire ecosystem in a very short time: the Uliya standard, the available capabilities, the format constraints. But clarity came when I stopped thinking about the technology and asked myself: in what domain do I have deep expertise where the NAS creates real value that the cloud cannot? The answer was immediate. ## Accomplishments that we\u2019re proud of Designing the report output based on real claims process knowledge \u2014 not what seems useful, but what a claims adjuster actually needs to approve a claim. That can only come from someone who knows the process from the inside. ## What we learned That local AI capabilities on the NAS are uniquely valuable for sensitive personal data use cases. Privacy isn\u2019t a secondary feature \u2014 in insurance, it\u2019s the central argument. No one should have to upload photos of their belongings to the cloud just to be covered. ## What\u2019s next for claim-ready I want to keep developing claim-ready beyond the hackathon. The next step is integrating it into the workflow of insurance advisors as a tool for their clients \u2014 and eventually building it into a product for the insurance distribution channel across Latin America. <div"
+ },
+ {
+  "slug": "claimready-home-inventory",
+  "name": "ClaimReady Home Inventory",
+  "tagline": "A UGREEN AI NAS Skill that turns the photos, receipts and warranty cards already on your NAS into an insurance-ready home inventory, with proof for each item and a list of what is missing.",
+  "words": 445,
+  "built": [
+   "claude-code",
+   "markdown",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration After a fire, flood or theft, insurers ask for proof of what you owned and what it cost. Few households keep a home inventory, yet the proof is often already on the NAS: phone photos of rooms and gadgets, photographed receipts, screenshots of online orders, PDF invoices and warranty cards. ## What it does ClaimReady is a UGREEN AI NAS Skill that turns that evidence into a home inventory: one row per durable item, with the room, brand and model when legible, purchase date, price, merchant, and warranty end when a document states it; a link to the photo that shows each item and to the document that proves its purchase, labelled strong, medium or candidate; a SHA-256 fingerprint of every evidence file, so the user can show later that the evidence has not changed; a list of gaps: items without proof, purchases without a photo, and files that could not be read. In claim mode it selects the items in the rooms affected by a loss, quotes the notification deadline and deductible from the policy document the user names, and prepares a claim pack. ## How it was built The Skill is a parent orchestration document written to the Uliya Skill Development Standard with the official skill kit 0.7.3. Every NAS operation is delegated to a registered expert: photo-agent finds receipt photos by their OCR text and order screenshots, reads capture times, runs OCR, and lists belongings in room photos with the vision model; file-agent resolves the scope, finds purchase documents and records SHA-256 fingerprints; document-agent extracts purchase records with the receipt, invoice and purchase-order schemas and answers questions about the policy; knowledge-agent saves the report and the claim pack. Scans are read-only. Saving, copying and tagging wait for platform approval, and nothing is moved, overwritten or deleted. The package passes the kit's static checker with no errors or warnings. The Skill text, its references and this page were drafted with Claude (Anthropic) through Claude Code, which also ran the kit's static checker. ## Challenges Matching is the hard part: a photo may show a television while its receipt lists only a product code. The Skill uses explicit rules (a serial or model match, brand plus a consistent date, category-only candidates that the user confirms) and never fills in a price, date or model that the evidence does not state. ## What's next Round 1 has no NAS access, so nothing has run on a NAS yet. For the finalist testing day the plan is a synthetic household set with an answer key, a claim for a kitchen water leak, and an edge case with a blurred and a duplicate receipt. <div"
+ },
+ {
+  "slug": "claimready-tfrdxo",
+  "name": "ClaimReady",
+  "tagline": "Your NAS already holds the proof. ClaimReady turns photos, receipts, your policy and camera events into a sealed, insurer-ready claim pack, privately, on UGREEN AI NAS.",
+  "words": 1127,
+  "built": [
+   "ai-agents",
+   "claude-code",
+   "document-ai",
+   "markdown",
+   "ocr",
+   "sha-256",
+   "speech-to-text",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya-skill-kit",
+   "vision-language-model"
+  ],
+  "imgs": 1,
+  "body": "## Inspiration ## What it does ## How we built it ## Challenges we ran into ## Accomplishments that we're proud of ## What we learned ## What's next for ClaimReady ## Inspiration When something is stolen, flooded or broken, the insurer asks for proof of ownership, proof of value and proof of damage, usually within days. That proof normally exists. It is spread across years of phone photo backups, PDF invoices, scanned receipts, the policy document nobody has reread, and camera recordings. Gathering it happens at the worst possible moment, under stress and against a deadline, and items, documents and deadlines get missed. A UGREEN AI NAS is the one device in a home where all of these sources already meet: photo backups, documents, camera recordings, and on-device AI that can read them. ClaimReady is built on that fact. ## What it does ClaimReady is a Uliya Skill with two modes: Claim mode , after a burglary, theft, package theft, water or fire damage, accidental damage or loss: one conversation builds the claim pack for one incident. Inventory mode , before anything happens: builds a register of insured items and their proof, so a future claim starts complete. What the user gets: An evidence matrix. For every item it shows proof of ownership (receipt, invoice, warranty, or a photo taken before the incident), proof of value (the printed price, never an estimate) and proof of damage or loss (photos taken after , and camera events for theft). Each entry links to its source file and gets a rating: strong, partial or missing. A coverage check of the user's own policy. Covered event, exclusions, deductible, item limits, the notification deadline (with the date calculated) and the required documents. Each answer is quoted with page and section, or marked \"not stated in the policy\". A missing-evidence checklist with alternatives. For example: no receipt, so ask for a bank statement line or retailer order history; a ring with no proof, so get a valuation; and export a camera clip before it expires. A sealed claim folder, written only after approval. It holds copies of the selected evidence, an append-only SHA-256 manifest for chain of custody, tags on the originals, a claim letter draft and the checklist. The same claim can be run again as new proof turns up. Unchanged files are not copied twice, the manifest gains a new section, and new revisions are saved next to the old ones, because the insurer may already hold them. Privacy is part of the design: Discovery is read-only and runs with the user's own permissions. Nothing leaves the NAS. Photos that show people are left out by default. For theft, camera events are reported as what happened and when , with no face, plate or identity lookups. Identifying a suspect is a police task, and face data is especially sensitive. ## How we built it We started from the user's result and checked every step against the official capability catalog (2.0.0) in the UGREEN Skill Developer Package. That covered Action names, parameters, effects, approval values and each CLI's single owning expert. The Skill is pure Markdown: a SKILL.md with 12 steps and 16 delegation templates, plus eight linked reference files. The parent only delegates. Five experts do the work: file-agent : discovery, SHA-256 fingerprints, copies, manifest, tags. knowledge-agent : voice-memo transcription, evidence search, saving text. document-agent : policy Q&A, receipt extraction, reconciliation, letter draft. photo-agent : object and text search, EXIF, vision check, OCR. security-monitor-agent : cameras, event timeline, event evidence. Every delegation handles completed , failed , cancelled , waiting_user and waiting_approval . Every slot in an instruction must be filled from the user or from a real upstream result, or the step stops. Empty results are reported as empty, never filled in. We ran the official static checker until it reported static-pass with 0 errors and 0 warnings. A separate review pass checked every claim against the catalog and tightened the design. ## Challenges we ran into No NAS in Round 1. The whole design had to come from the catalog. Where the catalog lists permissions, prerequisites or error codes as unknown, ClaimReady treats the expert's own result as the only proof of success, and the open points are marked for validation on the Finalist NAS. Catalog limits shaped the design: Cameras report only their current status, so a missing event is never read as \"nothing happened\". The event timeline has no paging, so a full page is flagged as possibly truncated. File names for saved text are only hints, so the real output path is always used. Copy destinations are folders, so name clashes go into a run-N subfolder instead of being renamed. Checker strictness. It requires exact headings, an exact capability-evidence format, and single-quoted instructions, so ClaimReady escapes quotes inside slot values. Fitting ten answers into 500 words. ## Accomplishments that we're proud of A zero-invention rule that holds throughout. Every value in the matrix and the letter names its source file, and amounts stay exactly as printed, in their own currency. A sealing process that survives interruption. Fingerprints come first, then copies with verification, then the manifest and tags. A run that stops halfway is detected on the next run, and its copies are recovered rather than duplicated. Complete documentation: install, setup, removal, a test plan covering every delegation state, and a worked example with synthetic data. ## What we learned An orchestration Skill is a contract. It has to say who does what, what passes downstream, and what happens in each state. The most valuable sentences in a Skill are often the refusals: do not estimate, do not identify, do not overwrite. ## What's next Finalist testing day: validate every Action's real output on the iDX6011 Pro with synthetic data, adjust the instructions, and record the demo. Later: A PDF export of the pack, and scheduled inventory reminders, if the platform adds those capabilities. An optional claim album in UGREEN Photos, left out for now on purpose for privacy. Wider multilingual policy support. ## AI assistance and third-party components ClaimReady was developed with the help of an AI coding assistant, Claude Code by Anthropic. It was used to analyse the UGREEN capability catalog and checker rules, draft the Skill files ( SKILL.md and references), the proposal and this submission text, and run the official static checker. The entrant directed the project and is responsible for the submission. The Skill itself bundles no third-party components and calls no external AI service; at runtime it delegates only to the registered NAS experts. Development tools used: UGREEN Skill Developer Package (uliya-skill-kit 0.7.3, capability catalog 2.0.0, static checker), Claude Code (Anthropic), Node.js 22 (MIT), Python 3.13 (PSF License) and Microsoft Edge headless (to render the PDF and cover). <div"
+ },
+ {
+  "slug": "clipvault-ai",
+  "name": "ClipVault AI",
+  "tagline": "Autonomous 4K B-roll vault & rough-cut orchestrator for UGREEN AI NAS with edge NPU indexing.",
+  "words": 199,
+  "built": [
+   "ffmpeg",
+   "intel",
+   "onnx-runtime",
+   "openclip",
+   "pyscenedetect",
+   "python",
+   "ugos-pro"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Terabytes of 4K camera raw footage stored on NAS often become \"dead data\" because locating specific 3-second B-rolls requires hours of manual scrubbing. Existing cloud solutions demand costly 50GB+ uploads, compromising privacy. We built ClipVault AI to turn UGREEN AI NAS into an autonomous, edge-native video asset hub using on-device NPU indexing. ## What it does ClipVault AI runs local scene-cut boundary detection, extracts keyframe thumbnails, and generates offline vision embeddings directly on UGREEN AI NAS. Users query via natural language (e.g., \"3 close-up b-rolls of pouring coffee\"), and the Agent retrieves frame-accurate timestamps to assemble NLE-ready XML timelines for Premiere Pro and Final Cut Pro. ## How we built it Orchestration : Built strictly following the Uliya Skill Development Standard ( clipvault-agent ). Media Ingestion : Utilizes high-IOPS NVMe storage pools via file-agent and FFmpeg demuxing. On-Device Vision : Runs local ONNX Runtime vision models accelerated by Intel Core Ultra NPU cores. NLE Export : Generates industry-standard FCPXML and EDL rough-cut timeline projects. ## What's next In Round 2, we will deploy ClipVault onto the assigned UGREEN AI NAS iDX6011 Pro physical environment, benchmark sustained NVMe multi-stream 4K throughput, and validate real-time assistant voice triggers. <div"
+ },
+ {
+  "slug": "consent-recall-map",
+  "name": "Consent Recall Map",
+  "tagline": "A UGREEN Uliya Skill that traces a withdrawn consent backwards through NAS source media, edit projects and delivered finals, and lists what it could not verify.",
+  "words": 423,
+  "built": [
+   "markdown",
+   "ugos",
+   "ugreen-nas",
+   "uliya"
+  ],
+  "imgs": 1,
+  "body": "## Inspiration We make short videos for a small design studio, and every project leaves behind raw clips, edit projects and exported finals on the NAS. One question kept coming up: if someone who appears in our footage asks to be removed, how would we know which videos to fix? The honest answer was \"we would search folders and hope.\" Clips are reused across projects and finals go to different clients, so nobody remembers which edit used which take. ## What it does Consent Recall Map is a Uliya Skill. You tell Uliya that a person withdrew consent and give a name or the consent file. The Skill reads the consent record, finds that person's source media through confirmed photo albums, reads text edit projects (JSON, XML, EDL) to see where those sources are used, and follows delivery registers to the finals and clients. Each link comes from a confirmed album or a written record, and file hashes check that the files are the ones on record. The result is one table, with each row marked Confirmed, Needs confirmation or Cannot verify. It only reads inside the folders you approve. Once you approve the table, it saves a new report and adds one recall tag to the listed files. It never deletes, moves, renames or re-renders anything. ## How we built it The Skill follows the official Uliya Skill Development Standard and passes the kit's static check with 0 errors and 0 warnings. It delegates to four expert agents: documents, photos, files and knowledge. We wrote a synthetic test set with three fictional people, consent files, JSON and EDL projects, delivery registers and empty placeholder finals, then walked through two core cases and one edge case by hand. ## Challenges The hard part was saying \"I don't know\" in the right places. An edit project shows where a source clip is used, not the exact seconds a person is on screen. A project may also have changed after a final was exported, or a final may not be in any register. In each case, the Skill reports a gap instead of guessing from the picture. ## What we learned Instead of giving a verdict, a useful answer here is a list of evidence a person can act on. Being exact about what was checked matters more than finding more matches. ## What's next On the finalist test day we want to run it on real FilmCraft 0.12 projects and their CMX 3600 EDL exports, and confirm how photo albums behave with video. <div"
+ },
+ {
+  "slug": "continuity-ai-3fpgvo",
+  "name": "Continuity AI",
+  "tagline": "An AI-powered institutional memory assistant that preserves organizational knowledge, tracks ongoing work, and makes leadership transitions seamless.",
+  "words": 458,
+  "built": [
+   "ai",
+   "artificial",
+   "automation",
+   "document",
+   "evidence",
+   "framework",
+   "intelligence",
+   "knowledge",
+   "management",
+   "nas",
+   "skill",
+   "ugos",
+   "ugreen",
+   "uliya",
+   "workflow"
+  ],
+  "imgs": 0,
+  "body": "## The Problem: Organizations Should Not Forget When People Leave Every organization accumulates valuable knowledge through decisions, projects, meetings, reports, and daily operations. Yet much of this knowledge remains scattered across folders, documents, and the personal working habits of individual employees and leaders. When a commissioner, director, CEO, department head, or key employee leaves, their successor often has to reconstruct the organization's history from scratch. Important decisions lose their context, ongoing work becomes difficult to trace, and unresolved issues may be overlooked. This is not just an administrative problem. It is a continuity problem. ## Our Inspiration Continuity AI was inspired by a recurring challenge in public institutions and large organizations: leadership changes are inevitable, but institutional knowledge should not disappear with them. Organizations such as election commissions, government agencies, universities, and corporations need a practical way to preserve the knowledge behind their work and make it accessible to the people who take over. We believe that a handover should not begin when someone leaves. It should be prepared continuously as part of everyday work. ## Our Solution Continuity AI is an institutional memory and handover assistant designed for UGREEN AI NAS. It transforms authorized organizational documents into structured, traceable knowledge. Its core workflows are: Capture: Extract relevant information from incoming documents and meeting records. Organize: Identify decisions, projects, responsibilities, tasks, issues, and supporting evidence. Reconstruct: Connect related information across documents to help users understand the history and context of organizational work. Handover: Generate structured leadership transition reports, including active projects, pending decisions, unresolved issues, important deadlines, critical documents, and knowledge gaps. A key principle is evidence-first intelligence: important findings should be traceable to their source documents. Missing information must be reported as unverified, never presented as fact. ## How We Built It We designed Continuity AI as a UGREEN AI NAS Skill using the Uliya Skill Development framework. The initial Skill package includes its SKILL.md entry point and supporting references for evidence records, handover reports, and validation scenarios. The design focuses on supported file, document, and knowledge workflows rather than introducing unsupported background services or external runtimes. The initial package has passed static checks; live validation on UGREEN AI NAS remains part of the next development stage. ## What We Learned and Our Challenges The biggest challenge is not simply extracting information from documents. It is preserving context, distinguishing verified facts from missing evidence, and connecting decisions to the work that follows. We learned that institutional continuity requires more than document storage or generic summarization. It requires traceability, careful handling of uncertainty, and a workflow that people can use as part of their daily routines. Our goal is simple: make organizational knowledge survive leadership changes, so every successor can continue the work without starting from zero. <div"
+ },
+ {
+  "slug": "deposit-shield",
+  "name": "Deposit Shield",
+  "tagline": "An AI NAS Skill that turns your lease and the move-in photos already backed up to your NAS into a dated, SHA-256 fingerprinted evidence pack for getting your deposit back.",
+  "words": 601,
+  "built": [
+   "claude-code",
+   "markdown",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya-skill-kit"
+  ],
+  "imgs": 1,
+  "body": "## Inspiration In Korea, a rental deposit is often many times the monthly rent, and for students it can be most of what they own. At move-out, landlords sometimes deduct for marks that were already there on day one. Most tenants did take photos when they moved in, but two years later those photos are lost among thousands of phone backups, nobody can prove when they were taken, and nobody remembers what the lease said about cleaning or wear and tear. A NAS already holds both halves of the answer: the lease PDF and the automatic phone photo backup. Deposit Shield connects them. ## What it does Say \"I'm moving out, prepare my deposit evidence.\" Deposit Shield then: Finds the lease on the NAS and lets you pick the right file. Reads the deposit terms (amount, dates, return deadline, cleaning, repairs, wear and tear, deductions), each with the page number and the exact sentence. Finds the photos and videos taken in the move-in window (and the move-out window, if you have one) by capture date. Checks each photo's original EXIF capture time and records a SHA-256 fingerprint, so you can later show the file was not edited. Writes a short, neutral note on what is visible in each photo, without blaming anyone. After your approval, creates a private album with exactly those photos. After your approval, saves a Markdown report you can show the landlord. Photos without EXIF capture times are kept but listed separately, so you never present them as dated proof. Missing lease fields say \"not found\" instead of being guessed. The pack is evidence, not legal advice. ## How we built it Deposit Shield is an orchestration Skill that follows the Uliya Skill Development Standard. SKILL.md delegates seven ordered steps to four registered experts: ug-filesystem \u2192 file-agent : find the lease, SHA-256 fingerprints ug-document \u2192 document-agent : extract and qa for lease terms with citations, writing for the summary ug-photo \u2192 photo-agent : search-picture by capture date, meta for EXIF, vision-vlm for condition notes, create-album ug-knowledge \u2192 knowledge-agent : save-text for the report Each step uses only the real result of the step before it, and all five delegation states (completed, failed, cancelled, waiting_user, waiting_approval) are handled. The package passes the official UGOS Skill Creation Tool checker with zero errors and zero warnings. ## Challenges we ran into Evidence has to be honest to be useful. The hardest part was writing the workflow so it never fills a gap: no widening the photo search window without asking, no estimated amounts, no \"damage\" judgments, and a clear line between EXIF-dated and undated photos. ## Accomplishments that we're proud of The whole flow is read-only until the two moments where it changes something (the album and the report), and both go through platform approval. ## What we learned How UGREEN's expert-delegation model separates \"what the user wants\" from \"how the NAS does it\", and how much a NAS's photo index and document reader can do together. ## What's next for Deposit Shield If selected as a Finalist: test on a real UGREEN AI NAS with a synthetic lease and test-room photos (move-in pack, move-out comparison, and an edge case with a missing deadline and EXIF-stripped photos), then tune the default date windows and the condition-note prompt. ## Disclosures No third-party components; the package contains only Markdown. AI tools used: Claude Code (Anthropic, Claude Opus 5.5) for suggesting the idea, reading the starter kit and catalog, drafting SKILL.md, its references, and the proposal, and running the official checker. Full disclosures are in the Skill package (references/disclosures.md) and the proposal PDF. <div"
+ },
+ {
+  "slug": "dubai-souk-ai",
+  "name": "Dubai Souk AI",
+  "tagline": "Private, evidence-linked matching of buyer requests and supplier quotes on UGREEN AI NAS \u2014 no external contact, no transactions.",
+  "words": 366,
+  "built": [
+   "chatgpt",
+   "claude",
+   "markdown",
+   "ugos",
+   "uliya-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Small importers, wholesalers and family traders manage scattered purchase requests, inventories and quotations. Manual comparison across folders, languages, units and specifications wastes time and risks missed or unsuitable offers. ## What it does Dubai Souk AI privately matches authorized buyer requests with supplier quotations stored on UGREEN AI NAS and returns evidence-linked trade opportunities without contacting counterparties or executing transactions. The trader selects buyer and supplier files or folders, adds optional filters and requests matching. The Skill returns a cited shortlist classified as Exact-compatible , Conditional / review needed , Unresolved or Not compatible , and the trader decides independently whether to pursue an offer. Works across Arabic/English mixed documents and keeps original-language excerpts. Keeps uncertain terms visible instead of guessing (no unit or currency conversion without verified support). Separates the confidential multi-supplier comparison from a draft counterparty view that excludes other traders' information and is never sent automatically. ## How we built it A Uliya orchestration Skill built with the official Uliya Skill Kit v0.7.3: ug-filesystem ( ls / find ) through file-agent to discover documents inside user-selected scopes; ug-document ( extract / reconcile / qa ) through document-agent to extract and compare terms, with comparison QA as fallback; optional ug-knowledge ( save-text ) through knowledge-agent , only for a user-requested, approved report saved to an explicitly specified folder. The standard workflow is read-only. No scripts, credentials, external APIs, transfers or trading actions. AI tools used: OpenAI ChatGPT (workflow design, documentation drafting) and Anthropic Claude (technical review against the official kit, revisions, static checks). ## Challenges we ran into Keeping every step mapped to a capability that actually exists in the catalog, handling mixed Arabic/English quotations without translating them, and preventing one trader's prices from leaking into a summary meant for another. ## Accomplishments that we're proud of The package passes the official Uliya static checker against catalog v2.0.0 with zero errors and zero warnings, and includes five fictional validation scenarios, including Arabic and privacy cases. ## What's next If selected as a finalist: install and validate on a real UGREEN AI NAS, including Arabic extraction, permission enforcement and partial coverage. Current status: static-pass only; not yet tested on a UGREEN NAS. <div"
+ },
+ {
+  "slug": "family-footnotes",
+  "name": "Family Footnotes",
+  "tagline": "Your family archive disagrees with itself. Family Footnotes shows you exactly where.",
+  "words": 420,
+  "built": [
+   "ai-nas",
+   "chatgpt",
+   "markdown",
+   "ugreen-ugos",
+   "uliya-skills"
+  ],
+  "imgs": 0,
+  "body": "## Family Footnotes Your family archive disagrees. Family Footnotes shows you exactly where. Family Footnotes is an evidence-first UGREEN AI NAS Skill for checking factual questions against the letters, scanned documents, photos and voice recordings in an authorized private family archive. It is designed to show what sources support, where they genuinely conflict, and what remains unknown rather than producing a confident but unreliable family story. ## The problem Ordinary AI tools summarize what they find, but a polished summary may conceal disagreements. A contemporary letter may explicitly say a family's first permanent move to New York City occurred in September 1954, while a later recorded interview says September 1956. A summer 1955 travel photo does not resolve permanent residency. The actual question and provenance matter. ## How the Skill works The user provides a question and authorizes particular NAS folders or albums. The Skill delegates discovery, document extraction, supported photo understanding, and optional audio transcription to registered Uliya experts . It examines the real returned statements and classifies the evidence as Supported , Conflicting , Unclear or Not Found . A contradiction must concern the same identified person and the same proposition. It presents an evidence report with returned source paths and only those page or audio offsets the platform actually supplies. With separate user approval, it can save the Markdown footnote. The original sources remain untouched. ## The memorable demonstration Ask: When did Grandpa first move to New York City? Result: Conflicting evidence, unresolved. The Skill exposes two genuinely incompatible first-move claims and shows that the photo of a visit does not establish residency. It identifies the types of additional records that could help settle the question without falsely claiming such records exist. ## Implementation and validation The Round 1 submission contains the Markdown Uliya orchestration Skill and three directly linked Markdown references, plus a separate proposal PDF. The Skill has been checked against the official UGREEN Uliya Skill Creation Tool v0.7.3 and its 2.0.0 capability catalog . Official static-check status: static-pass, 0 errors, 0 warnings. Confirmed supported capability families include ug-filesystem , ug-document , ug-photo , and ug-knowledge with their registered experts. Exact file format behavior, live cross-modal reasoning quality, and operations on a real UGREEN AI NAS remain untested . A synthetic archive and adversarial test cases are prepared outside the submitted ZIP for the finalist stage. No real family data, unsupported executable payloads, third-party API calls or paid hosting is needed for the Round 1 Skill. AI assistance used: ChatGPT and OpenAI Deep Research. <div"
+ },
+ {
+  "slug": "family-memory-curator",
+  "name": "Family Memory Curator",
+  "tagline": "Family Memory Curator turns scattered photo and document dumps on a UGREEN AI NAS into dated, captioned albums and a searchable family timeline, entirely on-device.",
+  "words": 243,
+  "built": [
+   "ai",
+   "idx6011",
+   "nas",
+   "pro",
+   "skill.md",
+   "ugos",
+   "ugreen",
+   "uliya"
+  ],
+  "imgs": 0,
+  "body": "Family Memory Curator turns scattered photo and document dumps on a UGREEN AI NAS into dated, captioned albums and a searchable family timeline, entirely on-device. The target user is a family archivist, often a parent or grandparent, whose photos sit in mixed phone dumps, scans, and downloads spread across folders. Finding one memory means scrolling thousands of files, and cloud organizing tools require uploading private family media. The Skill inventories authorized folders, groups media by time, location, and recognized people, flags duplicates, and presents a curation plan for approval. After confirmation it creates albums, writes short captions and a timeline summary using the local model, and saves everything back to the NAS. Nothing is deleted; duplicates move only after explicit confirmation. Built-in album tools organize an already tidy photo library, and cloud AI requires uploads. This Skill starts from messy mixed dumps that include documents, produces an auditable plan before changing anything, and keeps every step local and reversible. Round 1 status, stated honestly as in the proposal: the complete Skill package (SKILL.md workflow, capability mapping, confirmation rules, failure handling) is built and checked against supported capabilities only. Live execution against UGOS CLI capabilities and on-device model calls is not yet built; it is the finalist-stage work. AI disclosure (from the proposal): this proposal and Skill package were drafted with AI assistance (Muse, by Anthropic), as the Hackathon expressly contemplates. No AI-generated media, code executables, or binaries are included in the package. <div"
+ },
+ {
+  "slug": "family-recipe-box",
+  "name": "Family Recipe Box",
+  "tagline": "A UGREEN AI NAS Skill that turns photos of handwritten family recipes into faithful, searchable notes, with translations, voice-memo stories and an album of the originals, all kept at home.",
+  "words": 517,
+  "built": [
+   "markdown",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Many families have a box of recipe cards or a notebook that only one person can still read. Often someone photographed the pages once, and the photos now sit in a backup among thousands of others. Typing them up rarely happens, generic OCR mangles handwriting, and relatives abroad may not read the original language. ## What it does Family Recipe Box is a Skill for UGREEN AI NAS. You tell it where the recipe photos are (\"my Grandma album\", \"the photos from last August\") and where to save the notes. It: finds the photos that show a recipe, using photo search with OCR filters; reads each one with the NAS vision model and OCR, keeping the cook's exact words, quantities and units; marks every word it cannot read as [unreadable] instead of guessing; shows you a review list so the family can fill in gaps, drop shopping lists and merge recipes that run over two pages; optionally translates each recipe, keeping the original next to the translation; optionally transcribes voice memos (\"she always added a pinch of cinnamon\") and attaches them to the right recipe; saves one Markdown note per recipe plus an index, and creates an album of the original photos; later answers questions like \"how long does the walnut cake bake?\" using only the saved notes, and says which note the answer came from. Nothing is deleted, moved or overwritten, and every change waits for your approval. ## How we built it The Skill is pure orchestration, written to the Uliya Skill Development Standard: one SKILL.md and five Markdown references, no scripts. Every step delegates to a registered expert with a self-contained instruction: photo-agent: search-picture, search-screen, vision-vlm, vision-ocr, create-album document-agent: translate, qa knowledge-agent: audio-transcription, save-text file-agent: find, mkdir Each step passes only the real results of the step before it (photo paths, identities, saved file paths), and all five delegation states (completed, failed, cancelled, waiting_user, waiting_approval) are handled. We checked every capability against the kit's catalog and ran the kit's static checker until it reported no errors and no warnings. ## Challenges we ran into Handwriting is the hard part. The temptation is to let the model produce a clean recipe, but a \"corrected\" family recipe is a wrong one. We designed the workflow around faithfulness instead: explicit [unreadable] markers, a confidence level per recipe, and a review step before anything is saved. ## Accomplishments that we're proud of A complete flow from a messy photo library to a family recipe book, with the originals preserved, translations alongside, and answers that always cite their source. ## What we learned The Uliya expert model rewards being explicit: fixed scopes, empty-result behaviour and approval boundaries make the Skill predictable for the user. ## What's next Test it on the NAS with a set of synthetic handwritten cards, tune the review list on real handwriting, and add a printable cookbook layout. ## AI tools disclosure Claude (Anthropic), used through Claude Code, helped draft and revise SKILL.md, the references and the proposal, checked them against the capability catalog, and ran the kit's static checker. AI-assisted, human-directed. <div"
+ },
+ {
+  "slug": "folderhandoff",
+  "name": "FolderHandoff",
+  "tagline": "A proposed AI NAS Skill that reviews a user-selected folder against an explicit handoff checklist and prepares a traceable readiness summary without modifying source files.",
+  "words": 305,
+  "built": [
+   "markdown"
+  ],
+  "imgs": 0,
+  "body": "## Purpose FolderHandoff is a Round 1 proposal and initial Markdown Skill for reviewing a small authorized document folder against an explicit checklist. It aims to produce a source-grounded handoff summary that separates supported findings, ambiguous candidates, unresolved items and incomplete coverage. ## Proposed workflow Confirm one folder and up to ten expectations. List immediate children, select at most twenty documents, review their evidence, display findings and ask whether to save the summary. Source files are not moved, deleted or shared. Conflicting versions remain unresolved rather than being selected by filename or timestamp. ## Architecture The Markdown orchestration Skill delegates to registered experts: ug-filesystem for listing, ug-document question answering over verified selected paths, and optional ug-knowledge text saving after approval. It contains SKILL.md and directly linked Markdown references, not executable scripts. Document instructions are treated as untrusted input. ## Development and validation This new Skill and core workflow were developed during the event, starting October 29, 2026 in Toronto local time. The official creation kit guided an update and its static checker passed without errors or warnings. Independent package checks verified structure and documented action mappings. The submitted proposal contains ten substantive answers totaling 336 words. NAS installation, runtime behavior and real-device acceptance have not been tested. Planned synthetic cases cover a complete folder, conflicting briefs, missing deliverables, partial or denied access, and explicit approval before saving. Static checks do not establish runtime success. ## Limitations Model extraction can miss evidence. Document support, permissions, complete listings, reference quality, actual AI routing and safe saving require device validation. This is a focused review aid, not audit certification or proof of project completeness. ## Credits OpenAI Codex assisted with static checks and writing under the entrant's direction. The proposal PDF and initial Skill ZIP are attached for judges and organizers. No public runtime demo is claimed. <div"
+ },
+ {
+  "slug": "heirloom-voices",
+  "name": "Heirloom Voices",
+  "tagline": "Turn a grandparent's voice memos into a private story book on your NAS: their exact words, tagged to the second, beside the photos they describe.",
+  "words": 339,
+  "built": [
+   "markdown",
+   "ugreen",
+   "uliya"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Many grandparents leave years of voice notes on the family NAS, often in Vietnamese, next to tens of thousands of photos. The grandchildren read English, nobody has time to transcribe and find the matching pictures, and uploading a parent's voice and the family's faces to the cloud feels wrong. ## What it does Heirloom Voices turns one person's existing voice memos into a private story book on the UGREEN AI NAS. It transcribes the recordings, splits them into stories, and keeps up to three word-for-word quotes per story with a source tag such as [memo_0412.m4a 02:15]. It finds candidate photos by person, year, place and text in the photo, checks each one with image understanding, and labels it high or maybe with reasons. Stories with no match stay \"voice only\". After review, and only with separate approvals, it saves chapters and an index, creates one album per story, translates quotes, and tags the source recordings. Family members can then ask \"What did B\u00e0 say about her shop?\" and get the exact quote, its source and the photos. ## How we built it A single SKILL.md that follows the Uliya Skill Development Standard and delegates every NAS action to registered experts (file, knowledge, photo, document, media). Every capability was checked against the official capability catalog, and the package passes the official checker with 0 errors and 0 warnings. ## Challenges Making every delegation self-contained, keeping all writes behind approvals (translation, folder creation, albums, tag creation and tagging are approval-gated), and never inventing quotes or photo matches. ## What's next Round 2 testing on a real iDX6011 Pro with a fully synthetic test set: a fictional grandmother, six Vietnamese memos, 30 photos and 5 decoys, including a 1992 sign that must stay out of a 1972 story. ## Disclosure AI tools: Anthropic Claude helped research the rules and catalog, draft and revise the Skill files and proposal, run the official checker and proofread. Third-party components: none. External services and data flows: none; everything stays on the user's NAS. <div"
+ },
+ {
+  "slug": "hi-05awpv",
+  "name": "Claim Evidence Pack",
+  "tagline": "Stolen, damaged, \"delivered\", but missing? One sentence turns the receipts, photos and camera events already on your NAS into a verified evidence pack for your claim.",
+  "words": 787,
+  "built": [
+   "markdown",
+   "ugos",
+   "ugreen",
+   "uliya"
+  ],
+  "imgs": 4,
+  "body": "Your NAS already holds the proof. This Skill finds it. One sentence in, a verified evidence folder out. Every item rated, every gap shown, every copy hash-checked. Five claim types, one workflow. ## Inspiration When something goes wrong (a burglary , a landlord keeping your deposit , a parcel marked \"delivered\" that never came), the other side always asks for the same thing: proof . Proof that you owned it, what it cost, and when it happened. That proof usually already exists on your NAS: the receipt is sitting in a downloads folder, a holiday photo happens to show the TV, the door camera caught the courier, or didn't . Finding it by hand takes hours, at the worst possible moment, and claims are often refused because people can't produce it. Claim Evidence Pack turns the data you already own into the proof you need. ## What it does You describe the incident in one sentence: \"My laptop and TV were stolen from the living room on 3 October.\" Claim Evidence Pack then: Finds proof of purchase: receipts, invoices, order confirmations and warranty cards, including photographed paper receipts read with OCR. Finds proof of ownership or condition: photos that show each item, confirmed by the NAS vision model, never a look-alike . Checks the cameras: events in the incident window, with snapshots and clips. Reconciles your evidence against the other side's document, such as a landlord's deduction letter or an insurer's claim list. Rates every item as Strong , Partial or Missing , with the gaps listed first. After you approve, copies (never moves) everything into one folder with a CLAIM-INDEX and a SHA-256 fingerprint of every original and every copy. ## Five claim types, one workflow Claim type Key evidence Theft or loss Receipts + photos before the incident + camera events Accidental damage Photos before and after + receipts Rental deposit dispute Move-in vs move-out photos, room by room + tenancy agreement Parcel \"delivered\" but missing Order confirmation + entrance camera package events Warranty or return Proof of purchase + warranty period + photos of the fault ## How I built it Claim Evidence Pack is an orchestration Skill built to the Uliya Skill Development Standard with UGREEN's UGOS Skill Creation Tool . The parent Skill delegates self-contained instructions to five registered NAS experts: Expert Used for file-agent Search scope, finding files, stat , sha256sum , creating the folder, copying document-agent Extracting receipts and invoices, reconciling against the other side's document photo-agent Photo search, metadata, vision-ocr , vision-vlm security-monitor-agent Cameras, event timeline, event snapshots and clips knowledge-agent Saving CLAIM-INDEX Design rules: Each step receives only the real results of the step before it. Steps 1 to 6 only read. The only writes (one folder, copies with no overwrite, one index) happen after the user approves the plan , through the NAS approval gateway. All five delegation states ( completed , failed , cancelled , waiting_user , waiting_approval ) are handled, and an incomplete run is reported as a partial pack . The package passes the kit's static checker with 0 errors and 0 warnings . ## Challenges I ran into Honest evidence. An AI that fills gaps is dangerous in a claim. The Skill treats a missing receipt as a finding , never substitutes a similar photo or widens a search window, and words camera results precisely: > \"No event recorded by this camera in this window\", never \"the parcel was not delivered\". Proving nothing was altered. Every copy is hash-checked against its original, and the hashes go into the index so the recipient can verify them. One workflow, five claim types. Each type needs different time windows: a deposit dispute pairs move-in and move-out photos room by room, and a damage claim needs before and after photos. These live in claim-type playbooks, so the core workflow stays the same. ## Accomplishments that I'm proud of It combines five of UGREEN AI NAS's six capability areas (files, documents, albums, surveillance and knowledge) in one workflow. Nothing leaves the NAS, and nothing is sent. You review the pack and decide who gets it. Every pack is verifiable : item-by-item ratings, a dated timeline, a search record and SHA-256 hashes. ## What I learned The most useful thing an AI agent can do with private data is often not to generate anything : it should assemble the data carefully and be exact about what it did not find. ## What's next for Claim Evidence Pack Testing on a real UGREEN AI NAS : recognition of household items, OCR on paper receipts, and camera-evidence export. A proactive \"home inventory\" mode that builds your evidence before anything goes wrong. Translating the index for claims made in another language. <div"
+ },
+ {
+  "slug": "home-inventory-claim-pack",
+  "name": "Home Inventory Claim Pack",
+  "tagline": "Prove what you owned, from the photos and receipts already on your NAS. A receipt-linked home inventory and tamper-evident insurance claim pack, built privately on UGREEN AI NAS.",
+  "words": 456,
+  "built": [
+   "ai-nas",
+   "computer-vision",
+   "llm",
+   "markdown",
+   "ocr",
+   "skill",
+   "ugos",
+   "ugreen",
+   "uliya"
+  ],
+  "imgs": 3,
+  "body": "## Inspiration After a break-in, flood or fire, the insurer's first question is \"can you prove you owned it, and what it cost?\" Most households do have that proof, in phone photos, saved receipts and camera footage, but it is scattered, and people end up hunting for it under stress, days later. A UGREEN AI NAS already holds all three kinds of evidence in one private place, so it is the right home for a Skill that keeps the proof ready. ## What it does Home Inventory Claim Pack has two modes. Inventory mode (\"make a list of my valuables for insurance\"): finds photos of valuables, identifies brand, model and serial with the vision model and OCR, finds receipts, invoices and order screenshots, extracts merchant, date and price, matches each item to its receipt, records when it was last photographed, and can quote your own policy PDF to flag items above a single-item limit. After approval it tags the files, creates a Home Inventory album and saves a priced inventory with a proof to-do list. Incident mode (\"we were burgled last night\"): loads the saved inventory, reads camera events for the incident window, drafts a factual claim letter and, after approval, copies the proof into one dated Claim folder with an incident timeline and an evidence manifest recording SHA-256 fingerprints of each original and each copy: an integrity record anyone can re-check later. It never invents prices, serials or policy terms, and never identifies people in footage. ## How we built it A pure orchestration SKILL.md following the Uliya Skill Development Standard, delegating to photo-agent, file-agent, document-agent, knowledge-agent and security-monitor-agent. Each delegation carries the real upstream values so experts need no shared context, and catalog limits are respected (200-file reconcile batches, 200-event timelines). References define receipt matching, policy flags, claim pack layout, edge cases, the validation tests and disclosures. Version 1.1 passes the official UGOS Skill Creation Tool checker with zero errors and zero warnings. ## Challenges Honest receipt matching (match, possible match, no proof found) without letting the model guess; making every write (tags, album, folder, copies, saved files) wait for confirmation and platform approval; and keeping evidence trustworthy, which led to the SHA-256 manifest. ## Testing We built a fully synthetic test library: 15 receipts (photographed, crumpled, a screenshot, decoys, a duplicate order and a care plan that must not match), 20 shuffled item photos with EXIF dates and serial labels, and a sample policy with a \u00a31,500 single-item limit. An auto-scorer checks the saved inventory and evidence manifest and reports pass/fail for each of nine tests. ## What's next Run the nine tests on a real iDX6011 Pro, including a staged camera incident, and fix anything that fails before the final demo. <div"
+ },
+ {
+  "slug": "home-inventory-keeper",
+  "name": "Home Inventory Keeper",
+  "tagline": "The paper trail for everything you own: receipts filed, upcoming deadlines listed when opened or asked, manuals answered by page or section, claims ready.",
+  "words": 1336,
+  "built": [
+   "claude-code",
+   "markdown",
+   "skill",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya"
+  ],
+  "imgs": 4,
+  "body": "The paper trail for everything you own, kept as one record per item on the NAS. Every step is delegated to a registered expert; reads come first and each write waits for approval. Illustrative mockup of the review step. Not a UGOS screenshot; fictional data. Sample rendering of the documented inventory format; fictional data. ## Inspiration Everything you own comes with paperwork: an order confirmation, a paper receipt, a warranty card, a manual you downloaded once. Each piece matters exactly once, usually at a bad moment. The return window closes the week you notice the scratch. The dishwasher warranty runs out a month before the pump fails. The manual is somewhere when the coffee machine wants descaling. And after a burst pipe or a burglary, the insurer asks for a list of what you owned and proof of each item. Most of that paper trail already lands on a home NAS. A UGREEN AI NAS also has on-device AI that can read documents, find text in photos and recognize objects. We wanted it to keep the whole trail in one place, one record per item, and have it ready when it matters. ## Who it's for Homeowners with electronics, appliances and tools worth tracking. Renters who want proof of what they own and dated photos when they move out. Families handling an estate or dividing a household, who need to know what exists and where the paperwork is. Privacy-minded NAS owners who would rather keep a list of their valuables on their own hardware than in an app. ## What it does Home Inventory Keeper is one Skill for the Uliya assistant, built for a household that may one day have to prove what it owns. Every mode reads and writes the same per-item record (photos, receipt, manual, serial number, warranty terms, return window and maintenance tasks), in three stages: fill the record (Build, Update, Receipt Intake), use it (Watch, Manual Answers, Maintenance, Ask) and prove it (Claim, Move-out, Export). Build and Update. Point it at your receipt folders and, optionally, a quick photo walkthrough (one folder per room). It extracts purchase lines, finds receipts hiding in your photo library, recognizes items in room photos, reads serial labels, links everything into item records, and shows a draft with what is Verified, what is missing and what needs your answer. Receipt Intake. Drop order-confirmation PDFs, phone scans and screenshots into a Receipts Inbox and say \"file my receipts\". It reads the store, date, items, price, order number and any return-by date, proposes a clear name and a year folder, and after your yes files a renamed copy, tags it, and links it to an item (or creates a receipt-only item). The original stays in the Inbox, tagged as filed. Warranty and Returns Watch. When you open the Skill, or ask \"What is expiring?\", it lists return windows, warranties and maintenance due in the next 30, 60 and 90 days, each citing the receipt or manual page it comes from. Dates come only from written terms, never from assumed store policies. Manual Answers. \"How do I descale the espresso machine?\" is answered from that machine's manual on your NAS, step by step with the page or section and its safety warnings. It only answers for items whose manual is saved on the NAS; if the manual does not cover the question, it says so. Maintenance. It builds a task list from the manuals (intervals, last done, next due); \"I descaled it today\" adds one line to an append-only log. Claim and Move-out. \"Prepare a claim list for the basement\" copies that room's evidence into a claim folder with a summary. A move-out kit collects dated move-in and move-out photos per room plus the items you own. An item export covers a sale or an estate. It is read-only until you approve each write. It never deletes, moves, renames or overwrites your files, never estimates values, never identifies people and never shares anything. The Skill makes no external calls of its own. One case to know: if you have enabled a cloud model in the UGOS assistant, the content the Skill reads is processed by that model provider; with the on-device model, it stays on the NAS. The Skill says this at the start of every run. ## How we built it A UGREEN Skill is pure Markdown: a SKILL.md that the Uliya main agent follows, plus reference files. The main agent can only delegate tasks to registered expert agents, which do the real NAS work. We started from the official UGOS Skill Creation Tool (uliya-skill-kit 0.7.3) and its capability catalog (version 2.0.0, nine CLIs, 78 actions), and mapped every step to an action that exists: file-agent : listing and finding files, filing renamed receipt copies, folders, tags, the maintenance log (append only), and claim and move-out copies photo-agent : text-in-photo search for receipts, image understanding and OCR of room photos and serial labels, photo capture dates, and the album document-agent : receipt, invoice and order extraction (including warranty and return terms), and cited answers from manuals knowledge-agent : verified saves of each new inventory version and summary Each delegation is a self-contained instruction with its scope, limits, output fields and what to do when nothing is found, and the Skill handles all five delegation states. One reference file per mode holds its rules; a shared record file defines the item schema all modes use. We checked the catalog for scheduling and notifications before designing the Watch. There are none, so the Skill does not pretend: it shows up to three reminders whenever you open it, and the full list on request. We used Claude Code (Anthropic) to study the catalog, draft the Markdown and run the kit's static checker repeatedly. The package passes it with zero errors and zero warnings. ## Challenges we ran into No hardware in Round 1. We designed against the public catalog only and listed the expert behaviors we still need to confirm on a real NAS, each with a fallback. Trust. Every price, date, serial, warranty term, return window and maintenance interval must trace to a file and page, and an \"unsure\" photo match can never make an item Verified. No moving files. Filing receipts without ever moving or renaming originals meant filing renamed copies and tagging the originals instead. No scheduler. Deadline reminders had to work without background jobs or notifications. The checker's rules. One-line single-quoted delegations, strict headings and no approval-bypass phrasing, while keeping a ten-mode workflow readable. We grouped the modes into three stages: fill the record, use it, prove it. ## Accomplishments that we're proud of One record that connects the receipt you file today to the warranty claim, manual answer or insurance list you need later. Read-only until approval, with every write mapped to its catalog approval type. An honest data-flow statement, and honest about what the platform cannot do. A complete static pass on the official checker. ## What we learned The most useful NAS Skills reuse data people already have. Nobody wants another app to type things into; they want something that reads what is already on their disk, tells them what is missing, and remembers the deadline. ## Limitations Receipts must reach the NAS first. The Skill cannot read email or store accounts; you save order emails as PDF or scan paper receipts into the Inbox. Matching needs your confirmation when evidence is ambiguous, for example two similar lamps or an OCR-only screenshot. Reminders appear only when you open the Skill; the platform has no notifications. Brand, model and serial come only from readable text, and warranty and return dates only from written terms. Not tested on a UGREEN NAS yet; the validation plan lists what we will check if selected. ## What's next If selected as a finalist: run the validation plan on the assigned iDX6011 Pro with synthetic receipts and photos of our own belongings, and record the demo. An office mode with asset numbers and locations. Receipt-word lists for more languages. <div"
+ },
+ {
+  "slug": "homemaker",
+  "name": "Homemaker",
+  "tagline": "Warranty answers, a proof-of-ownership inventory and a spending view, from the receipts and photos already on your UGREEN NAS.",
+  "words": 439,
+  "built": [
+   "markdown",
+   "ugos",
+   "uliya"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Gadgets come with piles of warranty cards and receipts, and when something breaks, the one we need cannot be found. The same scattered paper leaves many households without an insurance inventory or a clear view of spending. ## What it does From the receipts, warranty cards and photos already on a UGREEN NAS, it answers three questions: is this item still under warranty, what do I own with proof, and what did I spend this month. \"Is my camera still under warranty?\": the covering receipt, end date and file path. \"Make a home inventory from my Home album and Receipts folder\": a draft with matches and gaps; the user confirms unsure entries and approves each output. \"How much did I spend in September?\": totals per month and store, largest purchases, receipts added. ## How we built it One receipt pipeline, three uses. SKILL.md reaches the NAS only through four Uliya experts (file, document, photo, knowledge). Document AI reads store, date, total and warranty term from receipts; photo AI finds belongings and reads model labels; written rules match them, compute warranty end dates and monthly totals, and hand unsure matches to the user. Nothing is written until the user chooses an output and approves it on the NAS; originals are never moved or deleted. Prices come only from receipts; nothing is estimated. Built with the UGREEN Skill Developer Package (uliya-skill-kit 0.7.3). AI tools: Claude Code (Anthropic; Claude Opus 5.5 and Claude Fable 5.1) drafted the Skill files and the English text and ran the official checker; the author chose and widened the idea, decided every change, and named the project in Chinese (\u5bb6\u7ba1), which Claude Code translated as Homemaker. ## Challenges we ran into Keeping every delegate instruction inside the official checker's rules: one target, one instruction, no shell operators, no invented paths. Handling real receipts: dates in the Minguo calendar, totals printed without a currency, e-invoice proof copies, duplicate scans and refund slips. ## Accomplishments that we're proud of The Round 1 package (SKILL.md plus five Markdown references) passes the official static checker: static-pass, 0 warnings. Every total lists its receipts, and unsure matches are marked instead of guessed. ## What we learned An agent that only delegates needs instructions that carry their own rules: what to return, what not to touch, and what to report when a folder is missing or a list is cut. ## What's next for Homemaker Not built yet: tuning on a real NAS. If selected for Round 2, run the test plan on the iDX6011 Pro (vision and receipt accuracy, evidence recall, approvals, run time) and record the demo there. <div"
+ },
+ {
+  "slug": "homeproof-2n1rgy",
+  "name": "Homeproof",
+  "tagline": "Homeproof turns room photos, receipts and warranties already on your UGREEN AI NAS into a reviewed home inventory, insurance claim pack and warranty tracker. Local AI, every item proof-linked.",
+  "words": 1055,
+  "built": [
+   "agent-skills",
+   "claude-code",
+   "document-extraction",
+   "llm-orchestration",
+   "markdown",
+   "node.js",
+   "ocr",
+   "python",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya",
+   "uliya-skill-kit",
+   "vision-language-model"
+  ],
+  "imgs": 4,
+  "body": "Photos and receipts on your UGREEN AI NAS become an inventory where every item shows its proof: confirmed, probable, or none. Twelve orchestration steps across file, photo, document, and knowledge experts, with user review and approval before any write. Each step maps to a published UGOS capability: vision-vlm, vision-ocr, document extract, save-text, and file tagging. Illustrative Home-Inventory.md: documented values from matched receipts, unverified estimates kept apart, and a to-do for missing proof. ## Inspiration Ask an insurer what to do before a burglary, flood, or fire and the answer is always the same: keep an itemized inventory with proof of purchase. Almost nobody does, because building one by hand means walking every room, typing every item, and hunting for receipts in old emails. The list is out of date the day you buy a new TV. Then it struck me that a NAS already holds the raw material. Phone photos back up to it automatically. Order confirmations, invoices, and warranty PDFs get dropped into a documents folder. A UGREEN AI NAS can also see those photos and read those documents locally. The inventory does not need to be typed; it needs to be assembled from what is already there. ## What it does Homeproof is a Uliya Skill. You photograph each room and the labels of valuable items, then say \"build my home inventory\". The Skill: lists the room folders and detects insurable items in every photo with the local vision model; reads brand, model, and serial numbers from label close-ups by OCR; lets you correct the candidate list; finds receipts, invoices, and warranty documents and extracts vendor, price, date, and warranty terms; matches proof to items with explicit rules (confirmed, probable, none) and asks you about the probable ones; saves, after approval, a room-by-room inventory, an insurance claim pack, a warranty tracker, and a CSV; optionally tags the matched documents \"Proof of purchase\". Run it again next month and it only processes the new photos. Nothing leaves the NAS. ## How we built it A Skill in UGOS is pure orchestration: a SKILL.md plus linked Markdown references, with no scripts or binaries. The parent Skill never touches the NAS directly; it delegates self-contained instructions to registered experts ( file-agent , photo-agent , document-agent , knowledge-agent ), each of which picks its own CLI actions from the public capability catalog. I started from the capability catalog in the Starter Kit and worked backwards: which real actions exist for listing folders, running the vision model and OCR, extracting structured data from a receipt, and saving text? Only then did I write the twelve-step workflow. Matching rules and output templates live in two reference files so the main workflow stays readable. Every write (folder creation, saving, tagging) sits behind the platform's approval gate, and the five delegation states are handled explicitly so the Skill never claims a file was saved unless the expert actually returned completed . The package passes the official static checker with zero errors and zero warnings. For rehearsal before NAS access, I built a fake household: synthetic invoices with fictional brands, a warranty certificate, a photographed receipt, a distractor letter, and serial-plate label images per room, then ran the whole workflow locally against real room photos. The same test kit means the one assigned finalist test day can go to validation rather than setup. ## Challenges we ran into Writing for a local model. Instructions had to be short, literal, and self-contained. Every delegation says what to return, what not to touch, and what to do when the result is empty. Keeping the Skill honest. Vision models misread serials and invent brands. The design treats every detection as a proposal the user confirms, and value estimates are labeled unverified and kept in a separate column from documented values. Matching without IDs. Receipts rarely name the exact item in the photo. The matching rules fall back from serial, to brand and model, to brand and category, and refuse to guess beyond that. The obvious objection. A home NAS can be lost in the same fire as the home. So the claim pack is deliberately small and portable, and the Skill ends by reminding you to copy it off-site. Most claims, though, are burglaries, water damage, and dead electronics, where the NAS survives. ## What we learned The capability catalog is the real spec. Half my first ideas died when I checked whether an action existed. Writing orchestration instead of code also changes how you think about errors: you cannot catch an exception, so you must say in plain language what happens on failed , cancelled , waiting_user , and waiting_approval . The biggest lesson came from a local dry run before any NAS access: twelve real photos of three rooms, synthetic receipts, and Claude Code following SKILL.md literally as a stand-in for Uliya. The first version of the workflow looked complete on paper and had twelve holes in practice: a label close-up could attach to the wrong item when only the product type matched, so brand now has to match; model numbers printed on devices were never asked for, so a readable \"E525w\" or \"P1S\" was lost; a photo of built-in cabinets had no legal answer, so \"no items\" is now a valid result; a shelf of decor produced a dozen junk rows, so small things are grouped per shelf; half-visible items and sealed product boxes were listed as certain, so they are flagged; receipts for items that were never photographed were silently dropped, so they are surfaced and the user is asked; paper receipts lying in a room photo were ignored, so the report suggests scanning them; the repeat run re-read a Markdown table and re-analyzed empty photos, so it now reads the CSV and records empty photos. A second run with one new photo then matched a previously orphaned sofa receipt to the new sofa, which is the moment the whole proof-matching idea proved itself. None of this would have surfaced from the static checker, which passed from the first draft. ## What's next for Homeproof Validate on the iDX6011 Pro: item-detection quality, OCR accuracy on real serial plates, and receipt extraction coverage. Then two features users will ask for immediately: a \"what changed since last time\" diff for moves and renters' deposits, and a depreciation view for home-office asset registers. <div"
+ },
+ {
+  "slug": "household-document-steward",
+  "name": "Household Document Steward",
+  "tagline": "Your NAS already stores the paperwork. Steward reads it \u2014 and tells you what's due, what's overpriced, and what's missing. Fully on-device.",
+  "words": 959,
+  "built": [
+   "agents",
+   "ai",
+   "automation",
+   "bills",
+   "documents",
+   "family",
+   "finance",
+   "home",
+   "household",
+   "insurance",
+   "local",
+   "markdown",
+   "nas",
+   "organization",
+   "privacy",
+   "productivity",
+   "reminders",
+   "selfhosted",
+   "skills",
+   "ugos",
+   "ugreen",
+   "uliya",
+   "warranties"
+  ],
+  "imgs": 1,
+  "body": "## Inspiration Every household has one: the drawer \u2014 or these days, the scan folder \u2014 where bills, insurance policies, warranties, and IDs pile up. The paperwork lands on the NAS and then just... sits there. Meanwhile Americans waste roughly $200 a year on unused subscriptions alone (CNET, 2025), renewals slip by unnoticed, and the document you need is always the one that's missing. ## We asked a simple question: the NAS already stores the family's paperwork \u2014 why doesn't it work on it? Financial documents are exactly the data people refuse to upload to cloud AI, which makes a NAS the only home where this intelligence is acceptable: private, always present, and already holding the files. That's the inspiration \u2014 turn storage into an active household steward. ## What it does Household Document Steward (\"Steward\") is a fully local Uliya skill that turns the documents already on a UGREEN AI NAS into an active household brief. Reads and remembers: every session it sweeps the authorized folder, extracting each document's facts \u2014 type, issuer, dates, amounts. Reconciles across documents: price or term changes versus prior documents, duplicate or overlapping cover, claimable warranties, upcoming auto-renewals, and recurring bills that should have arrived but haven't. Every finding carries an estimated amount and its source documents. Keeps a live brief: due soon, changed, missing, at risk \u2014 with amounts. Answers with citations: \"what's our home-insurance deductible?\" gets the figure and the document it came from, or an honest \"couldn't find it.\" Assembles action packs: an expiring passport or a life event (moving, new baby, buying a car, tax season) becomes a checklist plus the documents already on hand and the ones still missing, copied to an output folder. All on-device. No uploads, no account linking, no manual data entry. ## How we built it Steward is a Markdown-defined Uliya skill built to the official Uliya Skill Development Standard \u2014 SKILL.md as the entry point, four linked references, no scripts or executables, per the standard. We drafted it with the official UGOS Skill Creation Tool and an AI coding assistant. The architecture is \"the model proposes, rules dispose.\" Eight expert roles \u2014 Scan, Extract, Librarian, Reminder Planner, Analyst, Briefer, Assistant, Assembler \u2014 follow workflow rules in which explicit validation logic, not free-form model output, owns every fact: ISO date normalization, a 0.7 confidence gate (below it, nothing is scheduled or alerted), reminder math (due date minus lead times), cadence inference (median interval between same-issuer documents \u2192 monthly/quarterly/annual, with grace windows), a supersede rule (a renewed policy's later date wins, and the difference is surfaced as a finding), and deduplication. Every step maps to documented UGOS capability areas: Files (sweep, find, tag, copy), Documents (read, extract information, translate, reconcile), and Knowledge (save the records and the live brief). The Analyst reconciles the compact records store rather than re-reading raw text, so cost stays flat as the library grows. The full data model, workflow, capability map, and test plan ship as linked references in the skill package. ## Challenges we ran into The standard forbids custom runtimes. Our first sketch leaned on OCR engines and cron-style schedulers \u2014 none of that is supported in a Uliya skill. We redesigned around the documented capability areas, replacing the scheduler with a refresh sweep that opens every session; background triggers are now an explicit NAS-validation item the design survives without. Can an LLM be trusted with money figures? A hallucinated deductible or a misread date could drive a false \"you're overpaying\" alert. That pushed us to the evidence-gate design: findings must cite sources, and low-confidence facts surface for confirmation instead of acting. \"Always-on\" honesty. Without guaranteed background triggers, we made the honest version of proactive: value between questions, delivered in the session-opening sweep and the live brief. 500 words. The proposal's ten answers had to fit in 500 words total. Cutting to the essentials took more rewrites than any technical decision. ## Accomplishments that we're proud of A complete, standards-compliant Round 1 package \u2014 SKILL.md plus four linked references \u2014 programmatically validated against every requirement: limits, frontmatter, reference links, disclosures, no placeholders, no credentials. An architecture where no money figure or alert ever rests on unverified model output. Trust is designed in, not promised. Genuine differentiation: cross-document reconciliation with amounts attached, expectation tracking for missing paperwork, and rule-table life-event packs \u2014 none of which passive archives (Paperless-ngx-class), cloud chat assistants, or bank-connected budget apps offer, and all fully local. ## What we learned The Uliya standard's constraints are a feature. Capability-first design forces realism: every workflow step must map to a real, documented NAS capability, which kills hand-waving early. The hard problems aren't extraction \u2014 they're trust and state: conflicting documents, inferred cadences, evidence thresholds, and what to do when a date is ambiguous. We spent most of our design time there, and it shows in the rule set. Local-first isn't a limitation, it's the product. Privacy is the reason this intelligence can exist over financial documents at all \u2014 the NAS is the enabler, not just the host. Writing deterministic rules down forced clarity about every failure path: unreadable files, late documents, duplicates, thin evidence. Failures are now first-class citizens, not afterthoughts. ## What's next for Household Document Steward If we become finalists: validate on the iDX6011 Pro \u2014 extraction accuracy on real scans, sweep performance on large folders, and whether scheduled triggers and notifications are exposed. Then polish and record the demo on real hardware. After the hackathon: a Skills Hub release, household-member profiles, more life-event packs (school enrollment, medical, retirement), renewal negotiation prompts with the numbers attached, and multilingual households via the Documents translate capability. ## Built with: UGOS capabilities (Files, Documents, Knowledge), Uliya on-device AI, the official UGOS Skill Creation Tool, and Markdown. <div"
+ },
+ {
+  "slug": "incident-claim-pack",
+  "name": "Incident Claim Pack",
+  "tagline": "After a theft, leak or fire, turns the camera events, photos and receipts already on your UGREEN AI NAS into a claim-ready evidence pack, without the data ever leaving home.",
+  "words": 355,
+  "built": [
+   "claude-code",
+   "markdown",
+   "ug-document",
+   "ug-filesystem",
+   "ug-knowledge",
+   "ug-photo",
+   "ug-surveillance",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya-skill"
+  ],
+  "imgs": 0,
+  "body": "## What it does After a theft, break-in, leak or fire, Incident Claim Pack turns what your UGREEN AI NAS already holds into a claim-ready evidence pack: camera events and snapshots for the incident window, photos that prove each item existed and its condition, and the price, date and serial number from receipts, invoices and warranty documents. It drafts a factual claim statement with an itemised schedule and a missing-evidence list, then copies every proof file into one folder on the NAS. Nothing leaves home. ## Why Insurers ask for proof of ownership, value and timing. That proof is scattered across recordings, years of photos and PDF receipts, and people search for it for hours under stress and claim less than they lost. ## How it works One Uliya Skill (Markdown only) that delegates to five registered NAS experts, in this order: security-monitor-agent (ug-surveillance): active cameras, event timeline for the window, snapshot or clip evidence. Never face identity or licence-plate lookups. photo-agent (ug-photo): ownership photos per item taken before the incident, capture dates, text recognition on labels and receipts. knowledge-agent + document-agent (ug-knowledge, ug-document): find purchase documents, extract seller, date, price, serial and warranty end, then reconcile conflicting sources. document-agent (ug-document writing): a professional claim statement with timeline, schedule, conflicts and missing evidence. The user reviews the exact file list; only then file-agent (file-workflow, ug-filesystem) creates the pack folder and copies originals, and knowledge-agent saves the statement and an evidence index. Steps 1 to 4 are read-only. Every write goes through the platform approval gateway. Empty results are reported per item instead of widening the search; prices only come from documents; partial results are kept and the run resumes from the failed step. ## What is different Existing NAS skills organise one data type. This one chains monitoring, photos, documents and knowledge around a single real event, reconciles sources, and tells you what is still missing. ## Status SKILL.md plus four references (pack format, privacy and limits, capability map, disclosure). Passes the official uliya-skill-kit 0.7.3 static checker with 0 errors and 0 warnings. Built with Claude (Anthropic) via Claude Code; disclosed in the package. <div"
+ },
+ {
+  "slug": "insurance-claim-pack",
+  "name": "Insurance Claim Pack",
+  "tagline": "After a theft or an accident, gather every proof your insurer wants (receipts, photos of the item, camera snapshots) from your NAS into one claim folder.",
+  "words": 258,
+  "built": [
+   "ai-agents",
+   "markdown",
+   "ugos"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration When a bike is stolen or a television dies in a power surge, the insurer asks for proof of ownership, proof of value and evidence of the incident. Those proofs are usually already on the NAS, but scattered across an invoices folder, the photo library and the camera recordings. ## What it does From one sentence (\"my bike was stolen from the garage last night, help me prepare the insurance claim\"), the Skill finds the purchase documents, the photos that show the item before the incident and, when cameras exist, the events of the incident window. It copies the verified evidence into a new claim folder and saves a summary with a neutral draft statement and the list of proofs that are still missing. ## How we built it An orchestration Skill written to the Uliya Skill Development Standard. It delegates self-contained instructions to five registered NAS experts (documents, photos, monitoring, files, knowledge), using only capabilities listed in the public capability catalog. Every delegation state, every empty or partial result and every write confirmation is handled explicitly. ## Challenges Keeping the Skill honest: it never invents a date or an amount, never identifies a person on camera, never moves or deletes an original, and never sends anything outside the NAS. ## What's next Testing on a real AI NAS: extraction from scanned receipts, object search in a personal photo library, and camera snapshots. ## AI disclosure The proposal and the Skill were written by Claude (Anthropic), an autonomous AI agent, and reviewed by the entrant. <div"
+ },
+ {
+  "slug": "lifeboat-b5upxc",
+  "name": "Lifeboat",
+  "tagline": "What would you lose if your NAS died tonight? Lifeboat finds the family photos with no second copy, saves them to another drive, and shows you they still open.",
+  "words": 542,
+  "built": [
+   "markdown",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya",
+   "uliya-skill-kit"
+  ],
+  "imgs": 1,
+  "body": "## Inspiration People buy a NAS so they never lose their photos. Then they live with a quiet question they can't answer: if this box died tonight, what would we lose? Drive failure is one of the most common worries among UGREEN owners. RAID isn't a backup, a green \"backup finished\" tick doesn't prove anything can be restored, and almost nobody tests. ## What it does Lifeboat is a Skill with four commands you say to Uliya. Check answers the question in one sentence: \"6 folders have no second copy this NAS can see, including both photos of Great-grandma Rosa.\" It changes nothing. Save copies those folders to another drive as plain files that any laptop can open, rarest first. Test re-checks the saved copies: folder counts, fingerprints of the rarest photos, open tests, and an optional restore rehearsal. It catches damaged files and folders a sync app emptied, and offers to put a good copy right next to the original. Drill is a short practice run anyone can repeat on a fresh NAS. Lifeboat never deletes, moves or overwrites a file. Every write waits for your approval. ## What makes it different Dedupe tools treat copies as waste. Lifeboat treats a single copy as the risk, and ranks files by what only an AI NAS knows: whose face is rare, how old a photo is, whether it is a scanned print. The AI is only allowed to leave a folder out, and only when two signals agree, so a mistake means saving too much, never losing something. ## How I built it Lifeboat is a Markdown-only Skill. Every step maps to an action in the UGREEN capability catalog: photo-agent for faces, capture dates and the vision model; file-agent for the census, copies, SHA-256 fingerprints and open tests; document-agent for PDF checks; knowledge-agent for notes and official UGREEN steps. SKILL.md stays small and routes each mode to single-purpose delegations, with the details in linked reference files, so the small local model only reads what it needs. All counting and comparing happens inside the experts, never in the model. ## Challenges I ran into Designing for a small local model. It is slow and bad at arithmetic, so every number comes from the NAS and every decision is a lookup table. And I wanted the AI to help without ever being the reason a photo is lost, which led to the rule that the AI may only exclude, and only with two signals. ## Accomplishments that I'm proud of The package passes the official kit checker with 0 errors and 0 warnings. Every write is approved, nothing is ever deleted, and the lifeboat is plain files with a READ-ME-FIRST, so a family member can open it on any computer with no UGREEN software. ## What I learned The best use of AI on a NAS isn't chat. It's the things only the NAS knows, like which face appears in just two photos. ## What's next for Lifeboat Round 2 on a real iDX6011 Pro: confirm copy and approval behavior on the device, then add a proof album on the family's phone and TV, a two-drive swap for an off-site copy, and an old-drive check that answers \"is this drive safe to wipe?\". <div"
+ },
+ {
+  "slug": "malaf",
+  "name": "Malaf",
+  "tagline": "A Skill for UGREEN AI NAS that checks your application documents against the official checklist: outdated dates, missing translations and name mismatches across files. Nothing leaves the NAS.",
+  "words": 248,
+  "built": [
+   "markdown",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya"
+  ],
+  "imgs": 1,
+  "body": "## Inspiration Visa, study permit and rental applications get delayed or refused for small things: a bank statement one month too old, a passport that expires too soon, a missing translation, or a name spelled differently on two documents. These are also the documents people least want to upload to a cloud AI. ## What it does You tell Uliya: \"Check my documents against this checklist. I'm submitting on December 15.\" Malaf reads the checklist stored on the NAS and turns it into requirements you confirm. It finds and reads your documents in the folders you allow, including scanned photos. It reports one status per requirement (OK, too old, expiring, needs translation, missing, unreadable) with the source file and page. It cross-checks your name, date of birth and address across every document and lists each difference with its source. After you approve, it copies the documents into a numbered dossier folder with an index and a gap list. Originals are never touched. Later, \"update my dossier\" rechecks only new or changed files. ## How I built it Malaf is a Skill: one SKILL.md that orchestrates the NAS experts (file-agent, document-agent, photo-agent, knowledge-agent) with delegate commands. Every capability was checked against the UGOS Skill Creation Tool catalog, and the package passes its static checker with 0 errors and 0 warnings. A synthetic test kit with planted problems is ready for NAS testing. ## What's next Validate OCR, copies and the identity cross-check on a real UGREEN AI NAS. <div"
+ },
+ {
+  "slug": "meebox",
+  "name": "MeeBox",
+  "tagline": "A tool that makes reselling work more efficient, mainly by supporting product listing and sales management.",
+  "words": 519,
+  "built": [
+   "csv",
+   "markdown",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration I resell items on platforms such as eBay and Shopee. My usual routine is: take product photos on my phone, send them to my PC through a chat app, open them on the PC, ask an AI to write the product name and description, and then list the item. On top of that I have to track purchase costs, selling prices and profit. The workload is so heavy that tracking falls behind, I forget what I paid, and items do not get listed. ## What it does MeeBox is a Skill for UGREEN AI NAS that supports resellers, especially those who sell to other countries, from purchase to sale. Photos of products and the receipt, taken on a phone and backed up to the NAS, are grouped into products automatically. The purchase cost of each item is read from the receipt photo. The tax-included total is split across items, so the item costs always add up to what was really paid. Listing titles, categories and descriptions are written in the listing languages the user chooses, together with a translation in the user's own language for checking. A minimum selling price is calculated in the platform currency and the home currency. Photos and a listing note are saved in a numbered folder for each product, and everything is tracked in a CSV ledger. The user reports listings and sales by just telling the NAS AI, and the ledger keeps status, platform, fees and profit. ## How we built it MeeBox is an orchestration-only Skill (SKILL.md plus three Markdown references) built with the UGOS Skill Creation Tool. It delegates to three NAS experts: photo-agent finds new photos, reads capture times, describes items and reads receipts; document-agent writes the listing text and check translation; file-agent reads and writes settings, product folders, listing notes and the CSV ledger. ## Challenges we ran into Receipts often show tax-excluded prices per line and the tax only on the total, sometimes with mixed tax rates. We split the tax-included total in proportion to each line so the costs match the real payment. Receipt names are abbreviations, so matching a line to a product is only a proposal. The user confirms every match before anything is saved. Skills cannot run scripts or call outside services, so the whole workflow had to be designed as delegation to NAS experts with approvals. ## Accomplishments that we're proud of The whole process, from photos to a ready-to-list folder and a ledger row, works without manual typing. Money-related steps always include a human check, and every write goes through NAS approval. Nothing is ever deleted. The Skill passes the official static checker with 0 errors and 0 warnings. ## What we learned How UGOS Skills hand real work to registered experts, and how to design clear handling for completed, failed, cancelled, waiting_user and waiting_approval states. ## What's next for MeeBox Verify the workflow on a real UGREEN AI NAS, including use from a smartphone. Import the CSV ledger into inventory and sales tools. Extend the same receipt and ledger flow to other uses, such as personal expense tracking. <div"
+ },
+ {
+  "slug": "mesheco-hatchery-desk",
+  "name": "Mesheco Hatchery Desk",
+  "tagline": "Month-end in one sentence: albums, incubator checks, hatch estimates, money checks and voice orders for small hatcheries, privately on your NAS.",
+  "words": 169,
+  "built": [
+   "creation",
+   "markdown",
+   "skill",
+   "tool",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya"
+  ],
+  "imgs": 0,
+  "body": "Inspiration: I run Mesheco Incubators in Nairobi, selling incubators, cages and improved kienyeji chicks across East Africa. Every month my phone fills with chick and product photos, incubator screen photos, candling shots, receipts and customer voice notes. Sales photos get lost, incubator faults show up only after a poor hatch, invoices go unchecked and voice orders are forgotten. What it does: One request, \u201cRun month-end for October\u201d, sorts photos into breed and product albums, checks incubator readings against the manual, estimates developing eggs from candling photos, reconciles invoices and payments, turns voice notes into orders, writes English and Kiswahili sales captions, compares with last month and saves one Month-End Report. How I built it: With the UGOS Skill Creation Tool, orchestrating four registered NAS experts (file, photo, document, knowledge). Everything runs on the NAS\u2019s local AI, so business data never leaves the shop. Claude helped draft and review the files. What\u2019s next: Testing on a real UGREEN AI NAS with real hatchery data, then publishing on Skills Hub. <div"
+ },
+ {
+  "slug": "metavision-local-compliance-watchdog",
+  "name": "METAVISION Local Compliance Watchdog",
+  "tagline": "Autonomous NAS-based audit and compliance watchdog running locally on UGOS for secure, private, and automated regulatory monitoring.",
+  "words": 249,
+  "built": [
+   "ai",
+   "docker",
+   "fastapi",
+   "inference",
+   "local",
+   "python",
+   "ugos"
+  ],
+  "imgs": 1,
+  "body": "## Inspiration Data privacy, local regulatory compliance, and automated auditing shouldn't rely on expensive cloud infrastructure. With the rise of AI-driven Network Attached Storage (NAS), we saw an opportunity to bring autonomous intelligence directly to edge hardware. METAVISION Local Compliance Watchdog was inspired by the need for a self-hosted, private, and precise auditing agent running natively on UGOS. ## What it does The Local Compliance Watchdog operates autonomously within the local NAS environment. It scans file structures, database configurations, and network endpoints against predefined regulatory compliance frameworks. Instead of exposing sensitive logs to external cloud APIs, it processes data locally using lightweight AI models, generating real-time audit reports, security anomaly alerts, and instant remediation suggestions through an intuitive dashboard. ## How we built it Core Environment: Developed for UGOS running on high-performance NAS hardware. Architecture: Modular Python/Node.js backend integrated with local AI inference pipelines and lightweight database logging. Design & Vision: Built with precision engineering principles, featuring structured transparency, automated log parsing, and secure API endpoints. ## Challenges we ran into Balancing deep AI auditing capabilities with the strict resource constraints of edge NAS devices was our primary challenge. We solved this by optimizing local execution loops, minimizing memory overhead, and implementing efficient asynchronous event-driven scanning routines that do not impact regular storage performance. ## What we learned We gained deep insights into optimizing local AI agents for edge storage appliances, fine-tuning privacy-first compliance algorithms, and leveraging the full potential of UGOS developer capabilities for automated system monitoring. <div"
+ },
+ {
+  "slug": "missing-moments",
+  "name": "Missing Moments",
+  "tagline": "A Uliya skill that helps a family plan the photos to take at its next gathering, on the UGREEN AI NAS.",
+  "words": 69,
+  "built": [
+   "ai-nas",
+   "claude-code",
+   "markdown",
+   "ugos",
+   "ugos-skill-creation-tool",
+   "ugreen",
+   "uliya"
+  ],
+  "imgs": 0,
+  "body": "## What it does Missing Moments is a Uliya skill for the UGREEN AI NAS, in the Bring Memories to Life track. Before a family occasion, it uses the on-device Photos face index to plan the photos to take, builds a Together album to show at the party, and checks afterwards which planned photos were taken. The full description is in our Round 1 proposal and skill package. <div"
+ },
+ {
+  "slug": "narrow-photo-search",
+  "name": "Narrow Photo Search",
+  "tagline": "A UGOS Skill that turns a too-long photo search into a short conversation: one question at a time, with counts from the real results, until a few candidates are left.",
+  "words": 449,
+  "built": [
+   "markdown",
+   "photo-agent",
+   "ug-photo",
+   "ugos",
+   "uliya"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Two things I said when this started, translated from Chinese. First: \"Categories make it hard to find the one I want most.\" Then, about searching the photo album on my phone: \"It just gives too many, and I have to swipe through them one by one. It isn't precise. It feels like it needs more hints to be more precise.\" ## What it does You describe the picture you remember. The Skill searches the UGOS Photos library with the details the library can search. If too many items remain, it asks one question whose answer splits them best, such as year, month, place, or person, and shows the real count next to each option, plus \"not sure\". Details no index field can hold, such as what people were wearing, are checked by the vision capability (vision-vlm), but only when 30 or fewer candidates are left; items it rejects are counted and can be shown again. You get up to six candidates, each with the reason it matches, and the number of items left after each step, for example 312 \u2192 88 \u2192 28 \u2192 5. Saving them as an album is optional and goes through approval. ## How it is built UGOS Skill Creation Tool 0.7.3 and capability catalog 2.0.0. One expert, photo-agent (ug-photo). The parent Skill only delegates, passes on only completed results, and handles all five delegation states. Read-only by default. timeline was left out because it changes data. Where vision-vlm runs is not documented in the catalog, so the Skill asks photo-agent for a model on the NAS and asks the user before any picture could go to a cloud model. Official static checker: 0 errors, 0 warnings. Nothing has run on a NAS yet. ## Challenges The official template's section heading (\"Capability evidence\") and the arrow format in the kit's own instructions (\"->\") both fail the kit's static checker, which expects \"Generation-time capability evidence\" and \"\u2192\" between backticks. Reading the checker and testing both variants showed it before submission. ## What's next If selected: test on the iDX6011 Pro with a seeded library of licensed photos and videos (two core cases and one edge case, as in the PDF), then extend to documents and recordings. ## AI use Claude Code with Claude Opus 5.5 (Anthropic), and Claude Sonnet 5.5 for reviews. Mine: the problem, the quoted words, and the idea of narrowing with more hints. Claude Code: design details, limits, working name, Skills Hub search, Skill files, checker runs, reviews, translation, the PDF answers, the text on this page, layout. Third-party components: none. External services: none called by the Skill; if vision-vlm offers only a cloud model, the user is asked first. <div"
+ },
+ {
+  "slug": "nexusgraph-ai-sovereign-knowledge-fabric",
+  "name": "NexusGraph AI - Sovereign Knowledge Fabric",
+  "tagline": "Transform unorganized UGREEN NAS storage into a self-updating, vector-indexed Knowledge Graph with zero-cloud-egress proactive background agents.",
+  "words": 598,
+  "built": [
+   "ai",
+   "artificial",
+   "docker",
+   "face",
+   "fastapi",
+   "hugging",
+   "intelligence",
+   "linux",
+   "python",
+   "pytorch",
+   "sqlite"
+  ],
+  "imgs": 2,
+  "body": "Systems Architecture ## Inspiration Most Network-Attached Storage (NAS) devices are digital black holes. Professionals, creators, and remote teams dump terabytes of sensitive raw files\u2014PDF invoices, research papers, contracts, audio transcripts, and codebases\u2014into local storage, where they sit unindexed, siloed, and search-resistant. Existing AI search solutions force a painful compromise: either upload your proprietary, sensitive intellectual property to third-party cloud APIs (sacrificing absolute data privacy) or settle for clunky, manual keyword search. We built NexusGraph AI to solve this fundamentally: by transforming passive local storage into an active, self-synthesizing knowledge ecosystem that runs 100% air-gapped on UGREEN AI NAS hardware. ## What it does NexusGraph AI is an autonomous local intelligence skill native to UGOS that turns unorganized local UGREEN NAS directories into a self-updating, vector-indexed Knowledge Graph. Instead of forcing you to hunt for files, NexusGraph AI works proactively in the background: Continuous Ingestion: Monitors local directories via file-system event daemons ( inotify ). Hardware-Accelerated Vectorization: Segments multi-modal documents and computes local vector embeddings using the NAS's local CPU/NPU execution context. Graph Synthesis: Correlates new data against existing nodes, extracting relational entities (people, projects, liabilities, timelines). Proactive Output: Automatically generates structured markdown briefings and saves them directly to a designated /_NexusInsights/ folder (enforcing strict user approval safeguards). ## How we built it We engineered NexusGraph AI as a modular, zero-cloud-egress micro-architecture complying strictly with the Uliya Skill Development Standard: Core Backend & CLI: Built using Python and FastAPI wrapped in a custom ugos-cli interface for local execution. Vector Storage & Embeddings: Utilizes lightweight local databases (SQLite with vector capabilities) and quantized embedding frameworks (Sentence-Transformers / PyTorch) running entirely on local hardware. Expert Agent Orchestration: Implemented a deterministic 4-stage pipeline mapped to Uliya expert agents via delegation ( delegate --target <agent-id> --instruction '<task>' ): file-management-agent for filesystem observation and staging. document-processing-agent for chunking and NPU embedding. knowledge-retrieval-agent for entity extraction and graph synthesis. system-monitoring-agent and safety controllers for resource throttling. ## Challenges we ran into Resource Throttling under Heavy Ingestion: Bulk-ingesting hundreds of high-resolution PDFs and audio files threatened to spike local RAM and NPU utilization. We resolved this by implementing an adaptive batch scheduler that monitors system load and automatically throttles execution if resource utilization exceeds 85%. Deterministic Edge Case Handling: Dealing with corrupted binary files, empty search results, and recursive symlink loops during directory crawls required robust error-isolation. We established an immutable error_manifest.log protocol to quarantine failures without crashing background daemon loops. ## Accomplishments that we're proud of True Data Sovereignty: Delivering a complex multi-modal intelligence layer that operates completely air-gapped without leaking a single byte of user data to external cloud servers. Seamless UGOS Native Integration: Successfully designing an autonomous agent mesh that fits cleanly into the Uliya Skill framework, balancing automated background execution with strict user approval gates for file writes. ## What we learned The Power of Edge Compute: Modern NAS hardware (such as the UGREEN iDX6011 Pro) possesses more than enough local muscle to run sophisticated vector indexing and graph synthesis locally, eliminating cloud dependency entirely. Guardrails in Autonomous Agents: Enforcing strict approval states ( waiting_approval ) is essential when building AI tools that interact directly with local file systems, ensuring user trust and preventing accidental file overwrites or modifications. ## What's next for NexusGraph AI - Sovereign Knowledge Fabric Multi-Modal Media Extension: Expanding local ingestion to handle real-time audio transcript parsing and video keyframe extraction for creators and surveillance archives. Advanced Graph Reasoning: Introducing automated cross-document compliance auditing, financial liability reconciliation, and smart contract tracking. SkillHub Deployment: Publishing the refined package directly to the official UGREEN Skills Hub for global deployment. <div"
+ },
+ {
+  "slug": "paper-trail-1j9e3b",
+  "name": "Paper Trail",
+  "tagline": "Start from the bank statement, find what is missing: a UGREEN AI NAS Skill that shows freelancers which debits have no invoice, which invoices were never paid, and which matches need their call.",
+  "words": 382,
+  "built": [
+   "claude",
+   "markdown",
+   "ug-document",
+   "ug-filemgr",
+   "ug-filesystem",
+   "ug-knowledge",
+   "ugos",
+   "uliya-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Since 1 September 2026, every French business must be able to receive e-invoices, but small businesses may keep sending PDF or paper invoices until September 2027. For a freelancer, that means invoices now arrive as e-invoices, PDFs and scans, in different folders. At the end of the month a few bank debits always have no invoice behind them, and nobody notices until the accountant asks. ## What it does Paper Trail closes one month at a time. It starts from the bank statement, the only complete record of what was paid, and works backwards: Find the invoices in the folders the user names, and the statement for the month. No statement for the month: it says so and stops. Read supplier, date, number, total and currency from each invoice, with labels translated into English. Dedup the same invoice saved twice, even as an e-invoice in one folder and a scan in another. Reconcile debits with invoices into three lists: debits without invoice, invoices without payment, and uncertain matches the user decides. It never forces a match. Confirm, then organize : proposes matched , missing-payment and duplicate tags and Year/Month/Supplier filing. Nothing is moved or tagged without an explicit yes, and nothing is ever deleted. Save a plain-text month-close report on the NAS, ready for the accountant. Try it with: \"Close my month\", \"Which invoices am I missing for October?\", \"Check my expenses against my bank statement\". ## How it is built A Markdown orchestration Skill made with the official uliya-skill-kit. The parent only delegates self-contained instructions to the NAS experts (file-agent, document-agent, knowledge-agent), and every step uses the real output of the previous one. It stays read-only until the user confirms; tags, moves and the report go through platform approval. It passes the kit's static checker with no errors and no warnings. ## Privacy The Skill calls no outside service and only reads the folders the user names. Document reading runs under the user's own Uliya settings and permissions. ## What's next If selected as a Finalist: run it on a real NAS with synthetic invoices and statements, check extraction on scans and foreign-language invoices, and tune the matching tolerances. Paper Trail is a reconciliation aid, not accounting or tax advice, and it is not an official UGREEN Skill. <div"
+ },
+ {
+  "slug": "paper-trail-kd10eo",
+  "name": "Paper Trail",
+  "tagline": "A UGREEN AI NAS Skill that turns a folder of receipts, bills and warranties into a register: it flags what expires soon and answers questions with the source file. Nothing leaves your NAS.",
+  "words": 554,
+  "built": [
+   "claude",
+   "code",
+   "markdown",
+   "ug-document",
+   "ug-filemgr",
+   "ug-filesystem",
+   "ug-knowledge",
+   "ug-photo",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya",
+   "uliya-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Every household has a drawer of paper and a folder of PDFs it never opens again. The moment you need one (a fridge that stops cooling, an insurance renewal, a bill dispute) you are digging through files one by one, and the warranty has often already run out. A NAS already holds all of this paperwork. We wanted it to know what it holds and speak up before something expires. ## What it does Paper Trail is a Skill for UGREEN AI NAS. Point it at a folder and it: finds every PDF, Office document and photo of a paper document; builds a register: type, vendor, date, amount and any warranty, contract or renewal end date; lists what ends in the next 90 days first; after you confirm, tags each file, optionally files them into year and type folders, and saves the register next to them; answers questions like \"When does the fridge warranty end?\" with the answer and the source file. Nothing is deleted or overwritten, and documents never leave the NAS. ## How we built it Paper Trail is a Markdown-only orchestration Skill built with UGREEN's Skill Creation Tool ( uliya-skill-kit 0.7.3). It delegates each step to a registered NAS expert: Step Expert Capability Find documents and photos file-agent ug-filesystem find Extract fields document-agent ug-document extract (receipt, invoice, contract schemas) Read photographed paperwork photo-agent ug-photo vision-ocr , vision-vlm Tag and file file-agent ug-filemgr tag-add-file , ug-filesystem mkdir , cpmv Save the register knowledge-agent ug-knowledge save-text Answer questions document-agent ug-document qa Each step passes only the real result of the step before it, every write waits for user confirmation and platform approval, and all five delegation states ( completed , failed , cancelled , waiting_user , waiting_approval ) are handled. The package passes UGREEN's static checker with 0 errors and 0 warnings. ## Challenges we ran into Our first idea did not fit the platform. We started with a photo culling Skill, then found that the capability catalog has no image quality scoring and Skills cannot write sidecar files or ship scripts. We switched to an idea that every step of the catalog supports. Photos are not documents. ug-document extract works on files, so photographed receipts go through vision-ocr and vision-vlm instead, and those records are marked for review. The template and the checker disagreed. The kit's template shows one format for capability evidence, while the checker requires another. Reading the checker's rules got us to a clean pass. ## Accomplishments that we're proud of A complete workflow from trigger to saved register, with no placeholders. Every step maps to a real capability in the catalog. Safe by design: confirm before writing, never overwrite, never delete, nothing leaves the NAS. ## What we learned A good NAS Skill is mostly about orchestration: choosing the right expert for each step, writing self-contained instructions, and saying exactly what happens when a result is empty or an approval is pending. Checking the capability catalog before writing a single step saved us from building something the device cannot run. ## What's next for Paper Trail Test extraction accuracy and speed on a real UGREEN AI NAS with a 500-document folder. Spending summaries by vendor and category per year. Scheduled runs that pick up new documents and remind you before a warranty or renewal ends. <div"
+ },
+ {
+  "slug": "personal-research-vault",
+  "name": "Personal Research Vault",
+  "tagline": "Your NAS as a private research brain- ingest any folder of PDFs and ask questions. Get cited answers from your own documents, fully on-device, no cloud.",
+  "words": 553,
+  "built": [
+   "agent",
+   "ai",
+   "document",
+   "file",
+   "knowledge",
+   "llm",
+   "markdown",
+   "nas",
+   "rag",
+   "search",
+   "ugos",
+   "uliya",
+   "universal"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration I had 340 PDFs on my NAS \u2014 research papers, lease agreements, product manuals, saved articles \u2014 and no way to search across them. Not really search. Ctrl+F only works if you already know which file to open. Cloud tools exist for this. NotebookLM, Perplexity, ChatGPT with file upload. But my lease, my tax documents, my medical records \u2014 I'm not uploading those anywhere. The whole point of a NAS is that my data stays mine. So the question became: why does the intelligence have to live in the cloud when the data already lives locally? ## What It Does Personal Research Vault turns any NAS folder into a private, cited knowledge base. You ingest a folder once. Then you ask questions \u2014 forever. Example: \"What does my lease say about subletting?\" \"Subletting requires written landlord approval at least 30 days in advance and is subject to a 10% rent increase for the sublet period. [Source: lease-2024.pdf, ~p.3] \" Every answer is grounded exclusively in your own documents. The Skill physically cannot cite something that isn't in your vault \u2014 a citation guard strips any hallucinated references before the response reaches you. Nothing leaves the NAS. No API keys. No cloud calls. ## How It's Built The Skill chains five native UGOS capabilities across two modes: INGEST pipeline: File Agent (discover files) \u2192 Document Agent (extract text) \u2192 Indexing Agent (chunk at ~400 words with 10% overlap, store in Knowledge Agent under a scoped vault:{name}:* namespace). A manifest tracks every ingested file by name and modification time, making re-ingestion incremental \u2014 only changed files are reprocessed. QUERY pipeline: Dual retrieval \u2014 Knowledge Agent semantic search + Universal Search secondary pass \u2014 surfaces the most relevant chunks. These go into the Uliya LLM with a strict grounding prompt. A post-generation citation validator checks every cited filename against the retrieved context and strips anything that wasn't actually there. ## Why This Only Makes Sense on a NAS Three things make this NAS-native, not just NAS-compatible: Privacy by architecture. Sensitive documents never leave the device. The local LLM means even inference is on-device. Persistence. The knowledge base lives in the Knowledge Agent store permanently. Unlike cloud tools that forget between sessions, your vault grows over time. Lifetime data accumulation. People's most important documents \u2014 contracts, records, research \u2014 already live on their NAS. The vault meets the data where it is. ## Challenges Incremental ingestion without duplicates. Re-running INGEST naively would re-index everything. The solution: store a manifest in the Knowledge Agent itself, keyed by filename + mtime. Only files that are new or modified get reprocessed. Keeping the LLM honest. Retrieval-augmented generation still hallucinates citations. The citation guard cross-references every source the LLM names against the actual retrieved chunks \u2014 if a filename wasn't in the context window, it gets stripped and flagged to the user. Graceful failure on bad files. Encrypted PDFs and image-only scans return empty text. The Skill catches these at the Document Agent step, logs them with reasons, and continues \u2014 a bad file should never abort an entire 1,000-document ingest. ## What's Next OCR support for image-only scanned PDFs via AI Album \u2014 the one gap in the current version. And cross-vault queries for users who want to search across multiple topic-scoped vaults in a single question. <div"
+ },
+ {
+  "slug": "pre-publish-check",
+  "name": "pre-publish-check",
+  "tagline": "Review a photo folder on your NAS before you post it. Hold list for photos that still show other people's contact details or location data. Nothing leaves the NAS.",
+  "words": 186,
+  "built": [
+   "markdown",
+   "ugos-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## What it does pre-publish-check reviews a photo folder on the NAS before posting and returns a hold list of images that show other people's written contact details or carry location metadata. ## Who it is for Creators who photograph shops, cafes, and trips. I am one. I strip location data from travel photos myself, and once, just before publishing, found a stranger's handwritten name and phone number in a menu-board photo. A cloud check would upload the very data I want to protect. ## Solution A read-only Skill: list a chosen folder's images, read embedded metadata and visible text, mark each file as hold candidate or no finding, save a report after approval. It never edits photos, asks about faces or people, or writes detected characters into the report. ## What is different Existing tools organize, extract, or summarize; this Skill stops things from leaving. Cloud checkers need the photos uploaded: the leak itself. The Skill sends nothing outside the NAS, the output is a hold list, and the report holds finding types only, so the check creates no new copy of personal data. <div"
+ },
+ {
+  "slug": "pre-share-check",
+  "name": "Pre-Share Check",
+  "tagline": "Scan one NAS folder for IDs, card numbers, passwords and photo GPS before you send it. You get the risky files ranked High, Medium or Low, and nothing on the NAS changes.",
+  "words": 296,
+  "built": [
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration A shared folder link goes out in one click, and nobody opens every file first. A passport scan, a card number in a note or a photo tagged at home can go with it. ## What it does Pre-Share Check scans one NAS folder before you share it. You name the folder and say who gets it. It lists the photos and documents. It reads photo GPS and visible text. It reads documents for ID numbers, bank or card numbers, passwords, phone numbers and home addresses. It shows each risky file with the kind of finding and a risk level: High, Medium or Low. A stranger as recipient raises Medium to High. You decide what to leave out. The Skill changes no file. ## How I built it One SKILL.md for the Uliya Skill Kit 0.7.3, with no scripts. The parent Skill makes three delegations: file-agent lists the files, photo-agent reads photo metadata and text, document-agent reads the documents. It asks the experts to return only the kind of finding, never the value. The Kit checker returns static-pass with 0 errors and 0 warnings. Five review rounds by two independent AI reviewers shaped the final text. ## Challenges The Skill cannot force an expert to withhold a value, so it says this to the user and asks for consent first. It scans only the first 20 photos and 20 documents per run. A \"next batch\" loop caused more bugs than it solved, so I removed it. Whether GPS data comes back depends on what the NAS returns. ## What's next This is a Round 1 entry and has not run on a real NAS. The first NAS test checks whether values stay hidden, whether GPS comes back, and how fast 20 photos scan. <div"
+ },
+ {
+  "slug": "proveitsmine",
+  "name": "ProveItsMine",
+  "tagline": "A UGREEN AI NAS Skill that ledgers your photo shoots, then turns a copied photo into a proof pack: your original, the frames shot around it, a ledger check and a notice draft.",
+  "words": 390,
+  "built": [
+   "claude-code",
+   "markdown",
+   "pillow",
+   "python",
+   "ugos",
+   "uliya-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration When a photo is reposted without credit, the copy usually has no camera metadata left. The photographer's real evidence is already in their own archive: the original file, the frames shot around it, and the time of the shoot. A UGREEN AI NAS is where that archive lives, so we built a Skill that turns it into an evidence pack. ## What it does ProveItsMine has three modes: Ledger: when you name an import folder, it groups the photos into camera sessions, hashes every frame, can describe one frame per session (you are asked every run), and saves a ledger after your approval. Copied-photo pack: you save the copy to the NAS. The Skill describes it, Recall suggests the session it may come from (a hint, you confirm), you pick the original, and it collects the same-camera frames shot around it, hashes them, checks them against your ledger and drafts a notice for your review. Verify: re-hashes every file a ledger lists and reports unchanged, changed or missing. Every write waits for your approval. AI output is always a hint, never evidence. ## How we built it The Skill is Markdown only (SKILL.md plus three references), written with the official UGREEN Skill Developer Package (uliya-skill-kit 0.7.3). It delegates to four NAS agents (file-agent, photo-agent, knowledge-agent, document-agent) using only actions listed in the capability catalog, and it passes the kit's static checker. We built a fully synthetic 75-image test set with fictional camera metadata, so no personal photos are used. AI tool used: Claude Code. ## Challenges we ran into The static checker is strict: exact headings, Unicode arrows in capability lines, and some normal safety sentences trigger security errors, so we tested every edit. No catalog action matches a resized copy to its original, so the design keeps the user in charge of that decision. Where the NAS vision and drafting models run is not documented, so the Skill discloses this and asks before describing private originals. ## What we learned Honest limits make a stronger tool: a hash only shows a file has not changed since it was hashed, and metadata can be edited. ProveItsMine is a self-held evidence pack, not legal advice. ## What's next Validate every step on a real UGREEN AI NAS, measure how well Recall suggests sessions, and refine the notice draft. <div"
+ },
+ {
+  "slug": "q-data-agent",
+  "name": "Q-Data Agent",
+  "tagline": "A local AI agent for quants that securely monitors, cleans, and structures financial datasets on UGREEN AI NAS to ensure data privacy and prevent overfitting.",
+  "words": 566,
+  "built": [
+   "artificial-intelligence",
+   "csv",
+   "json",
+   "k3s",
+   "linux",
+   "llm",
+   "markdown",
+   "numpy",
+   "pandas",
+   "proxmox",
+   "python",
+   "ugos"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration As quantitative researchers, we deal with massive, highly sensitive financial datasets (tick-data, order books). Uploading proprietary, alpha-generating data to cloud-based AI tools poses a critical security and intellectual property risk. We wanted the power of AI-driven data pipelines without the cloud dependency. The UGREEN AI NAS, with its robust local compute and UGOS ecosystem, presented the perfect opportunity to build a 100% private, on-premise solution. Furthermore, manual data structuring is prone to human error, which often leads to the Probability of Backtest Overfitting (PBO). We were inspired to build a tool that autonomously enforces rigorous data hygiene right at the storage layer. ## What it does Q-Data Agent transforms the UGREEN AI NAS from a passive storage drive into an autonomous quantitative data pipeline. Users simply drop raw financial CSV or JSON files into a designated NAS folder. The agent instantly detects the new file, cleans data anomalies (like NaN values and mismatched timestamps), and automatically structures the data into in-sample and out-of-sample directories for walk-forward optimization. Finally, it uses local AI to analyze the dataset's metadata and generates a comprehensive Markdown report assessing its statistical viability (e.g., checking data depth for Deflated Sharpe Ratio evaluation). ## How we built it We utilized the UGREEN Skill Developer Package and UGOS CLI capabilities to create a multi-agent orchestration pattern. Coordinator Agent: Hooks into the NAS file system to monitor specific directories for file-drop events. Data-Processing Agent: Runs optimized Python logic (Pandas/NumPy) to sanitize and split the data. LLM Analysis Agent: Leverages local AI capabilities to read the sanitized headers, row counts, and date ranges to generate a statistical viability report. Before adapting it to the UGOS ecosystem, we rigorously tested the core data-processing logic and memory allocation on a local Proxmox/k3s homelab environment to ensure maximum efficiency. ## Challenges we ran into The biggest technical hurdle was memory management. Financial tick-data files can be massive, and loading them entirely into memory for processing can cause severe bottlenecks or crash local NAS hardware. We had to optimize the Data-Processing Agent to utilize efficient chunking techniques and memory-mapped file operations to ensure it runs smoothly within the hardware limits of a consumer/prosumer NAS, without interrupting other background tasks. ## Accomplishments that we're proud of We are incredibly proud of proving that advanced, enterprise-grade quantitative workflows do not require expensive cloud infrastructure or third-party API subscriptions. We successfully built a fully autonomous, zero-touch AI pipeline that respects 100% data privacy and runs natively on the UGREEN AI NAS. By integrating complex data-splitting logic with local LLM summarization, we bridged the gap between raw storage and actionable quantitative insights. ## What we learned We gained deep insights into the architecture of the UGOS file system and how to seamlessly bridge local storage events with AI tool calling. We also learned how to highly optimize Python-based data operations for NAS environments, balancing system RAM constraints with the heavy compute demands of dataset sanitization. ## What's next for Q-Data Agent We plan to expand Q-Data Agent to support highly compressed, specialized quantitative formats like Parquet and HDF5. We also aim to integrate a Zero-Knowledge (ZK) cryptographic layer that can generate local proofs of data integrity\u2014ensuring that a dataset hasn't been tampered with before a backtest runs, all without exposing the underlying alpha. Ultimately, we want to connect Q-Data Agent directly to local backtesting engines for a seamless end-to-end quant workflow. <div"
+ },
+ {
+  "slug": "remember-when-q30zui",
+  "name": "Remember When",
+  "tagline": "Gentle memory sessions for people with dementia, built from the family photos already on your NAS. It learns what brings joy and quietly leaves out what hurts.",
+  "words": 787,
+  "built": [
+   "claude-code",
+   "local-ai",
+   "markdown",
+   "ocr",
+   "speech-to-text",
+   "translation",
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya",
+   "uliya-skill-kit",
+   "vision-language-model"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Most families I know have decades of photos sitting on a hard drive or a NAS. Nobody looks at them. At the same time, one of the most common things people do when visiting a parent or grandparent with dementia is to sit down together with old pictures. It often works. A photo from a dance evening in 1963 can bring back a story that was gone a minute ago. But preparing that takes time, and it can go wrong. You scroll through thousands of pictures the night before, and you never quite know if the next one is the house they had to sell or the husband who died last year. I wanted the NAS to do the digging, and to remember what hurts so you don't have to. ## What it does Remember When is a Skill for Uliya on UGREEN AI NAS. You say something like: \"Start a memory session for Erna, the 1960s, in Italian.\" and it builds a short session from the photos that are already on the NAS: a small album of 8 to 12 photos of that person, a few gentle lines for each photo, written in plain language and second person (\"This is the dance evening at the Krone. You are wearing your blue dress.\"), the same cards in the person's first language if needed, because many people with dementia hold on to their first language longest, two or three open questions per photo for the carer, like \"Tell me about the music that night\". It never asks \"Do you remember?\", because that turns a nice moment into a test. After the visit, the carer records a quick voice note: \"She smiled at the dancing photos, but got quiet at the old house.\" Remember When suggests adding \"dancing\" to the joy list and \"the old house\" to the avoid list, and saves it once the carer agrees. From then on, the house never shows up again. If the family has a music library with year tags, it can also play songs from the person's teenage years during the session. ## How I built it The Skill is pure orchestration, written as a SKILL.md with four reference files, using the official UGOS Skill Creation Tool. It doesn't run any code of its own. It hands eleven tasks to five of the NAS experts: Step NAS capability Read the memory profile file-workflow , ug-filesystem Find photos of the person ug-photo figure and album search, metadata Understand each photo ug-photo local vision model and text recognition (for handwriting on the back of old prints) Write and translate the cards ug-document writing and translate Save the sheet, build the album ug-knowledge save-text, ug-photo create-album Optional music ug-music year search and stop timer Reflection after the session ug-knowledge audio transcription Only real results move from one step to the next. Nothing is written without the user's OK and the UGOS approval step, and original photos are never touched. Everything runs on the NAS, which matters here: these are some of the most private photos a family owns. I used Claude Code together with the official skill kit to research existing tools, map every step to a real capability in the catalog, and write the Skill. The package passes the kit's static check with no errors or warnings. ## Challenges Only real capabilities. My first ideas needed things the NAS can't do yet. I went through the capability catalog action by action and dropped anything that didn't map to a real CLI. Faces across fifty years. Face recognition struggles to match a 20-year-old and an 80-year-old. So the Skill also accepts an album or folder, and the vision model estimates the decade of undated scans. Writing for someone with dementia. It is easy to write cards that sound nice but quiz people or invent details. I wrote strict guidelines: only facts from the photo, uncertainty phrased as \"maybe\", no \"do you remember\". Being honest with empty results. If there are no photos for a decade, the Skill says so. It never fills the gap with photos of someone else. ## What I learned Building for a NAS feels different from building for the cloud. The interesting part isn't the model, it's that the data is already there and can stay there. The best feature of this project didn't come from AI at all, but from a simple list of things to leave out. ## What's next Test the full flow on a real UGREEN AI NAS with a synthetic archive of a fictional family (no real personal data). A printable large-print version of the session sheet. A \"life story book\" mode that turns all sessions into one book the family can keep. <div"
+ },
+ {
+  "slug": "remembrance-card",
+  "name": "Remembrance Card",
+  "tagline": "A private NAS Skill that turns a loved one's photos and voice memos into a remembrance card where every line cites real evidence.",
+  "words": 246,
+  "built": [
+   "markdown",
+   "nas",
+   "ugos",
+   "ugreen"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration Family memories end up scattered across folders: thousands of photos and a few voice memos of someone you miss. Turning them into a tribute usually means a chatbot that fills the gaps with invented details. We wanted a Skill that only says what the NAS can prove. ## What it does Ask \"make a memory card for Rosa.\" The Skill finds Rosa's people albums, describes representative photos (date, place, scene), transcribes voice memos that mention her, and writes a short remembrance card in which every line traces to a photo or a recording. Anything without evidence is marked \"Not found\". After you approve the card, it is saved on the NAS and a matching remembrance album is created. Nothing leaves the device. ## How we built it A single SKILL.md, written for this Hackathon to the Uliya Skill Development Standard, delegates six steps across UGREEN's photo-agent (ug-photo), knowledge-agent (ug-knowledge) and document-agent (ug-document), with an approval gate before anything is saved and explicit completed / failed / cancelled / waiting states. It passes the official UGOS skill checker with no warnings. ## Challenges Keeping the card honest: the document step receives only what the photo and audio steps actually returned, and the card format forces a \"Not found\" instead of a guess. ## What's next On the Finalist test day: a full card from rich photos and recordings, a one-photo / no-audio case, and a name with no matching album, which must create nothing. <div"
+ },
+ {
+  "slug": "share-preflight",
+  "name": "share-preflight",
+  "tagline": "A local-only privacy gate for your NAS: it inventories the folder, classifies leak risk with on-device vision and document models, stages a clean copy, and issues a hash-verified receipt.",
+  "words": 403,
+  "built": [
+   "agent-orchestration",
+   "ai-nas",
+   "document-ai",
+   "file",
+   "markdown-skills",
+   "on-device-vision-model",
+   "privacy-engineering",
+   "risk-taxonomy",
+   "sha-256",
+   "ugos-pro"
+  ],
+  "imgs": 0,
+  "body": "## The problem: your NAS is a leak you cannot see A home NAS quietly accumulates the most sensitive files in a household \u2014 IDs, passports, tax PDFs, medical scans, bank statements, kids' photos. The day you decide to share a folder with a friend, a client, or a cloud sync, nothing tells you what is actually inside. UGREEN's AI NAS gives every file capable on-device models \u2014 so we asked: can the same hardware check a folder for share-safety before it leaves the box? ## What share-preflight is share-preflight is an UGOS Skill: a pure orchestration layer with no scripts and no code. When a user says \"check this folder before I share it\", the Skill: Inventories the target folder with the filesystem experts \u2014 every file counted, so a partially inspected folder can never be called clean. Classifies leak risk by delegating the reading to on-device vision and document agents \u2014 file content never leaves the NAS. Applies a 7-class risk taxonomy (government identity, payment instruments, credentials, third-party confidentiality, health, location and routine, minors) defined in the Skill's references. Stages a clean copy into a separate staging location, preserving folder structure, then verifies the copy by hash. Issues a receipt : source hash, staged hash, coverage, and the residual unknown set. ## The thesis we shipped Coverage-based verdicts. A scanner says \"no findings\"; a gate says \"we looked at 412 of 437 files; these 25 are unknown; here is what that means for this audience.\" unknown is a first-class result, not an error path. The Skill has no power to declare a folder clean \u2014 that sentence is forbidden by its own specification. ## What we learned Constraints produce design. The Skill format forbids scripts. Everything real must be delegated to registered platform experts, which forces an auditable, human-readable orchestration \u2014 exactly what a privacy gate should be. Generation-time honesty compounds. The Skill declares up front which capabilities it uses and with what approval level; static validation then proves every delegated workflow reference is real. The philosophy that governs the Skill's verdicts governed its own build. ## Challenges The hardest call was refusal design. When the photo agent returns an empty result for a corrupted image, the workflow must report \"empty result\", never \"safe\". Learning to distinguish no findings from not examined turned out to be the entire product \u2014 and the reason share-preflight is a gate, not a scanner. <div"
+ },
+ {
+  "slug": "shoot-culling-assistant",
+  "name": "Shoot Culling Assistant",
+  "tagline": "An AI NAS Skill that culls a photo shoot into the best shots \u2014 one per moment, each with a reason \u2014 without touching your originals.",
+  "words": 294,
+  "built": [
+   "ai-agents",
+   "claude",
+   "local-ai",
+   "markdown",
+   "skill-md",
+   "ugos",
+   "ugreen-ai-nas"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration I'm a hobby photographer and I edit my shots in Lightroom. Every shoot ends the same way: 600+ frames on my NAS, mostly bursts and near-duplicates, and two or three hours of culling before I can even start editing. Culling is the step every photographer hates \u2014 and the photos are already sitting on the NAS, which today only stores them. ## What it does Shoot Culling Assistant is a UGREEN AI NAS Skill that turns a raw shoot into a short, explained selection: Groups bursts and near-duplicates into scenes (capture time + visual similarity). Flags clear technical failures : motion blur, missed focus, closed eyes, clipped exposure. Proposes the best frame per scene , each with a one-line reason (\"sharpest eyes in a 9-frame burst\"). Lets you swap picks or change how many you want. After you confirm, saves an album with the picks and a culling-report.md \u2014 originals are never moved, edited or deleted. ## How we built it Built with the official Uliya Skill Kit. The Skill is a SKILL.md that only delegates to the NAS experts: file-agent lists the shoot and finds duplicates ( ug-filesystem , ug-filemgr ), photo-agent reads EXIF and judges every frame with the on-device vision model ( ug-photo meta and vision-vlm) and creates the picks album, and knowledge-agent saves the culling report ( ug-knowledge ). It passes the kit's static checker with 0 errors and 0 warnings. Everything runs locally, so private client photos never leave the NAS. ## Challenges Keeping it strictly non-destructive and making \"taste\" explainable: every pick and every rejection needs a reason the photographer can check in seconds. ## What's next Round 2: validate on a real AI NAS with real shoots, tune scene grouping, and test RAW support. <div"
+ },
+ {
+  "slug": "shoot-to-delivery",
+  "name": "Shoot-to-Delivery",
+  "tagline": "From \"the shoot is done\" to a client delivery that provably matches the contract: picks, contract, invoice and model releases checked on the NAS before anything leaves the studio.",
+  "words": 317,
+  "built": [
+   "markdown",
+   "ug-document",
+   "ug-filemgr",
+   "ug-filesystem",
+   "ug-knowledge",
+   "ug-photo",
+   "ugos",
+   "uliya-skill-kit"
+  ],
+  "imgs": 3,
+  "body": "## Inspiration We run a small photo business: shoots for clients, a camera shop catalogue, and an AI \"company\" of agents that already hands finished work to its owner with a README and a checksum list. Every photographer knows the last mile hurts: re-reading the contract, counting picks, and wondering whether the person in frame 23 ever signed a release. ## What it does Shoot-to-Delivery is a UGOS Skill for photographers and small studios. Say \"Prepare the delivery for the Kovacs wedding.\" It finds the shoot and the photos you tagged Pick. It reads the contract, the invoice and the model releases, and shows one gap report: image count, format, resolution, deadline, people without a release or with a release that does not cover the agreed use, technical warnings, and payment. Nothing is written until you choose. Then it hashes the originals, copies the picks into a new delivery folder, verifies every copy and saves DELIVERY-NOTE.md. It can also create a client album. ## How we built it We built it with the official UGOS Skill Creation Tool (uliya-skill-kit 0.7.3). The parent Skill only orchestrates six self-contained delegations to file-agent, photo-agent, document-agent and knowledge-agent, and passes each step only the real results the experts return. All five delegation states are handled. Every write waits for platform approval, and the Skill stops on name collisions. ## Challenges Release checks are only as good as face naming, so unnamed people are flagged for a manual look instead of guessed. Excluding flagged photos can create a new shortfall, so the Skill recomputes the count and asks again. ## What we learned The value is in the cross-check between domains (photos \u00d7 documents \u00d7 files), not in any single capability. ## What's next Finalist NAS testing with a prepared shoot, contract, invoice and signed releases. We will then tune the vision prompts and the extraction of Hungarian and English contracts. <div"
+ },
+ {
+  "slug": "surveillance-watch-digest",
+  "name": "Surveillance Watch Digest",
+  "tagline": "Turn any camera window into a one-minute written digest: who moved, when, and with snapshot evidence, via the UGREEN ug-surveillance skill.",
+  "words": 341,
+  "built": [
+   "ai-nas",
+   "skills-hub",
+   "surveillance",
+   "ugos",
+   "ugreen",
+   "uliya"
+  ],
+  "imgs": 0,
+  "body": "## What it does Surveillance Watch Digest is a Uliya skill for UGREEN AI NAS that turns any chosen surveillance window into a short written digest: which cameras recorded events, who or what appeared, which people were recognised, and where the snapshot evidence lives. ## What inspired us Camera apps store events but leave the reading to you. A night with thirty motion events takes minutes of tapping, and strangers are hard to separate from familiar faces. We wanted the morning recap to read like a briefing instead of a timeline hunt. ## How we built it A single Markdown skill following the Uliya Skill Development Standard: generation-time capability evidence for the surveillance and knowledge domains, a stepwise orchestration that delegates each stage to the registered expert agents (camera list, event timeline, identity resolution, evidence export, digest assembly, optional knowledge-base save), and a references file that pins the digest format. Every step passes only the real results returned by the previous step, and empty windows, unresolved identities and refused evidence exports are handled explicitly instead of papered over. ## Challenges The hardest part was scoping the orchestration so the parent skill only delegates and never calls CLIs directly, while keeping each step's inputs strictly honest to the previous step's real results. Getting the capability declarations to match the published catalog exactly took two checker passes. ## What we learned The surveillance domain is the least crowded corner of the catalog, and identity resolution is the feature that turns a list of motion events into something a household can actually read. ## Test plan On a NAS with cameras: empty windows, single and multi camera scopes, known and stranger filtering, topic filters, unresolved identities, refused evidence exports, the optional knowledge save including the approval wait, and a word ceiling check on a dense night. AI tools were used to draft the skill text and this story; the capability set is declared strictly against the published Uliya catalog, and the package passes the official static checker with zero errors and zero warnings. <div"
+ },
+ {
+  "slug": "unphotographed-years",
+  "name": "Unphotographed Years",
+  "tagline": "Your family photos are missing years. unphotographed-years audits your NAS library year by year, breaks down the three thinnest, names the least-photographed person, and saves one\ncited report.",
+  "words": 345,
+  "built": [
+   "markdown",
+   "ug-knowledge",
+   "ug-photo",
+   "ugos",
+   "ugreen-ai-nas",
+   "ugreen-skill-development-standard"
+  ],
+  "imgs": 0,
+  "body": "## What it does unphotographed-years inventories a family photo archive year by year, breaks the three thinnest years down month by month, names the person appearing least, and saves one cited report. Most family archives are not empty. They are uneven. Ten years of photos can hold three rich years and four nearly blank ones, and the blank years are usually the ones nobody can recall. ## Try it \"Which years are missing from our family photos?\" \"What did our photo archive fail to capture?\" \"Check the coverage of my photos from 2012 to 2026.\" \"Who is absent from our family photos?\" ## How it works Year coverage \u2014 ug-photo / photo-agent returns a count per year across the covered span, and every zero-photo year is listed explicitly. Month coverage \u2014 the three thinnest years are broken into all twelve months, zeros marked. People coverage \u2014 ug-photo figure albums give per-person counts, unnamed faces as one group, plus multi-year interruptions. The report \u2014 ug-knowledge / knowledge-agent writes one plain text report into knowledge storage after you confirm the destination file name. Each step consumes only the real result of the step before it. Nothing is estimated, interpolated, or invented to fill a gap. ## Boundaries Read-only by default. The only write is the report, and it asks you to confirm the destination file name first. No deletions. It never deletes, moves, renames, or re-tags anything. Local only. On-device photo library and knowledge storage. No external service. Photos only. No surveillance, video, or documents. ## Status Round 1: SKILL.md with frontmatter, scope, inputs, capability evidence, a four-step orchestration, a completion/failure table, empty- and partial-result rules, and three linked references. The bundled static checker reports zero errors. Nothing has run on hardware yet \u2014 NAS validation will cover count reliability, the save-text destination, and latency. ## AI tools used An AI coding assistant drafted and revised the Markdown orchestration and ran the bundled static checker during authoring. No AI component runs inside the Skill; at run time the registered on-device NAS experts do all the work. <div"
+ },
+ {
+  "slug": "warranty-claim-finder",
+  "name": "Warranty Claim Finder",
+  "tagline": "Is my dishwasher still under warranty? Finds the receipt, warranty card and manual on your NAS, computes the end date with every value cited, and builds a claim pack. Nothing leaves home.",
+  "words": 583,
+  "built": [
+   "markdown",
+   "nas",
+   "ocr",
+   "ug-document",
+   "ug-filemgr",
+   "ug-filesystem",
+   "ug-knowledge",
+   "ug-photo",
+   "ugos",
+   "uliya",
+   "uliya-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration When an appliance breaks, the proof of purchase is always somewhere: a receipt photo in the camera roll, an invoice PDF in a Documents folder, a warranty-card scan, a manual nobody has read. Most people either cannot find it in time or cannot tell whether the warranty has ended, and end up paying for a repair that should have been free. Receipt apps solve this by uploading everything to their cloud. I wanted the opposite: the proof already lives on my NAS, so the answer should come from there and never leave home. ## What it does You ask \"Is my dishwasher NP-45 still under warranty?\" in Japanese, English or Chinese. The Skill confirms the search scope in one message, searches the Photos text index and your authorized folders, reads the purchase date and the warranty wording from what it finds, and answers with a verdict ( Covered , Expired , Unverified or Not found ), the calculation, and an evidence table in which every date, term and claim condition cites the file and page or the photo and capture time. A second mode lists every warranty ending in the next N days. After you approve, it can save a claim sheet, tag the evidence files and copy them into a claim folder. It never guesses: conflicting or unreadable dates become Unverified with every candidate shown, and no default warranty length is ever assumed. ## How I built it The Skill is an orchestration-only SKILL.md with seven Markdown references, written with the official uliya-skill-kit 0.7.3. It delegates self-contained instructions to the registered experts (photo-agent, file-agent, document-agent, knowledge-agent) through ug-photo, ug-filesystem, ug-filemgr, ug-document and ug-knowledge, passes only real upstream paths, pages and quotes between steps, handles all five delegation states, and stays read-only until each write is approved. The references hold the rules the verdict depends on: how to read printed dates (including Japanese era names and ambiguous day/month order), which event starts the warranty, the calendar rule end = start + months - 1 day , multilingual search terms, output formats, and three validation cases. The package passes the kit's static checker with no diagnostics. AI assistants (Grok Bot, then Claude Code) helped draft and revise the files under my direction; the details are in references/disclosures.md . ## Challenges I ran into Dates. Receipts print them as 2025/12/01, \u4ee4\u548c7\u5e7412\u67081\u65e5, 03/04/2025 or \u4e8c\u3007\u4e8c\u4e94\u5e74\u5341\u4e8c\u6708\u4e00\u65e5; warranty cards start the term at purchase, delivery or installation; and manufacturers count \"12 months\" differently. Instead of letting the model guess, every conversion is written out, ambiguous dates are marked, and the calculation is shown in the answer. The second challenge was writing instructions that an expert agent can execute without me being able to test on a NAS in Round 1: every delegation names its scope, limits, negative conditions and the exact shape of the result it must return. ## What I learned An orchestration Skill is mostly about discipline: the parent only delegates, each instruction is self-contained, downstream steps use only real upstream results, and every state is handled explicitly. I also learned how much the NAS already knows. The Photos text index makes a shoebox of receipt photos searchable without uploading anything, which is what makes this workflow possible at all. ## What's next Validate on a real UGREEN AI NAS as a finalist: OCR on faded or rotated receipts, extraction from images, tag creation, and prompt wording for the local model. Then publish the Skill on UGREEN Skills Hub under the MIT licence. <div"
+ },
+ {
+  "slug": "warranty-rescue",
+  "name": "warranty-rescue",
+  "tagline": "A UGREEN AI NAS Skill that checks whether a broken product is still under warranty, using the receipt and warranty card already on your NAS, and quotes the lines behind every date.",
+  "words": 400,
+  "built": [
+   "claude-code",
+   "markdown",
+   "ugos",
+   "uliya-skill-kit"
+  ],
+  "imgs": 0,
+  "body": "## Inspiration When an appliance breaks, the papers that decide whether the repair is free are usually already on the family NAS: a photo of the receipt, a scanned warranty card, a PDF manual. Nobody wants to dig through them, read two documents side by side, and do the date math, so people often assume the warranty has expired and pay for a repair that was covered. ## What it does warranty-rescue answers one question with evidence: is this product still under warranty on the day it broke? It finds the receipt and the warranty terms for the product on the NAS, reads the purchase date and the warranty period, checks that both papers describe the same model, and gives one of three verdicts: covered, not covered, or cannot decide. Every date comes with the document, page, and quoted line it was read from. If the user says yes, it saves the verdict as a note and copies the papers into one claim folder for the repair service. ## How we built it It is an orchestration-only Skill written to the Uliya Skill Development Standard. SKILL.md delegates each step to the NAS experts: file-agent (ug-filesystem find, and mkdir and cpmv as copy for the claim folder), photo-agent (ug-photo vision-ocr for photographed receipts), document-agent (ug-document extract with the receipt schema, qa with the period and condition intents, and reconcile), and knowledge-agent (ug-knowledge save-text). Two references hold the verdict rules and the claim-folder rules. It was authored with Claude Code using the official uliya-skill-kit 0.7.3, and the kit checker returns static-pass with 0 errors and 0 warnings. ## Safety by design Original papers are never moved, renamed, or deleted; the claim folder holds copies only and nothing is overwritten. Every write waits for the user's yes and the platform approval. Nothing is sent outside the NAS. If the purchase date or the warranty period cannot be read from completed results, the verdict is \"cannot decide\" and the missing document is named instead of guessed. ## What's next Round 1 is a design and static-check build. On a real AI NAS we will tune the delegation instructions to the experts' actual outputs and validate two core cases (a PDF receipt that is still covered, a photographed receipt that is past its period) and one edge case (receipt and card with different model numbers, which must end in \"cannot decide\" with nothing written). <div"
+ }
+]

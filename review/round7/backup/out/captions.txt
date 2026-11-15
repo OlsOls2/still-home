@@ -1,0 +1,16 @@
+Devpost gallery captions for Still Home: Home Inventory Claim Pack (Skill v2.2.2, 5 Nov 2026). Every image is an illustrative mock-up with synthetic data, not a NAS screenshot.
+
+thumbnail.png
+Still Home: proof your valuables were still at home, for insurance claims, with your policy's limits checked. Synthetic data.
+
+gallery-1-inventory.png
+Found before any loss: £4,598 of kit over the £1,500 single-item limit, not specified. Synthetic data.
+
+gallery-2-claim-pack.png
+"We were burgled last night": 3 items, £6,458.99, 7 evidence files, all unchanged since the inventory. Synthetic data.
+
+gallery-3-still-at-home-room-recall.png
+The stolen laptop was seen at home 11 of 12 months, and Room Recall finds 2 items you never listed. Synthetic data.
+
+gallery-4-renewal-watch.png
+Renewal Watch: the single-item limit fell from £2,500 to £1,500, so the laptop and camera are now over it. Synthetic data.

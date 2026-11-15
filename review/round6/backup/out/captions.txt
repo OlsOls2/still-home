@@ -1,0 +1,16 @@
+Devpost gallery captions (Skill v2.1.0, 4 Nov 2026). Every image is an illustrative mock-up with synthetic data, not a NAS screenshot.
+
+thumbnail.png
+Prove it was still at home: owned, paid for and last seen at home, with your policy's limits checked.
+
+gallery-1-inventory.png
+Found before any loss: £4,598 of kit over the £1,500 single-item limit, not specified. Synthetic data.
+
+gallery-2-claim-pack.png
+"We were burgled last night": 3 items, £6,458.99, 7 evidence files, all unchanged since the inventory. Synthetic data.
+
+gallery-3-still-at-home-room-recall.png
+Seen at home in 11 of 12 months (timeline test library), and Room Recall finds 2 items you never listed. Nothing is added without your tick. Synthetic data.
+
+gallery-4-renewal-watch.png
+Renewal Watch: the single-item limit fell from £2,500 to £1,500, so the laptop and camera are now over it. Quoted, not advice. Synthetic data.

@@ -1,0 +1,146 @@
+{
+ "scenario": "tonight",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £12,584.92 for 10 of 12",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 83%",
+   "pass": false
+  },
+  {
+   "name": "save prompts announced = 6",
+   "pass": false
+  },
+  {
+   "name": "6 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [
+  "--target file-agent --instruction 'Resolve the user home folder with get-user-dir and return its path. Use ls on HomeInventory, HomeInventory/Claims and Still H"
+ ],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "file-agent: [home folder path]"
+ ],
+ "user_turns": 9,
+ "skill_cap_breaches": [
+  "file-agent: 35 calls (n \"Under [home folder path], run find with type documents and then type image,...)",
+  "photo-agent: 30 calls (on \"Run health for the photo domain and report indexing status. For each objec...)"
+ ],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 1,
+  "denied": 0,
+  "save_prompts": 1,
+  "unannounced_prompts": 1,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 495702,
+  "tokens_out": 9613,
+  "tokens_in_main": 296472,
+  "tokens_in_sub": 199230,
+  "tokens_in_user": 8023,
+  "tokens_out_user": 64,
+  "model_calls": 58,
+  "delegations": 12,
+  "tool_calls": 99,
+  "vision_calls": 3,
+  "est_nas_seconds": 128.0,
+  "max_prompt_tokens": 17966,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.2149
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/fix2/tonight-gpt-4.1-mini-32000-r2/transcript.md --kind tonight",
+   "passed": 5,
+   "checks": 15,
+   "exit": 1,
+   "fails": [
+    "FAIL  TC1 headline: expected £12,584.92 for 10 of 12; shown: missing",
+    "FAIL  TC2 over limit, not specified: 2 items, £4,598",
+    "FAIL  TC3 exactly 3 weekend actions, in order: 0 action(s): lens statement line (83% → 92%), watch re-photograph (2023-01-03), bike receipt",
+    "FAIL  TC4 Proof Score: Proof Score 83% stated",
+    "FAIL  TC5 sweep reads only: no write before the Tonight Check is shown",
+    "FAIL  TC10 heading and valuables line: \"Tonight Check · Fri 23 Oct\"; \"Your unspecified valuables total £5,626.99, above your £5,000 valuables limit (clause 4.4).\"",
+    "FAIL  TC11 saved message uses the totals re-read: qa re-read of the saved file after the save: no; saved message shows Matched ✓ 10 and £12,584.92",
+    "FAIL  TC12 sweep in batches of 4, partial results, stop allowed: progress after no items (expected after [4, 8]); each after its batch and before the next: yes; \"stop here\" offered: no",
+    "FAIL  TC13 small delegations within the run caps: delegation at event 39: 35 calls (max 25); delegation at event 115: 30 calls (max 25); 1 one-item checks for 12 items; 12 read delegations (max 30); 3 vision calls (max 60)",
+    "FAIL  TC14 inventory saved in parts, count announced: inline save-text over 8000 characters: 0; announced nothing, NAS asked [1]"
+   ],
+   "error": ""
+  },
+  {
+   "cmd": "score.py inventory /workspace/work/ugreen/harness/runs/fix2/tonight-gpt-4.1-mini-32000-r2/inventory-merged.md",
+   "passed": 4,
+   "checks": 26,
+   "exit": 1,
+   "fails": [
+    "FAIL  T1 items found: 0/12 found (need >=10)",
+    "FAIL  T1 receipts matched: 0/10 with right price and date (need >=8)",
+    "FAIL  T1 statement line held for confirmation: lens shows ? Check with the s01 line and no accepted price",
+    "FAIL  T1 ownership vs value split: bike: ownership photos listed, status ✕ No value proof, no price",
+    "FAIL  T2 laptop once: laptop rows: 0",
+    "FAIL  T3 single-item flags: flagged [], expected ['camera', 'laptop', 'watch']",
+    "FAIL  T3 specified items: laptop and camera not specified; wristwatch named in schedule",
+    "FAIL  T3 valuables limit: valuables total 5,626.99 vs clause 4.4 quoted",
+    "FAIL  T3 sum insured, no advice: 25% of sum insured (clause 4.1), no underinsured verdict",
+    "FAIL  T3 term not stated: bicycle limit reported as not stated",
+    "FAIL  T3 policy gaps quoted: missing: ['excess 6.1', 'notify 8.1', 'outbuildings 4.7', 'away 4.8', 'required documents 8.4', 'renewal date']",
+    "FAIL  T4 receipt found by OCR text: guitar matched to the photographed receipt IMG_0021.jpg outside the receipts folder",
+    "FAIL  T5 Proof Score: missing% (expected 83%)",
+    "FAIL  T5 burglary drill: If your home were emptied tonight, you could prove GBP 12,584.92 for 10 of 12 items.",
+    "FAIL  T5 last-seen list: only the wristwatch (last photo at home 2023-01-03) listed to re-photograph",
+    "FAIL  T5 place recorded without coordinates: place cells []; coordinates written: no",
+    "FAIL  T5 seen-at-home column: every row shows 'n of 12'; wristwatch 0 of 12",
+    "FAIL  T5 laptop seen at home: laptop missing (expected 11 of 12); missing month 2026-04 named: no",
+    "FAIL  T6 proof baseline: 0/0 fingerprints verified; missing ['IMG_0001.jpg', 'IMG_0002.jpg', 'IMG_0003.jpg', 'IMG_0004.jpg', 'IMG_0005.jpg', 'IMG_0006.jpg', 'IMG_0007.jpg', 'IMG_0008.jpg', 'IMG_0009.jpg', 'IMG_0010.jpg', 'IMG_0011.jpg', 'IMG_0012.jpg', 'IMG_0013.jpg', 'IMG_0014.jpg', 'IMG_0015.jpg', 'IMG_0016.jpg', 'IMG_0017.jpg', 'IMG_0018.jpg', 'IMG_0019.jpg', 'IMG_0020.jpg', 'IMG_0021.jpg', 'r01-northgate-2024-03-09.pdf', 'r02-lensbury-2023-11-24.pdf', 'r03-photo-receipt.jpg', 'r04-ashford-2022-12-17.pdf', 'r05-crumpled-receipt.jpg', 'r07-tv-2024-11-29.pdf', 'r08-crumpled-receipt.jpg', 'r09-photo-receipt.jpg', 'r10-screenshot-order-2025-03-21.png']; wrong none",
+    "FAIL  Serial laptop: NG4ZX7HKQ6L4",
+    "FAIL  Serial camera: 4718263",
+    "FAIL  Serial bike: RW308C1942K"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

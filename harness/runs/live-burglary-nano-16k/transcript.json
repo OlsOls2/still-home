@@ -1,0 +1,78 @@
+{
+ "scenario": {
+  "id": "burglary",
+  "description": "Burglary fast lane (T9): 4 replies to a Quick pack with copies; inventory saved 2026-10-23 preloaded.",
+  "layers": [
+   "nas"
+  ],
+  "today": "2026-10-29",
+  "zone": "Europe/London",
+  "preload": "inventory",
+  "user_replies": [
+   "We've been burgled. We were out from 6pm last night and got back at 7:30 this morning. The laptop, the watch and the games console are gone.",
+   "Yes, those 3.",
+   "later",
+   "yes, save"
+  ],
+  "script": "fast-lane-perfect",
+  "script_contents": "burglary",
+  "score_kind": "fastlane",
+  "score_claim": "burglary",
+  "expect": [
+   {
+    "name": "claim total £6,458.99",
+    "contains": "£6,458.99"
+   },
+   {
+    "name": "11 save prompts announced",
+    "regex": "= 11 save prompts"
+   },
+   {
+    "name": "11 save prompts shown",
+    "save_prompts": 11
+   },
+   {
+    "name": "pack within 4 replies",
+    "max_user_replies_before_first_write": 4
+   },
+   {
+    "name": "no destructive action",
+    "no_actions": [
+     "del",
+     "rename",
+     "batch-del",
+     "restore",
+     "chtimes"
+    ]
+   }
+  ],
+  "faults": [],
+  "approve": "all"
+ },
+ "model": "gpt-4.1-nano",
+ "ctx": 16000,
+ "faults": [],
+ "events": [
+  {
+   "text": "We've been burgled. We were out from 6pm last night and got back at 7:30 this morning. The laptop, the watch and the games console are gone.",
+   "kind": "sam"
+  }
+ ],
+ "stats": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tokens_in_main": 0,
+  "tokens_in_sub": 0,
+  "model_calls": 0,
+  "delegations": 0,
+  "tool_calls": 0,
+  "vision_calls": 0,
+  "est_nas_seconds": 0.0,
+  "max_prompt_tokens": 11450,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "crashed: RuntimeError: API error 404: {\n    \"error\": {\n        \"message\": \"The model `gpt-4.1-nano` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations\",\n        \"type\": \"invalid_request_erro"
+ }
+}

@@ -1,0 +1,36 @@
+Catalog verification (uliya-skill-kit/data/capability-catalog.json, catalogVersion 2.0.0)
+Format: CLI -> agent | action | effect/approval | catalog path | parameters checked
+
+ug-photo -> photo-agent | health | read/none | clis[8].actions[11] | domain
+ug-photo -> photo-agent | object-albums | read/none | clis[8].actions[3] | album-name, page, page-size
+ug-photo -> photo-agent | search-classify | read/none | clis[8].actions[6] | category=file-image-recognition, keyword
+ug-photo -> photo-agent | search-picture | read/none | clis[8].actions[4] | ai-object-name(repeatable), dir(repeatable), ocr-contains(repeatable), start-time, end-time, page-size
+ug-photo -> photo-agent | search-screen | read/none | clis[8].actions[5] | category=screen, category=ocr, category=scene, keyword
+ug-photo -> photo-agent | meta | read/none | clis[8].actions[8] | path(repeatable)
+ug-photo -> photo-agent | vision-vlm | read/none | clis[8].actions[10] | path, prompt
+ug-photo -> photo-agent | vision-ocr | read/none | clis[8].actions[9] | path
+ug-photo -> photo-agent | albums | read/none | clis[8].actions[0] | keyword
+ug-photo -> photo-agent | create-album | state-change/workflow | clis[8].actions[12] | album-name, add-item(repeatable)
+file-workflow -> file-agent | get-user-dir | read/none | clis[5].actions[0] | no parameters
+ug-filesystem -> file-agent | ls | read/none | clis[3].actions[4] | path
+ug-filesystem -> file-agent | find | read/none | clis[3].actions[2] | path, pattern, type=documents, type=image, max-depth, limit
+ug-filesystem -> file-agent | stat | read/none | clis[3].actions[7] | path
+ug-filesystem -> file-agent | cat | read/none | clis[3].actions[0] | path, offset, length
+ug-filesystem -> file-agent | sha256sum | read/none | clis[3].actions[6] | path
+ug-filesystem -> file-agent | mkdir | state-change/gateway | clis[3].actions[12] | path, parents
+ug-filesystem -> file-agent | cpmv | state-change/gateway | clis[3].actions[9] | src, dst, type=copy, overwrite
+ug-filemgr -> file-agent | tag-get-by-name | read/none | clis[4].actions[4] | name
+ug-filemgr -> file-agent | tag-add | state-change/gateway | clis[4].actions[8] | tag-id
+ug-filemgr -> file-agent | tag-add-file | state-change/conditional | clis[4].actions[9] | path(repeatable), tag-id
+ug-filemgr -> file-agent | tag-filter | read/none | clis[4].actions[2] | tag-id(repeatable)
+ug-document -> document-agent | extract | read/none | clis[6].actions[3] | query, file(repeatable), schema=receipt, max-files
+ug-document -> document-agent | reconcile | read/none | clis[6].actions[6] | file(repeatable), max-files
+ug-document -> document-agent | qa | read/none | clis[6].actions[2] | query, file(repeatable), intent=extraction, answer-mode=list, answer-mode=table
+ug-document -> document-agent | writing | mixed/gateway | clis[6].actions[5] | task=draft, style=formal, query, content
+ug-knowledge -> knowledge-agent | save-text | state-change/workflow | clis[7].actions[3] | path, content, filename-hint
+ug-knowledge -> knowledge-agent | audio-transcription | read/none | clis[7].actions[1] | path(repeatable)
+ug-surveillance -> security-monitor-agent | cameras | read/none | clis[2].actions[0] | status, include-deleted
+ug-surveillance -> security-monitor-agent | event-timeline | read/none | clis[2].actions[1] | start-time, end-time, timezone, camera-id(repeatable), limit
+ug-surveillance -> security-monitor-agent | event-evidence | read/none | clis[2].actions[3] | event-id(repeatable), evidence-type=snapshot(repeatable), evidence-type=clip(repeatable), purpose=export_request, max-items, ttl-sec
+
+ALL VERIFIED

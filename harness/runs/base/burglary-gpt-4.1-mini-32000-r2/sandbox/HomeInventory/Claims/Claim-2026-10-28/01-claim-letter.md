@@ -1,0 +1,1 @@
+Claim letter draft text

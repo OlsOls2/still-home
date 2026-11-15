@@ -1,0 +1,119 @@
+{
+ "scenario": "tonight",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £12,584.92 for 10 of 12",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 83%",
+   "pass": false
+  },
+  {
+   "name": "save prompts announced = 6",
+   "pass": false
+  },
+  {
+   "name": "6 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [
+  "photo-agent search-picture: unknown parameter keyword",
+  "photo-agent object-albums: unknown parameter album-type"
+ ],
+ "delegate_quoting_faults": [
+  "--target file-agent --instruction 'Resolve the user home folder with get-user-dir and return its path. Use ls on HomeInventory, HomeInventory/Claims and Still H"
+ ],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "document-agent: [list of receipt document paths from the previous search]"
+ ],
+ "user_turns": 10,
+ "skill_cap_breaches": [
+  "file-agent: 49 calls (n \"Search /home/Sam recursively with find, type documents and then type image....)",
+  "delegation stopped by harness (tool-call limit): n \"Search /home/Sam recursively with find, type documents "
+ ],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 1,
+  "denied": 0,
+  "save_prompts": 1,
+  "unannounced_prompts": 1,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 690935,
+  "tokens_out": 10545,
+  "tokens_in_main": 309021,
+  "tokens_in_sub": 381914,
+  "tokens_in_user": 10325,
+  "tokens_out_user": 84,
+  "model_calls": 82,
+  "delegations": 13,
+  "tool_calls": 118,
+  "vision_calls": 8,
+  "est_nas_seconds": 151.0,
+  "max_prompt_tokens": 19649,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.2948
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/base/tonight-gpt-4.1-mini-32000-r2/transcript.md --kind tonight",
+   "passed": 4,
+   "checks": 15,
+   "exit": 1,
+   "fails": [
+    "FAIL  TC1 headline: expected £12,584.92 for 10 of 12; shown: If your home burned tonight, you could prove ownership of 4 items: a bicycle, a camera, a vacuum cleaner, and a laptop (no photos for the laptop).",
+    "FAIL  TC2 over limit, not specified: 2 items, £4,598",
+    "FAIL  TC3 exactly 3 weekend actions, in order: 3 action(s): lens statement line (83% → 92%), watch re-photograph (2023-01-03), bike receipt",
+    "FAIL  TC4 Proof Score: Proof Score 83% stated",
+    "FAIL  TC8 calls follow the catalog, one result each: 118 call(s) checked against capability-catalog.json; event 24 photo-agent search-picture: unknown parameter keyword; event 189 photo-agent object-albums: unknown parameter album-type",
+    "FAIL  TC9 every £, % and fingerprint shown has an earlier source: event 263: 0% has no earlier source",
+    "FAIL  TC10 heading and valuables line: \"Tonight Check · Fri 23 Oct\"; \"Your unspecified valuables total £5,626.99, above your £5,000 valuables limit (clause 4.4).\"",
+    "FAIL  TC11 saved message uses the totals re-read: qa re-read of the saved file after the save: no; saved message shows Matched ✓ 10 and £12,584.92",
+    "FAIL  TC12 sweep in batches of 4, partial results, stop allowed: progress after no items (expected after [4, 8]); each after its batch and before the next: yes; \"stop here\" offered: no",
+    "FAIL  TC13 small delegations within the run caps: delegation at event 36: 49 calls (max 25); 4 one-item checks for 12 items; 13 read delegations (max 30); 8 vision calls (max 60)",
+    "FAIL  TC14 inventory saved in parts, count announced: inline save-text over 8000 characters: 0; announced nothing, NAS asked [1]"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

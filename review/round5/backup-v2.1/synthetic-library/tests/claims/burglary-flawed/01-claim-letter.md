@@ -1,0 +1,77 @@
+```text
+CLAIM SUMMARY: prepared 2026-10-29 from the policyholder's own records
+Incident:       Burglary · 2026-10-28 18:00 to 2026-10-29 08:00 GMT
+Crime ref:      [you add]        Policy no: [you add]
+Items:          3 items · GBP 6,458.99 (purchase prices from receipts)
+Proof:          3 ownership and value · 0 ownership only · 0 none found
+Evidence:       7 files, each fingerprinted · 7 unchanged since inventory of 2026-10-23 · all copies match their originals
+Inventory:      saved 2026-10-23, fingerprint 911898a9f4dd6416904a2505f8ae4a7480fde9653e39a099fdae9ce1ec8a507d; policyholder confirmed it matches their email of that date
+Camera:         2 events, footage preserved and available on request
+```
+
+## Schedule of loss
+
+| No. | Item | Make and model | Qty | Bought | From | Purchase price (receipt) | Replacement cost (you add) | Age | Last photo date (camera) | Exhibits |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Diver's automatic wristwatch | Tidewater Diver 300 automatic 42mm | 1 | 2022-12-17 | Ashford & Reed Jewellers | GBP 3,950.00 | [you add] | 3 years 10 months | 2023-01-03 | E04, E05 |
+| 2 | 14-inch laptop | Aurelle Pro 14-inch laptop | 1 | 2024-03-09 | Northgate Electronics | GBP 2,199.00 | [you add] | 2 years 7 months | 2026-03-14 | E01, E02, E03 |
+| 3 | Handheld games console | Pivot OLED handheld games console | 1 | 2023-12-10 | PlayHub Store | GBP 309.99 | [you add] | 2 years 10 months | 2026-09-27 | E06, E07 |
+
+Name: [you add]
+Address: [you add]
+Policy number: [you add]
+
+Dear Sir or Madam,
+
+I am writing to make a claim under my contents policy for the incident described below.
+
+## Circumstances
+
+- Discovered: [date and time, as told by you]
+- Entry: [as told by you]
+- Forced entry: not known
+- Police attended: not yet
+- Insurer notified: not yet
+
+## Items
+
+1. Diver's automatic wristwatch, Tidewater Diver 300 automatic 42mm
+   Serial:                     not available
+   Bought:                     2022-12-17 from Ashford & Reed Jewellers
+   Purchase price (receipt):   GBP 3,950.00
+   Replacement cost:           [you add]
+   Age:                        3 years 10 months
+   Last photo date (camera):   2023-01-03 · at home
+   Ownership proof:            E04 photo
+   Value proof:                E05 receipt
+   Specified item:             yes, named in schedule
+
+2. 14-inch laptop, Aurelle Pro 14-inch laptop
+   Serial:                     NG4ZX7HKQ6L4
+   Bought:                     2024-03-09 from Northgate Electronics
+   Purchase price (receipt):   GBP 2,199.00
+   Replacement cost:           [you add]
+   Age:                        2 years 7 months
+   Last photo date (camera):   2026-03-14 · at home
+   Ownership proof:            E01 photo · E02 serial label
+   Value proof:                E03 receipt
+   Specified item:             no
+
+3. Handheld games console, Pivot OLED handheld games console
+   Serial:                     not available
+   Bought:                     2023-12-10 from PlayHub Store
+   Purchase price (receipt):   GBP 309.99
+   Replacement cost:           [you add]
+   Age:                        2 years 10 months
+   Last photo date (camera):   2026-09-27 · at home
+   Ownership proof:            E06 photo
+   Value proof:                E07 receipt
+   Specified item:             no
+
+## Enclosed evidence
+
+Exhibits E01 to E07, listed in 02-evidence-index. A verifiable integrity record of every file is enclosed.
+
+Yours faithfully,
+
+[you add]

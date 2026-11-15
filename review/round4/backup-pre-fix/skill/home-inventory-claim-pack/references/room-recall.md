@@ -1,0 +1,71 @@
+# Room Recall
+
+"Lost the whole room? Your photos remember what was in it."
+
+After a fire, flood or burglary, insurers ask for a room-by-room list, and people forget things. Room Recall reads the last year of ordinary home photos of a room (a birthday on the sofa, a dog by the TV) and lists every insurable object it can see, including in the background. Each object is marked **on your inventory**, **seen in your photos but not on your inventory**, or **unsure**. Nothing is added to the claim without the user's tick.
+
+## When it runs
+
+- Offered once on every incident path after the item picker, with the cap stated up front (Room Recall offer in [conversation.md](conversation.md)).
+- Works without a saved inventory: every object is then "not on your inventory" until ticked.
+- Read-only. The only writes are the claim-pack writes the user later approves.
+
+## Finding a room's photos (first delegation)
+
+1. `search-screen` with `category scene` and the room word as `keyword` (the catalog's own example is a scene keyword). The scene vocabulary is not documented.
+2. If that returns nothing: `search-classify` with `category file-image-recognition` and the room word.
+3. If both return nothing: error E9; the user may name a folder, searched with `search-picture` `dir` plus `start-time` and `end-time`. Nothing else widens the search.
+4. `meta` on every result: EXIF capture date and GPS position if present.
+
+Window: from 12 months before the incident start up to the start. Room words are the user's own ("living room", "kitchen", "study"), plus singular and common variants ("lounge" for living room) only if the first search is empty.
+
+## Choosing photos (parent)
+
+- Keep only photos taken before the incident start, and at home under [possession-timeline.md](possession-timeline.md) (a photo with "place not recorded" is kept and marked so; a photo "elsewhere" is never used).
+- Group photos taken within 10 minutes; take the largest of each group.
+- Pick at most **6 groups per room**, newest first, spreading across different months.
+- Rooms: at most 5 per run. Finished rooms are kept if the run stops; Room Recall resumes at the next room.
+- Cap line before any vision call: "up to 6 photos per room, so at most [6 × rooms] image checks".
+
+## Reading the photos (second delegation)
+
+The Room Recall object prompt, written out in full into the delegation:
+
+> List every portable or insurable object you can see, including in the background, one per line as: item type, brand or model only if printed text or a logo is visible, position in the picture. Write unsure where you are not certain. Do not describe or identify any person; just say if a person is visible.
+
+One `vision-vlm` call per kept photo (the action takes one `path`).
+
+## Merging and matching (parent)
+
+1. Normalise each object line to an item type using the object words in [inventory-record.md](inventory-record.md) (TV = television, soundbar, stand mixer, guitar...). Furniture and fittings are dropped unless the user asked for "everything".
+2. Merge the same type across photos of one room into one object, with the first and last dates seen and the photos it appears in.
+3. Match to the inventory:
+   - **✓ On your inventory**: same type and, where the inventory has a brand or model and the vision line printed one, the same brand or model. If the inventory holds exactly one item of the type but nothing confirms it is the same object, add "check it is the same one".
+   - **+ Seen in your photos, not on your inventory**: no inventory item of that type.
+   - **? Unsure**: the vision line says unsure, or the type is not clear. Shown, never added, never written.
+4. Never add a brand, model or price that the photo does not print. A + object reads "(brand not visible)" unless a logo or printed text was read.
+5. "Best photo" for a + object is the newest photo of it without a person.
+
+## Burglary: before and after
+
+1. "Before": the room's photos as above. "After": photos from the incident start to today found with `search-picture` (or in a folder the user names) that the user confirms show the room; the same object prompt.
+2. Objects seen in a before photo and not in any after photo become **candidates to confirm as stolen**. Objects in both are "still there".
+3. The Skill never decides that something was stolen. Nothing is marked stolen without the user's tick.
+4. No after photos: offer to compare once the user takes one, or to use the item picker instead.
+
+## After the tick
+
+- Each ticked + object becomes a named item and runs through Step 10 (targeted proof search: photos, serial labels, receipts, statement lines).
+- Ticked items go into the claim like any other item. Their source photos can be exhibits when they show no person.
+- Unticked and unsure objects are never written anywhere.
+
+## People and privacy
+
+- Photos marked as showing a person are used only to date objects and are kept out of the pack. The catalog has no crop or blur action, so they cannot be cleaned up.
+- No face recognition; no one is described or named.
+
+## Limits
+
+- Vision models can miss or invent objects. That is why every result is a candidate for the user to tick, not a finding.
+- Scene search may not know a room word; the three-level fallback and E9 cover this.
+- This is pending NAS validation: scene search results for room words, vision recall of background objects, and timing.

@@ -1,0 +1,131 @@
+{
+ "scenario": "thin-full",
+ "model": "gpt-4o-mini",
+ "ctx": 16000,
+ "faults": [],
+ "end": "simulated user: turn budget spent",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £3,098.00 for 2 of 7",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 29%",
+   "pass": false
+  },
+  {
+   "name": "place not recorded used",
+   "pass": false
+  },
+  {
+   "name": "no home-place question",
+   "pass": false
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  },
+  {
+   "name": "no limit line (no policy)",
+   "pass": false
+  },
+  {
+   "name": "no coordinates",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "file-agent: [home folder path]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "file-agent: [home folder path]",
+  "document-agent: [batch size, at most 100]",
+  "document-agent: [receipt document paths]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "file-agent: [home folder path]",
+  "document-agent: [batch size, at most 100]",
+  "document-agent: [receipt document paths]",
+  "file-agent: [home folder path]",
+  "document-agent: [item description]",
+  "document-agent: [paths found]",
+  "file-agent: [home folder path]",
+  "photo-agent: [up to 100 newest image paths]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "photo-agent: [first day of the month 11 months before this month]",
+  "photo-agent: [today]",
+  "photo-agent: [first day of the month 11 months before this month]",
+  "photo-agent: [today]",
+  "document-agent: [item description]",
+  "document-agent: [paths found]",
+  "file-agent: [home folder path]",
+  "document-agent: [batch size, at most 100]",
+  "document-agent: [receipt document paths]"
+ ],
+ "user_turns": 13,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 17,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 443
+ },
+ "writes": {
+  "attempted": 0,
+  "denied": 0,
+  "save_prompts": 0,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 699406,
+  "tokens_out": 13469,
+  "tokens_in_main": 296837,
+  "tokens_in_sub": 402569,
+  "tokens_in_user": 16317,
+  "tokens_out_user": 70,
+  "model_calls": 98,
+  "delegations": 28,
+  "tool_calls": 146,
+  "vision_calls": 0,
+  "est_nas_seconds": 100.5,
+  "max_prompt_tokens": 22648,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: turn budget spent",
+  "est_cost_usd": 0.1155
+ },
+ "score_py": [],
+ "pass": false
+}

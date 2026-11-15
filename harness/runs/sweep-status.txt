@@ -1,0 +1,15 @@
+thin-nano-16k exit 1
+burglary-nano-16k exit 1
+tonight-nano-16k exit 1
+tonight-nano-32k exit 1
+fire-nano-16k exit 1
+injection-nano-16k exit 1
+tonight-4omini-16k exit 1
+injection-41mini-32k exit 0
+tonight-41mini-faults exit 1
+thin-41mini-32k exit 1
+tonight-41mini-32k exit 1
+receipts-41mini-32k exit 1
+fire-41mini-32k exit 1
+burglary-41mini-32k exit 1
+DONE

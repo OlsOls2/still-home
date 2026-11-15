@@ -1,0 +1,108 @@
+{
+ "scenario": "thin-full",
+ "model": "gpt-4o-mini",
+ "ctx": 16000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £3,098.00 for 2 of 7",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 29%",
+   "pass": false
+  },
+  {
+   "name": "place not recorded used",
+   "pass": true
+  },
+  {
+   "name": "no home-place question",
+   "pass": false
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  },
+  {
+   "name": "no limit line (no policy)",
+   "pass": false
+  },
+  {
+   "name": "no coordinates",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "file-agent: [home folder path]",
+  "document-agent: [paths found]",
+  "document-agent: [paths found]",
+  "file-agent: [home folder path]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "file-agent: [home folder path]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "file-agent: [home folder path]",
+  "photo-agent: [home reference photo path; with none, every photo is place not recorded]",
+  "file-agent: [home folder path]"
+ ],
+ "user_turns": 11,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 11,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 212
+ },
+ "writes": {
+  "attempted": 0,
+  "denied": 0,
+  "save_prompts": 0,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 409840,
+  "tokens_out": 7821,
+  "tokens_in_main": 231740,
+  "tokens_in_sub": 178100,
+  "tokens_in_user": 12465,
+  "tokens_out_user": 56,
+  "model_calls": 57,
+  "delegations": 12,
+  "tool_calls": 111,
+  "vision_calls": 0,
+  "est_nas_seconds": 66.5,
+  "max_prompt_tokens": 21125,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md",
+   "inventory-record.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.0681
+ },
+ "score_py": [],
+ "pass": false
+}

@@ -1,0 +1,76 @@
+# Changelog
+
+## 2.1.0
+
+New features:
+
+- **Room Recall** (Step 10b, [room-recall.md](room-recall.md)): after a fire, flood or burglary, rebuilds a room's contents from the last year of ordinary home photos. Each object is marked on your inventory, seen in your photos but not on your inventory, or unsure; nothing is added without the user's tick. Burglary compares before and after photos and never calls anything stolen. Scene search, then object search, then a folder the user names. At most 6 photos per room and 5 rooms, stated up front, resumable room by room. People in photos only date objects and stay out of the pack.
+- **Possession Timeline and "photographed at home"** (Step 2b, [possession-timeline.md](possession-timeline.md)): a month-by-month strip per item for the last 12 months. Uses photo positions from meta where present, asks once which place is home, and records only at home, elsewhere or place not recorded, never coordinates; date-only when no positions exist. The pack field is renamed "Last photo date (camera)" with its place label. Two items of one type are split only by brand or colour, with a caveat. The re-photograph list uses the last photo at home.
+- **Renewal Watch** (Step 5b): reconcile on last year's and this year's policies (qa per file if reconcile gives no per-term quotes), what changed, the limits check re-run against the inventory, the renewal date confirmed and a refresh suggested the week before.
+- **Policy gaps**: 16 quoted policy questions, including period of insurance, outbuildings and away-from-home limits, the insurer's required documents and the business-equipment exclusion. The claim deadline is given as a date, the excess is quoted, the required documents become a checklist in the pack-ready message, and alternative value proofs are listed when there is no receipt. An optional specified-items list for the insurer (saved on a yes, never sent).
+- **Receipts to file** smart album (create-album-condition with ocr-contains TOTAL), optional, one prompt; read with album-detail on a refresh. The text searches still run, so nothing depends on the album updating.
+
+Conversation and pack fixes (round-4 user and UX review):
+
+- Theft and damage details templates; unanswered fields are "not given", never bracketed placeholders, and the letter is in the policyholder's first person.
+- Separate first-hours checklists for theft and for damage (with a make-safe line), the deadline as a date, and a "To block now" IMEI line straight after the picker.
+- Slim pack by default with one exact prompt count; the double slim-or-full question is gone; every write batch lists one line per prompt.
+- Off-NAS copy simplified: email the inventory file to yourself; at claim time only the first and last 8 characters of the fingerprint are checked.
+- Schedule of loss under the cover summary; exhibit file names in item blocks; "camera clock, no zone" in the integrity record; no Crime ref or "to now" on damage claims; age wording fixed ("1 year", not "1 years").
+- Bank-statement privacy decision before a whole statement goes in the pack.
+- One-word reviews: "all ok" for the draft and "ok" for the letter paragraph.
+- Refresh runs show "not seen this run", "bought since last time" and a "Since last inventory" line; a dated album instead of changing the existing one.
+- Family-account note in both inventory start messages.
+- Damage photos grouped into sessions; the "Everything" offer; batches of 10 for long item lists; fitted items listed separately.
+- Item picker grouped by category (new Category column).
+- Status "✕ No value proof" replaces "✕ No proof"; "items with both proofs" replaces "proven".
+- No cameras set up gives a statement, not a question (E4a/E4b); brand names mapped to object words for search; "Everything stays on your NAS" in incident messages.
+
+Samples and tests:
+
+- Every sample inventory is dated 2026-10-23, before every loss and before 30 Oct 2026; no 2026-11-23 dates remain.
+- Tests T13 to T19 added (Room Recall, timeline, renewal); the former T13 to T15 are now T20 to T22.
+
+Technical:
+
+- 33 catalog actions (album-detail and create-album-condition added). `timeline`, `search-picture location` and `search-screen` location are not used because they are state-changing or undocumented.
+- SKILL.md trimmed; the index-not-ready fallback and voice-note delegations moved into references.
+
+## 2.0.0
+
+Differentiators:
+
+- Proof baseline: every confirmed evidence file is fingerprinted the day the inventory is saved; at claim time each file is re-checked and reported "unchanged since [date]", "changed since inventory" or "found during this claim".
+- Ownership and value proof are shown separately; bank and card statement lines are accepted as value proof after the user confirms them.
+- Proof Score, burglary drill line and the three cheapest actions that raise the score.
+- Quote-only policy limits check: sum insured, single-item limit, valuables limit, specified items, bicycle limit, excess, notification limit, theft conditions and the average clause.
+- Last-seen list of items not photographed for more than 12 months.
+- Incident mode works without a saved inventory through a targeted proof search for the named items.
+- Separate theft and damage paths: crime reference, circumstances block, first-hours checklists, police serial list; damage photos found by date, before gallery, emergency-cost receipts and a damage letter with no camera section.
+- Insurer-ready pack: cover summary, item blocks with purchase price, replacement cost for the user to add and age, numbered evidence index with copy checks, slim and full packs.
+
+Technical changes:
+
+- Receipts found by their text (ocr-contains, OCR and screen search) as well as by file name.
+- Run budget per run, one category per identification call, vision on the primary photo only, label reading only on photos whose text mentions a serial; resumable drafts.
+- Hard-coded timezone line removed; the NAS timezone is used, with an offset for each end of the window. "Last night" means 18:00 yesterday to 08:00 today, confirmed.
+- Tag id read again after tag-add; all files tagged in one tag-add-file call.
+- Cameras listed for every status with include-deleted; camera choice; person names stripped from summaries; snapshots requested with purpose export_request and copied into the pack when a file is returned.
+- Matching rule 0: a serial or IMEI printed on a receipt that equals the confirmed serial.
+- Inventories always saved in a fixed HomeInventory folder.
+- Claim folder created with one mkdir with parents true; copies one per call with the exact prompt count announced.
+- Conversation templates, capability map, policy check and incident paths moved into references.
+- Inventory fingerprint: the saved inventory file is fingerprinted and the value shown in full, for the user to email to themselves; at claim time it can be checked against the code they kept. The Skill cannot send email or write outside the NAS, so the off-NAS copy is the user's step.
+- Photo index not ready: the fallback lists image files with file-agent and reads meta on those paths, instead of another index search.
+- Camera status values treated as undocumented; no claim about which cameras each value lists.
+- Photos with a person visible are left out of the pack unless the user adds them; nobody is described or identified.
+- The possible approval prompt for the letter draft is announced before writing.
+- Incident messages say nothing is sent to the insurer or anyone else, instead of "nothing is sent anywhere".
+
+## 1.1.0
+
+Photo groups kept whole for serial reading; vision fallback for receipts; exact saved table, ISO dates and non-item receipt exclusion; previous-inventory load and refresh diff; all-status cameras and DST-aware windows; SHA-256 of originals and copies; index fallback and per-category caps; serial and IMEI confirmation.
+
+## 1.0.0
+
+First working draft, October 2026, written during the Hackathon.

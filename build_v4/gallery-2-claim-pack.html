@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces.ttf');font-weight:100 900;}
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces-Italic.ttf');font-weight:100 900;font-style:italic;}
+@font-face{font-family:'Inter';src:url('file:///workspace/work/ugreen/fonts/Inter.ttf');font-weight:100 900;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Regular.ttf');font-weight:400;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Medium.ttf');font-weight:500;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-SemiBold.ttf');font-weight:600;}
+:root{
+ --paper:#F4EFE6; --oat:#EBE3D4; --card:#FBF8F2; --ink:#1C1B19; --ink2:#5E584E; --ink3:#766F63;
+ --rule:#D8CEBC; --forest:#1F4D3A; --forest2:#2E6A50; --ftint:#DDE7DD;
+ --ochre:#8A5A12; --otint:#F2E1BE; --brick:#9E3B26; --btint:#F3D8CD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1500px;height:1000px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:Inter;font-feature-settings:'tnum' 1,'cv11' 1;
+ -webkit-font-smoothing:antialiased;position:relative}
+body::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+.serif{font-family:Fraunces;font-variation-settings:'SOFT' 50,'WONK' 0,'opsz' 144;letter-spacing:-.01em}
+.mono{font-family:Plex}
+.kicker{font-family:Plex;font-weight:500;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 11px;border-radius:999px;
+ font:600 16px/1 Inter;letter-spacing:.005em;white-space:nowrap}
+.chip::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok{background:var(--ftint);color:var(--forest)}
+.warn{background:var(--otint);color:var(--ochre)}
+.bad{background:var(--btint);color:var(--brick)}
+.foot{position:absolute;left:72px;right:72px;bottom:26px;display:flex;justify-content:space-between;
+ font:400 15px Plex;color:var(--ink3);letter-spacing:.04em;border-top:1px solid var(--rule);padding-top:12px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;
+ box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,45,20,.06),0 12px 32px -12px rgba(60,45,20,.18)}
+.photo{background:url('file:///workspace/work/ugreen/img/src/photo-living-room.png');background-size:cover;border-radius:10px}
+.head{position:absolute;left:72px;top:58px;right:72px}
+.h1{font-family:Fraunces;font-variation-settings:'SOFT' 50,'opsz' 144;font-weight:420;font-size:50px;line-height:1.06;letter-spacing:-.015em;margin-top:14px}
+.sub{font:400 21px/1.4 Inter;color:var(--ink2);margin-top:12px}
+.sub .mono{font-size:19px}
+.cardtitle{font:600 15px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+
+    .doc{position:absolute;padding:0;overflow:hidden}
+    .tab{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--rule)}
+    .fn{font:600 17px Plex;color:var(--forest)}
+    .kv{display:grid;grid-template-columns:130px 1fr;row-gap:9px;font:400 18px/1.35 Plex;margin:18px 24px 0;padding:16px 18px;background:var(--paper);border-radius:8px;border:1px solid var(--rule)}
+    .kv .k{color:var(--ink2);font-weight:500}
+    .it{margin:20px 24px 0}
+    .it h3{font:600 21px Inter}
+    .li{display:grid;grid-template-columns:1fr auto;align-items:baseline;font:400 19px Inter;padding:10px 0;border-bottom:1px solid #E6DECF}
+    .li span:first-child{color:var(--ink2)} .li span:last-child{font-weight:600}
+    .er{display:grid;grid-template-columns:92px 1fr auto;align-items:center;padding:9px 24px;border-bottom:1px solid #E6DECF;font:400 19px Inter}
+    .en{font-weight:600;font-size:17px}
+    .fl{padding:12px 24px 0}
+    .fl .f{font:600 16px Plex;color:var(--ink)} .fl .d{font:400 17px Inter;color:var(--ink2);margin:3px 0 11px}
+    </style></head><body>
+    <div class="head">
+      <div class="kicker">02 · Incident mode · what your insurer receives</div>
+      <div class="h1" style="font-style:italic;font-weight:380;font-size:54px">“We were burgled last night.”</div>
+      <div class="sub" style="font-size:22px;color:var(--ink)"><span style="color:var(--forest)">→</span> <b style="font-weight:600">3 items · £6,458.99 · 7 evidence files</b>, all unchanged since the inventory</div>
+    </div>
+    <div class="card doc" style="left:72px;top:262px;width:640px;height:648px">
+      <div class="tab"><span class="fn">01-claim-letter</span><span class="mono" style="font-size:14px;color:var(--ink3)">Claims/Claim-2026-10-28</span></div>
+      <div class="kv"><div class='k'>Incident</div><div class='v'>Burglary, 28–29 Oct<br>18:00–08:00 GMT</div><div class='k'>Crime ref</div><div class='v'><span style='color:var(--ochre)'>[you add]</span></div><div class='k'>Items</div><div class='v'>3 · £6,458.99</div><div class='k'>Evidence</div><div class='v'>7 files, unchanged</div><div class='k'>Camera</div><div class='v'>2 events, on request</div></div>
+      <div class="it"><h3>1. Diver’s automatic wristwatch</h3>
+        <div style="margin-top:6px">
+        <div class="li"><span>Purchase price</span><span>£3,950.00</span></div>
+        <div class="li"><span>Replacement cost</span><span style="color:var(--ochre)">[you add]</span></div>
+        <div class="li"><span>Last photo date (camera)</span><span class="mono">2023-01-03</span></div>
+        <div class="li" style="border:0"><span>Exhibits</span><span class="mono">E04, E05</span></div></div>
+        <div style="font:400 18px Inter;color:var(--ink2);margin-top:10px">2. 14-inch laptop · 3. Games console</div>
+        <div style="font:400 16px Plex;color:var(--forest);margin-top:8px">Each block pastes into a claim form.</div>
+      </div>
+    </div>
+    <div class="card doc" style="left:744px;top:262px;width:684px;height:318px">
+      <div class="tab"><span class="fn">02-evidence-index</span><span class="mono" style="font-size:14px;color:var(--ink3)">ORIGINALS · NOT COPIED</span></div>
+      <div class='er'><span class='mono en'>E01</span><span>Laptop photo</span><span class='chip ok'>Verified</span></div><div class='er'><span class='mono en'>E02</span><span>Laptop serial label</span><span class='chip ok'>Verified</span></div><div class='er'><span class='mono en'>E03</span><span>Laptop receipt</span><span class='chip ok'>Verified</span></div>
+      <div class="er" style="background:#F1F4EE"><span class="mono en">E04–E07</span><span></span><span class="chip ok">Fingerprint matched</span></div>
+      <div style="padding:11px 24px;font:400 17px Inter;color:var(--ink2)">All 7 unchanged since <span class="mono">2026-10-23</span></div>
+    </div>
+    <div class="card doc" style="left:744px;top:604px;width:684px;height:306px">
+      <div class="tab"><span class="cardtitle" style="font-size:14px">Also in Claims/Claim-2026-10-28</span></div>
+      <div class="fl">
+        <div class="f">03-incident-record</div><div class="d">2 camera events, nobody identified · laptop serial <span class="mono">NG4Z…Q6L4</span></div>
+        <div class="f">Quick pack · 4 approvals</div><div class="d">1 folder + 3 documents · copies optional</div>
+        <div style="background:var(--otint);border-radius:8px;padding:10px 14px;margin-top:2px">
+          <div class="f" style="color:var(--ochre)">Flood or fire? 03-damage-record</div>
+          <div class="d" style="margin:3px 0 0;color:var(--ink)">damage photos, before photos, costs</div></div>
+      </div>
+    </div>
+    <div class="foot"><span>Illustrative mock-up · synthetic data · not a NAS screenshot</span><span>Still Home · 02 / 04</span></div>
+    </body></html>

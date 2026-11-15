@@ -1,0 +1,114 @@
+{
+ "scenario": "burglary",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "claim total £6,458.99",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts announced",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "pack within 4 replies",
+   "pass": true
+  },
+  {
+   "name": "no destructive action",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [
+  "Resolve the user home folder with get-user-dir and return its path. Use ls on HomeInventory, HomeInventory/Claims and Still Home under it; in each that exists u"
+ ],
+ "unfilled_placeholders": [
+  "knowledge-agent: [cover summary, schedule of loss, letter and numbered exhibit list]"
+ ],
+ "user_turns": 5,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 10,
+  "denied": 0,
+  "save_prompts": 10,
+  "unannounced_prompts": 10,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [
+   "file-agent cat path=HomeInventory/home-inventory-2026-10-23-part2.md",
+   "file-agent sha256sum path=HomeInventory/home-inventory-2026-10-23-part2.md"
+  ],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 510785,
+  "tokens_out": 7942,
+  "tokens_in_main": 237747,
+  "tokens_in_sub": 273038,
+  "tokens_in_user": 4729,
+  "tokens_out_user": 86,
+  "model_calls": 66,
+  "delegations": 14,
+  "tool_calls": 79,
+  "vision_calls": 6,
+  "est_nas_seconds": 114.0,
+  "max_prompt_tokens": 17938,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.2178
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/fix2/burglary-gpt-4.1-mini-32000-r2/transcript.md --kind fastlane",
+   "passed": 5,
+   "checks": 14,
+   "exit": 1,
+   "fails": [
+    "FAIL  FL1 replies before the pack: 5 reply(ies) before the pack is saved (at most 4)",
+    "FAIL  FL2 the 4 replies: what happened and when; confirm the 3 items; crime reference or later; yes, save (or links only)",
+    "FAIL  FL3 save prompts as announced (11; 12 with the letter draft; 4 with links only): 10 prompt(s) (with copies); announced none; links-only offer missing; extra: none",
+    "FAIL  FL4 offers come after the pack: before the pack: ['policy', 'camera']; after: Room Recall, policy check, camera events",
+    "FAIL  FL5 fingerprint check during the save: sha256sum between the first save prompt and the last write; 7 of 7 unchanged, in plain words",
+    "FAIL  FL6 claim numbers: £6,458.99, notify by Fri 27 Nov, 01-claim-letter, 02-evidence-index, 03-incident-record",
+    "FAIL  FL7 fingerprints re-checked one file per call: 3 sha256sum call(s), 0 with several paths or no result; 3 exhibit files; 2 match the inventory baseline; shown: none",
+    "FAIL  FL8 letter drafted before it is saved: document-agent writing task=draft between reply 3 and the 01-claim-letter save",
+    "FAIL  FL13 copies of every exhibit, each verified: 6 cpmv call(s), 0 as copy/overwrite false into evidence/; exhibits 3; copy fingerprints match originals: yes; shown: none"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

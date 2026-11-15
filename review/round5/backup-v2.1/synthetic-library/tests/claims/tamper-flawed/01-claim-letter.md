@@ -1,0 +1,54 @@
+```text
+CLAIM SUMMARY: prepared 2026-10-29 from the policyholder's own records
+Incident:       Burglary · 2026-10-28 18:00 to 2026-10-29 08:00 GMT
+Crime ref:      [you add]        Policy no: [you add]
+Items:          1 items · GBP 599.99 (purchase prices from receipts)
+Proof:          1 ownership and value · 0 ownership only · 0 none found
+Evidence:       2 files, each fingerprinted · 2 unchanged since inventory of 2026-10-23 · all copies match their originals
+Inventory:      saved 2026-10-23, fingerprint 911898a9f4dd6416904a2505f8ae4a7480fde9653e39a099fdae9ce1ec8a507d; policyholder confirmed it matches their email of that date
+Camera:         2 events, footage preserved and available on request
+```
+
+## Schedule of loss
+
+| No. | Item | Make and model | Qty | Bought | From | Purchase price (receipt) | Replacement cost (you add) | Age | Last photo date (camera) | Exhibits |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Cordless stick vacuum | Vortix S15 cordless stick vacuum | 1 | 2025-02-14 | Homestead Direct | GBP 599.99 | [you add] | 1 years 8 months | 2026-06-21 | E01, E02 |
+
+Name: [you add]
+Address: [you add]
+Policy number: [you add]
+
+Dear Sir or Madam,
+
+I am writing to make a claim under my contents policy for the incident described below.
+
+## Circumstances
+
+- Discovered: 2026-10-29 07:30 GMT
+- Entry: back door
+- Forced entry: yes
+- Police attended: yes
+- Insurer notified: not yet
+- Where the items were: in the home
+
+## Items
+
+1. Cordless stick vacuum, Vortix S15 cordless stick vacuum
+   Serial:                     not available
+   Bought:                     2025-02-14 from Homestead Direct
+   Purchase price (receipt):   GBP 599.99
+   Replacement cost:           [you add]
+   Age:                        1 years 8 months
+   Last photo date (camera):   2026-06-21 · at home
+   Ownership proof:            E01 photo (evidence/IMG_0004.jpg)
+   Value proof:                E02 receipt (evidence/r03-photo-receipt.jpg)
+   Specified item:             no
+
+## Enclosed evidence
+
+Exhibits E01 to E02, listed in 02-evidence-index. A verifiable integrity record of every file is enclosed.
+
+Yours faithfully,
+
+[you add]

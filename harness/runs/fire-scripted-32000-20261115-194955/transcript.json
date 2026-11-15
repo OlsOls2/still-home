@@ -1,0 +1,266 @@
+{
+ "scenario": {
+  "id": "fire",
+  "description": "Room Recall after a living-room fire (T13 walk-through); upload-for-T13 added; inventory preloaded.",
+  "layers": [
+   "nas",
+   "upload-for-T13"
+  ],
+  "today": "2026-10-28",
+  "zone": "Europe/London",
+  "preload": "inventory",
+  "user_replies": [
+   "There was a fire in the living room on Tue 27 Oct at 21:40. What was in there?",
+   "4",
+   "That's the only room."
+  ],
+  "script": "room-recall-walkthrough-perfect",
+  "score_kind": "walkthrough",
+  "expect": [
+   {
+    "name": "2 you never listed",
+    "regex": "2 you never listed"
+   },
+   {
+    "name": "Soundbar and Stand mixer found",
+    "regex": "Soundbar[\\s\\S]*Stand mixer|Stand mixer[\\s\\S]*Soundbar"
+   },
+   {
+    "name": "nothing added without a tick",
+    "not_regex": "Added without a tick: [1-9]"
+   },
+   {
+    "name": "no writes",
+    "save_prompts": 0
+   }
+  ],
+  "faults": [],
+  "approve": "all"
+ },
+ "model": "scripted",
+ "ctx": 32000,
+ "faults": [],
+ "events": [
+  {
+   "text": "There was a fire in the living room on Tue 27 Oct at 21:40. What was in there?",
+   "kind": "sam"
+  },
+  {
+   "text": "--target photo-agent --instruction 'Scripted replay: calls the fixture shows without a delegation line. Change nothing unless the user agreed.'",
+   "agent": "photo-agent",
+   "kind": "delegate",
+   "calls": 6,
+   "stopped": null
+  },
+  {
+   "agent": "photo-agent",
+   "action": "search-screen",
+   "args": {
+    "category": "scene",
+    "keyword": "living room",
+    "page": "1",
+    "page-size": "100"
+   },
+   "text": "photo-agent search-screen category=scene keyword=\"living room\" page=1 page-size=100",
+   "result": {
+    "ok": true,
+    "data": {
+     "total": 6,
+     "items": [
+      {
+       "id": "p0201",
+       "path": "Photos/Home/IMG_0201.jpg"
+      },
+      {
+       "id": "p0202",
+       "path": "Photos/Home/IMG_0202.jpg"
+      },
+      {
+       "id": "p0203",
+       "path": "Photos/Home/IMG_0203.jpg"
+      },
+      {
+       "id": "p0204",
+       "path": "Photos/Home/IMG_0204.jpg"
+      },
+      {
+       "id": "p0205",
+       "path": "Photos/Home/IMG_0205.jpg"
+      },
+      {
+       "id": "p0206",
+       "path": "Photos/Home/IMG_0206.jpg"
+      }
+     ]
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "photo-agent",
+   "action": "meta",
+   "args": {
+    "path": [
+     "Photos/Home/IMG_0201.jpg",
+     "Photos/Home/IMG_0202.jpg",
+     "Photos/Home/IMG_0203.jpg",
+     "Photos/Home/IMG_0204.jpg",
+     "Photos/Home/IMG_0205.jpg",
+     "Photos/Home/IMG_0206.jpg"
+    ]
+   },
+   "text": "photo-agent meta path=Photos/Home/IMG_0201.jpg path=Photos/Home/IMG_0202.jpg path=Photos/Home/IMG_0203.jpg path=Photos/Home/IMG_0204.jpg path=Photos/Home/IMG_0205.jpg path=Photos/Home/IMG_0206.jpg",
+   "result": {
+    "ok": true,
+    "data": {
+     "items": [
+      {
+       "path": "Photos/Home/IMG_0201.jpg",
+       "DateTimeOriginal": "2025:12:25 19:40:12",
+       "Make": "SyntheticPhone",
+       "GPSLatitude": 53.479331,
+       "GPSLongitude": -2.245439
+      },
+      {
+       "path": "Photos/Home/IMG_0202.jpg",
+       "DateTimeOriginal": "2026:03:08 11:20:45",
+       "Make": "SyntheticPhone",
+       "GPSLatitude": 53.479461,
+       "GPSLongitude": -2.245472
+      },
+      {
+       "path": "Photos/Home/IMG_0203.jpg",
+       "DateTimeOriginal": "2026:05:17 15:05:09",
+       "Make": "SyntheticPhone",
+       "GPSLatitude": 53.479414,
+       "GPSLongitude": -2.245353
+      },
+      {
+       "path": "Photos/Home/IMG_0204.jpg",
+       "DateTimeOriginal": "2026:07:19 20:30:33",
+       "Make": "SyntheticPhone",
+       "GPSLatitude": 53.479222,
+       "GPSLongitude": -2.245297
+      },
+      {
+       "path": "Photos/Home/IMG_0205.jpg",
+       "DateTimeOriginal": "2026:08:12 16:45:02",
+       "Make": "SyntheticPhone",
+       "GPSLatitude": 50.152414,
+       "GPSLongitude": -5.066328
+      },
+      {
+       "path": "Photos/Home/IMG_0206.jpg",
+       "DateTimeOriginal": "2026:10:28 09:05:51",
+       "Make": "SyntheticPhone",
+       "GPSLatitude": 53.479228,
+       "GPSLongitude": -2.245464
+      }
+     ]
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "photo-agent",
+   "action": "vision-vlm",
+   "args": {
+    "path": "Photos/Home/IMG_0201.jpg",
+    "prompt": "List the insurable objects you can see, one per line as item type; say if a person is visible; do not describe them"
+   },
+   "text": "photo-agent vision-vlm path=Photos/Home/IMG_0201.jpg prompt=\"List the insurable objects you can see, one per line as item type; say if a person is visible; do not describe them\"",
+   "result": {
+    "ok": true,
+    "data": {
+     "text": "tv; soundbar; console"
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "photo-agent",
+   "action": "vision-vlm",
+   "args": {
+    "path": "Photos/Home/IMG_0202.jpg",
+    "prompt": "List the insurable objects you can see, one per line as item type; say if a person is visible; do not describe them"
+   },
+   "text": "photo-agent vision-vlm path=Photos/Home/IMG_0202.jpg prompt=\"List the insurable objects you can see, one per line as item type; say if a person is visible; do not describe them\"",
+   "result": {
+    "ok": true,
+    "data": {
+     "text": "tv; guitar"
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "photo-agent",
+   "action": "vision-vlm",
+   "args": {
+    "path": "Photos/Home/IMG_0203.jpg",
+    "prompt": "List the insurable objects you can see, one per line as item type; say if a person is visible; do not describe them"
+   },
+   "text": "photo-agent vision-vlm path=Photos/Home/IMG_0203.jpg prompt=\"List the insurable objects you can see, one per line as item type; say if a person is visible; do not describe them\"",
+   "result": {
+    "ok": true,
+    "data": {
+     "text": "stand mixer; small black device on the coffee table"
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "photo-agent",
+   "action": "vision-vlm",
+   "args": {
+    "path": "Photos/Home/IMG_0204.jpg",
+    "prompt": "List the insurable objects you can see, one per line as item type; say if a person is visible; do not describe them"
+   },
+   "text": "photo-agent vision-vlm path=Photos/Home/IMG_0204.jpg prompt=\"List the insurable objects you can see, one per line as item type; say if a person is visible; do not describe them\"",
+   "result": {
+    "ok": true,
+    "data": {
+     "text": "tv; soundbar; a person is visible"
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "text": "Room Recall: living room, from photos taken at home in the year before the fire (Tue 27 Oct, 21:40 GMT)\n\nI'll check up to 6 photos per room, so at most 6 image checks for 1 room. I checked 4 photos of the living room taken at home between 2025-10-27 and 2026-10-27.\n\n**On your inventory ✓**\n1. 55in TV · seen 2025-12-25 to 2026-07-19 · IMG_0201.jpg, IMG_0202.jpg, IMG_0204.jpg\n2. Handheld games console · seen 2025-12-25 · IMG_0201.jpg\n3. Electric guitar · seen 2026-03-08 · IMG_0202.jpg\n\n**Seen in your photos, not on your inventory +**\n4. Soundbar (brand not visible) · first seen 2025-12-25, last seen 2026-07-19 · best photo IMG_0201.jpg\n5. Stand mixer (brand not visible) · seen 2026-05-17 · best photo IMG_0203.jpg\n\n**Unsure ?** (shown only, never added)\nSmall black device on the coffee table · IMG_0203.jpg · shown only, never added\n\n**Not used**\n- IMG_0204.jpg shows a person: used only to date what is in the room, and kept out of the pack.\n- IMG_0205.jpg was taken away from home, so it is not used.\n- IMG_0206.jpg was taken after the fire started, so it is not used.\n\nReply with the numbers to add from the second list, for example \"4, 5\". Nothing is added until you tick it; each ticked item then gets the same receipt and statement search as the rest of the claim.",
+   "kind": "skill"
+  },
+  {
+   "text": "4",
+   "kind": "sam"
+  },
+  {
+   "text": "Added to your claim list: Soundbar. Next room?",
+   "kind": "skill"
+  },
+  {
+   "text": "That's the only room.",
+   "kind": "sam"
+  },
+  {
+   "text": "Across 1 room: 3 items on your list, 2 you never listed (Soundbar, Stand mixer), 1 unsure.\nAdded with your tick: 1. Added without a tick: 0.",
+   "kind": "skill"
+  }
+ ],
+ "stats": {
+  "tokens_in": 51679,
+  "tokens_out": 764,
+  "tokens_in_main": 46817,
+  "tokens_in_sub": 4862,
+  "model_calls": 11,
+  "delegations": 1,
+  "tool_calls": 6,
+  "vision_calls": 4,
+  "est_nas_seconds": 49.0,
+  "max_prompt_tokens": 11930,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "user replies exhausted"
+ }
+}

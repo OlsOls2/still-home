@@ -1,0 +1,53 @@
+Still Home: Room Recall and Claim Proof on your NAS · Round 1 proposal answers (Skill v3.1.0, 9 November 2026)
+
+Header line: Find your protection gap tonight. Close it this weekend.
+Story cards (Sam’s household, Synthetic test data, pending NAS run): TONIGHT CHECK / £4,598 / in 2 unspecified items over the single-item limit / Valuables £5,626.99, limit £5,000 | THIS WEEKEND / 83% → 92% / Proof Score after one job /  | IF IT HAPPENS / Claim pack / letter, schedule of loss, numbered exhibits / Nothing sent
+Trust ribbon: Nothing leaves your NAS with the on-device model · Reads before saving
+
+1. One sentence: what does the Skill do?
+It finds proof of what you own in your NAS photos, receipts and statements, flags items over your policy’s limits, and builds the claim pack after a loss.
+
+2. Who is the target user and problem?
+Insured households. After a break-in, the insurer asks: can you prove you owned it, and what did it cost? Most of us took that proof years ago in photos and receipts. Nobody can find it that morning.
+
+3. What is your proposed solution?
+Tonight Check matches valuables to receipts, quotes your limits and lists weekend jobs. Room Recall lists a lost room from everyday photos. Ask any month what changed.
+
+4. What is the core user flow?
+Skill: "What’s the one thing you’d hate most to lose?"
+You: "Laptop."
+Skill: "Most laptop photos share one place. Is that your home?"
+You: "Yes."
+Skill: "Seen at home 11 of 12 months. Receipt £2,199.00, over your £1,500 limit, not specified. Check the rest?"
+Strip legend: in your home photos / none
+First proof before any save.
+
+5. What substantive difference does it offer compared with existing tools or conventional AI?
+Walkthrough apps need rooms filmed; photo-scan apps need uploads; UGOS search finds pictures. Still Home works day one from years of photos on your NAS: months each item appears in your home photos, which you confirm, plus camera events and your policy’s clauses.
+
+6. Which UGREEN AI NAS capabilities are used, and at which step?
+Expert (CLI) | Phase | Actions
+photo (ug-photo) | home, items, Room Recall | health, search-picture, meta, vision-vlm
+document (ug-document) | receipts, limits, letter | extract, qa, writing
+file (ug-filesystem) | copies, fingerprints | sha256sum, cpmv, mkdir
+knowledge (ug-knowledge) | inventory | save-text
+security (ug-surveillance) | camera events | event-timeline, event-evidence
+
+7. What was your technical approach?
+SKILL.md orchestrates five registered experts. Probe: 4 read-only checks, 1 more at first save. Caps per run: 40 delegations, 150 vision calls. Save prompts announced first; totals re-read; failures reported, never guessed.
+
+8. What is the current development status?
+Implemented: SKILL.md v3.1.0, 14 references; checker 0 errors, 0 warnings.
+Not yet: renter move-in record, replacement costs; no NAS run.
+Pending NAS validation: Probe, home question, place labels, indexing status, Room Recall vision, totals re-read, evidence copies, claim tag, save check, re-runs, app sending.
+
+9. What is your final validation plan?
+iDX6011 Pro, synthetic library; pass rules:
+- Core 1, Tonight Check: ≥11 of 12 items get the right proof status, both limit flags, no unapproved write.
+- Core 2, burglary: 4 replies, 11 save prompts (4 if “links only”); 3 items in the letter, 7 files unchanged.
+- Edge, fire, no inventory: Room Recall finds ≥4 of 5 items, adds none unticked.
+
+10. Are there any known limitations?
+You confirm each photo match. If the NAS burns too, only an off-site copy of the pack survives; the Skill can’t back up. Sending the pack, and on-device model speed and context, are unvalidated.
+
+Word count, ten answers plus page-1 subtitle, cards and ribbon: 489 strict (answers 422, page-1 67; cap 490, limit 500); 468 whitespace-separated.

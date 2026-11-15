@@ -1,0 +1,51 @@
+Still Home: Room Recall and Claim Proof on your NAS · Round 1 proposal answers (Skill v3.0.0, 7 November 2026)
+
+Header line: If your home burned tonight, what could you prove?
+Story cards (Sam’s synthetic household): TONIGHT CHECK / £12,584.92 / provable · 10 of 12 items / Proof Score 83% | ROOM RECALL / 2 items / never listed, found in photos / Soundbar · Stand mixer | CLAIM PACK / 4 replies / + 4 save prompts, burglary / Letter £6,458.99
+Trust ribbon: Reads before saving · Originals never moved · Quotes, never advises
+
+1. One sentence: what does the Skill do?
+A Tonight Check shows what your NAS photos and receipts could prove; after a fire, Room Recall lists each room; then it builds the claim pack. Owners and renters, UK and US.
+
+2. Who is the target user and problem?
+Insured households. After a break-in, the insurer asks: can you prove you owned it, and what did it cost? Most of us took that proof years ago in photos and receipts. Nobody can find it that morning.
+
+3. What is your proposed solution?
+Tonight Check matches valuables to receipts, checks limits and scores your proof, with three weekend jobs. Room Recall lists a lost room from everyday photos. The claim pack re-checks the proof. Monthly checks report changes.
+
+4. What is the core user flow?
+Skill: "What’s the one thing you’d hate most to lose?"
+You: "Laptop."
+Skill: "Seen at home 11 of 12 months. Receipt £2,199.00, over your £1,500 limit, not specified. Check the rest?"
+You: "Yes."
+Skill: "Tonight you could prove £12,584.92 for 10 of 12 items. Proof Score 83%."
+First proof before any save.
+
+5. What substantive difference does it offer compared with existing tools or conventional AI?
+Inventory apps need typing, and chat AIs can’t see your files. Still Home reads the photos you already took, finds things you never listed, and shows each item at home month by month.
+
+6. Which UGREEN AI NAS capabilities are used, and at which step?
+Expert (CLI) | Phase | Actions
+photo (ug-photo) | Probe, items, Room Recall | search-picture, search-classify, meta, vision-vlm
+document (ug-document) | receipts, limits, letter | extract, qa, reconcile, writing
+file (ug-filesystem, file-workflow) | fingerprints | get-user-dir, sha256sum, mkdir
+knowledge (ug-knowledge) | inventory | save-text
+security (ug-surveillance) | camera events | event-timeline, event-evidence
+
+7. What was your technical approach?
+SKILL.md orchestrates five registered experts. Probe: 5 checks on first run, reads only, picks fallbacks per NAS. Save prompts are counted first; originals never move; failures are reported, never guessed. Uses the NAS assistant’s selected model; a local model keeps photos on the NAS.
+
+8. What is the current development status?
+Implemented: SKILL.md v3.0.0, references; checker 0 errors, 0 warnings.
+Not yet implemented: renter move-in record, replacement-cost lookup; no NAS run yet.
+Pending NAS validation: Probe, Room Recall vision, first-proof timing, save-prompt counts.
+
+9. What is your final validation plan?
+- Core 1, Tonight Check: laptop proof, no writes; £12,584.92, 10 of 12, Proof Score 83%.
+- Core 2, burglary fast lane: 4 replies + 4 save prompts (5 if the letter draft asks); letter £6,458.99; 7 files unchanged.
+- Edge, fire with no inventory: Room Recall from everyday photos: 5 items seen, 1 unsure; none added unticked.
+
+10. Are there any known limitations?
+Needs clear, indexed photos. A laptop photo may not be this laptop; you confirm each match. A fingerprint (SHA-256) shows a file unchanged since the inventory date, not proof alone; keep an off-NAS copy.
+
+Word count, ten answers plus page-1 subtitle, cards and ribbon: 489 strict (answers 435, page-1 54; cap 490, limit 500); 467 whitespace-separated.

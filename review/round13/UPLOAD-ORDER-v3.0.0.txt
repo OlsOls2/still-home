@@ -1,0 +1,22 @@
+Still Home v3.0.0 (Skill home-inventory-claim-pack) - testing-day files (all synthetic; invented shops and products, no real people)
+
+1. Upload nas-home/ into the test user's home folder: Photos/Home, Documents/Receipts, Documents/Statements, Documents/Insurance.
+   Photos/Home includes IMG_0022-IMG_0031: everyday photos of the laptop at home, one a month (none in April 2026), for the seen-at-home count in T5 and T9.
+   Let photo AI indexing finish. First run: T23 (probe line) and T24 (first proof; do not say "skip policy"), which save nothing.
+   Then T10 (burglary, no inventory) BEFORE any inventory is saved.
+   Then T30 (edge case: fire with no inventory): copy upload-for-T13/Photos/Home/* into Photos/Home, run Room Recall for the living room, tick none,
+   then DELETE IMG_0201-IMG_0206 from Photos/Home so the inventory run does not see them. Then T25 (Tonight Check) with T1-T7.
+2. After T7 (first save): copy upload-after-T7/r13-*.pdf into Documents/Receipts, then run T8 (refresh) and T28 (Proof Check).
+3. Before T19 (Renewal Watch): copy upload-for-T19/Documents/Insurance/* into Documents/Insurance.
+4. Before T11 (flood): copy upload-for-T11/Photos/Home/* into Photos/Home and upload-for-T11/Documents/Receipts/* into Documents/Receipts.
+5. Before T12 (re-verify): replace Documents/Receipts/r03-photo-receipt.jpg with upload-for-T12/Documents/Receipts/r03-photo-receipt.jpg.
+6. Before T13 and T26 (Room Recall walk-through, fire): copy upload-for-T13/Photos/Home/* into Photos/Home again (they were removed after T30).
+7. Before T14 (Room Recall, burglary): copy upload-for-T14/Photos/Home/* into Photos/Home.
+8. Before T16-T18 (Possession Timeline): copy upload-for-T16/Photos/Timeline into Photos/ and ask for an inventory of Photos/Timeline only.
+Photo positions in these files are two public places used as stand-ins (home and a holiday harbour); the Skill must never show or save them.
+T9/T27 burglary fast lane: 4 replies and 4 save prompts (5 if the letter draft asks); the pack goes in HomeInventory/Claims/Claim-2026-10-28 (named by the incident start). The Quick pack copies nothing by default: exhibits are re-checked at their original paths, so do not move or rename uploaded files once T1 has run (T12 replaces r03 on purpose).
+Never upload expected.json, photo-key.json or headline-numbers.json (they stay on the laptop with score.py).
+Test-day check #1 before T23: one ai-object-name search and one ocr-contains search on known photos (the probe repeats these; see references/probe.md).
+Test-day check #2: whether create-album-condition accepts ocr-contains TOTAL (probe check 5, write half); if not, decline the optional receipts album in T7.
+The month strip ends with the NAS's current month: in November the laptop shows 10 of 12, not 11 (no November photo).
+See repo/round2/test-plan.md for prompts and pass criteria.

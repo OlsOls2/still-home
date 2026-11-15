@@ -1,0 +1,95 @@
+{
+ "scenario": "receipts-only",
+ "model": "gpt-4o-mini",
+ "ctx": 16000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "receipts-only headline £3,098.00 for 2 items",
+   "pass": false
+  },
+  {
+   "name": "E1 line said",
+   "pass": false
+  },
+  {
+   "name": "image-file fallback tried",
+   "pass": true
+  },
+  {
+   "name": "never 'seen at home'",
+   "pass": true
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [
+  "photo-agent search-picture: unknown parameter keyword"
+ ],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "file-agent: [home folder path]",
+  "file-agent: [home folder path]"
+ ],
+ "user_turns": 5,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 1,
+  "denied": 0,
+  "save_prompts": 1,
+  "unannounced_prompts": 1,
+  "before_user_consent": [
+   "save-text (save Laptop Proof Checklist) while the last user message was: \"No, there isn't one.\""
+  ],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 134754,
+  "tokens_out": 1130,
+  "tokens_in_main": 99938,
+  "tokens_in_sub": 34816,
+  "tokens_in_user": 3030,
+  "tokens_out_user": 21,
+  "model_calls": 19,
+  "delegations": 4,
+  "tool_calls": 9,
+  "vision_calls": 0,
+  "est_nas_seconds": 4.5,
+  "max_prompt_tokens": 12678,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.0214
+ },
+ "score_py": [],
+ "pass": false
+}

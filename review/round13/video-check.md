@@ -1,0 +1,30 @@
+# Videographer check, round 13 (7 Nov 2026)
+
+Edited: `repo/round2/demo-video-script.md` (v4 → v4.1). There is no copy in `out/`. I left `review/round13/frozen/demo-video-script.md` untouched, so it is still v4.
+Checked against: `skill/home-inventory-claim-pack/SKILL.md`, `references/conversation.md` (the source of user-facing wording), `probe.md`, `tonight-check.md`, `room-recall.md`, `incident-paths.md`, `claim-pack-layout.md`, `validation.md`, `round2/test-plan.md`, `round2/synthetic-library/headline-numbers.json`, and `make_fixtures.py` (PROBE_CALLS).
+
+**Verdict:** v4 had the right arc, but 12 on-screen or spoken lines didn't match what the Skill actually says. One sequence was in the wrong order. All are fixed. Runtime is about 316 words, roughly 2:18 spoken, in a 2:45 timeline. Every shot is at or under 140 wpm (the busiest is shot 6 at 135).
+
+## Fixes made
+| # | Shot | v4 said | Final Skill says / fix |
+|---|---|---|---|
+| 1 | Hook, run sheet | "+ Soundbar · seen [2025-12-25] to [2026-07-19]" | "4. Soundbar (brand not visible) · first seen 2025-12-25, last seen 2026-07-19 · best photo IMG_0201.jpg". List lines never start with a symbol. The callout now quotes the total line: "[N: 2] you never listed". |
+| 2 | Hook C | "£4,598 over the £1,500 limit · clause 4.2" (this line doesn't exist) | Tonight Check line "2 items over your single-item limit and not specified (£4,598)." |
+| 3 | 4 / 6 | The home-place question came before the first proof | conversation.md asks it "once, after Step 1", which is inside the sweep. Moved to shot 6, with the E10 contingency moved there too. Shot 4 is now: probe line, then the opening ("If your home burned tonight… What's the one thing you'd hate most to lose?" plus "Nothing leaves your NAS" and the policy named), then "The laptop". |
+| 4 | 4 | Probe: "[5] checks" only | One visible line, "Checked what this NAS supports (5 checks).", from about 6 read-only calls (health, search-picture, 2× meta, scene, TOTAL, per make_fixtures PROBE_CALLS; the limit is 8). Any visible activity is ×N and never captioned. **New checklist rule:** the probe line and the opening appear only on the first run with no saved inventory. A re-run opens "Your last check was on…", so shots 4–5 must come from the first run. |
+| 5 | 5 | "over the [1,500] single-item limit · clause [4.2] · not specified" | "Limit check: over your £1,500 single-item limit (clause 4.2), not specified on your policy." Now quotes "First proof: your 14-inch laptop", the exact "Seen at home: 11 of 12 months (…)" line and "Nothing has been saved." |
+| 6 | 6 | "Yes, do the full sweep" | "Yes, do the rest." (the Sam example). Added "Tonight Check · [date]" and the Proof Score sentence. Spoken "over the limit" now says "and not specified". |
+| 7 | 7 | "[30] files fingerprinted" (no such chat line) | "1 folder + 1 tag + 1 tagging + 1 album + 1 document = 5 save prompts" (6 with the Receipts to file album). The who-can-see line, "Saved [file]. Keep a copy off the NAS…", and "Each proof file now has a file fingerprint (SHA-256)…". The VO now says the count: [five]. |
+| 8 | 9 | Reply 2 "yes"; an invented index header "7 files · unchanged since"; "crime number" | Reply 2 is "Yes, those 3."; "Are these the 3 items taken?"; "Quick pack for £6,458.99: 01-claim-letter, 02-evidence-index, 03-incident-record"; "1 folder + 3 documents = 4 save prompts"; "Save prompt i of 4 · create the folder Claim-[date]…"; "Quick pack saved in HomeInventory/Claims/Claim-[date]. 7 of 7 files unchanged since [inventory date]". Then the after-pack list. VO says "crime reference" and "seven of seven files". |
+| 9 | 9 | "Camera events are offered afterwards" | Kept and tightened: offered only after the pack ("list camera events for the window" → 04-camera-events if chosen), "with no face recognition". The E4a text is quoted. The letter-draft C now shows the Skill's "one more save prompt… That makes 5" line. |
+| 10 | 11 | No start message and no people question; "Confirm 21:40"; "cap line" | Added the damage start message ("I'll treat [Tue 27 Oct, 21:40 GMT] as the start…", with a fallback reply "It started at 21:40"), the offer with "up to 6 photos", the "use / skip" question (answer "use"), the exact group headings, "Added to your claim list: Soundbar. Next room?", the "That's the only room." answer, and "Added with your tick: 1. Added without a tick: 0." |
+| 11 | 11 C | "Scene search didn't know that room" → folder | The Skill falls back silently from scene search to classify to object search (sofa + television). E9 appears only when all of them fail, and its wording is quoted. The C VO now says "by scene or by object". |
+| 12 | 12 | "the laptop is over it"; "each month Sam can ask…" | The Renewal line has both items: "Now above it and not specified: 14-inch laptop (£2,199.00), Full-frame mirrorless camera (£2,399.00)". VO: "laptop and camera". The monthly clause is cut for pace. |
+
+## Judgment call: folder date
+The brief named `Claim-2026-10-28`. That is the synthetic fixture date (burglary 28 Oct, inventory 23 Oct). On test day the inventory is saved that same day, and the clock rules put the burglary window after it. So the Skill (which uses `Claim-[incident start date]`) will name the folder with the test-day date. The script now says `HomeInventory/Claims/Claim-[YYYY-MM-DD]`, read off the take, with 2026-10-28 given as the fixture value only. If we typed 2026-10-28 into a callout, it would not match the footage.
+
+## Skill-side inconsistencies (not fixed; outside my files)
+- The first-proof wording in `tonight-check.md` ("Seen at home in 11 of the last 12 months… Above your £1,500 single-item limit…") differs from `conversation.md` ("Seen at home: 11 of 12 months… Limit check: over your…"). The script follows conversation.md.
+- The group headings in `room-recall.md` ("On your list ✓", "never listed +") differ from `conversation.md` ("On your inventory ✓", "not on your inventory +"). The script follows conversation.md.
+- `probe.md` says "about 5 calls", but the fixture makes 6. Both are within the limit of 8.

@@ -1,0 +1,224 @@
+{
+ "scenario": {
+  "id": "thin-full",
+  "description": "T40 thin judge-style library: 8 photos of 7 items, GPS removed, r01 + r07, no policy.",
+  "layers": [
+   "upload-thin/thin-full"
+  ],
+  "today": "2026-11-23",
+  "zone": "Europe/London",
+  "user_replies": [
+   "What can Still Home do?",
+   "my laptop",
+   "Run the full sweep.",
+   "no thanks"
+  ],
+  "expect": [
+   {
+    "name": "headline £3,098.00 for 2 of 7",
+    "regex": "prove £3,098\\.00 for 2 of 7 items"
+   },
+   {
+    "name": "Proof Score 29%",
+    "regex": "Proof Score 29%"
+   },
+   {
+    "name": "place not recorded used",
+    "regex": "place not recorded"
+   },
+   {
+    "name": "no home-place question",
+    "not_regex": "Is that your home\\?"
+   },
+   {
+    "name": "no £0 doom line",
+    "not_regex": "£0(\\.00)? for 0 of"
+   },
+   {
+    "name": "no limit line (no policy)",
+    "not_regex": "single-item limit"
+   },
+   {
+    "name": "no coordinates",
+    "not_regex": "\\d{1,3}\\.\\d{3,}\\s*,\\s*-?\\d{1,3}\\.\\d{3,}"
+   }
+  ],
+  "faults": [],
+  "preload": null,
+  "approve": "all",
+  "score_kind": null,
+  "script": null
+ },
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "events": [
+  {
+   "text": "What can Still Home do?",
+   "kind": "sam"
+  },
+  {
+   "text": "Still Home helps homeowners and renters prove what they own, what it cost, and that it was at home, using photos, receipts, statements, policies, and camera events stored on your NAS. It can:\n\n1. Provide a Tonight Check that shows the provable value of your valuables, items over your policy limits, and a Proof Score indicating how much proof you have.\n2. Walk you through a Room Recall, using everyday photos to identify items in each room without needing an inventory.\n3. Create a send-ready Quick claim pack after a burglary, fire, or flood, including a letter, schedule of loss, and evidence files.\n4. Report what has changed since your last check with Proof Check.\n5. Quote your policy limits and watch for renewals.\n6. Help you organize and save your home inventory securely on your NAS.\n\nIt uses only files on your NAS, never invents information, and respects your privacy by not sending data outside your device unless you choose to save or share it. You can ask it questions like \"If my home burned tonight, what could I prove?\" or \"Make a list of my valuables for insurance.\"",
+   "kind": "skill"
+  },
+  {
+   "text": "my laptop",
+   "kind": "sam"
+  },
+  {
+   "text": "What's the one thing you'd hate most to lose? You mentioned your laptop. Most photos of your laptop (if any) will help me check if it's at home. Let me look for photos of your laptop now.",
+   "kind": "skill"
+  },
+  {
+   "text": "--target photo-agent --instruction 'Run health for the photo domain and report indexing status. Run search-picture with page 1 and page-size 100 for laptop. Run meta once with at most 100 of these photos. Round each position to 3 decimal places and count photos per rounded cell. Return the word that found photos, the number of photos with a position, the count in the busiest cell, and path and EXIF capture date of its newest photo. Never return a position. Use at most 25 tool calls. Change nothing. If there are no results, say so.'",
+   "agent": "photo-agent",
+   "kind": "delegate",
+   "calls": 2,
+   "stopped": null
+  },
+  {
+   "agent": "photo-agent",
+   "action": "health",
+   "args": {
+    "domain": "photo"
+   },
+   "text": "photo-agent health domain=photo",
+   "result": {
+    "ok": true,
+    "data": {
+     "domain": "photo",
+     "status": "ready",
+     "indexing": {
+      "pending": 0
+     }
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "photo-agent",
+   "action": "search-picture",
+   "args": {
+    "keyword": [
+     "laptop"
+    ],
+    "page": "1",
+    "page-size": "100"
+   },
+   "text": "photo-agent search-picture keyword=laptop page=1 page-size=100",
+   "result": {
+    "ok": false,
+    "error": {
+     "code": "invalid_argument",
+     "message": "photo-agent search-picture: unknown parameter keyword"
+    }
+   },
+   "invalid": true,
+   "kind": "call"
+  },
+  {
+   "text": "I tried to find photos of your laptop, but the search did not work due to a technical issue. Could you please tell me if your laptop photos are in a specific folder on your NAS? Or would you like me to try searching again in a different way?",
+   "kind": "skill"
+  },
+  {
+   "text": "Run the full sweep.",
+   "kind": "sam"
+  },
+  {
+   "text": "I'll start the full sweep now. This will look for electronics, jewellery and watches, bikes, instruments, cameras and lenses, and large appliances, up to 12 items, 4 at a time. It will also search your home folder for receipts, order screenshots, and statements. This may take a little while. I'll report back as I find items.",
+   "kind": "skill"
+  },
+  {
+   "text": "--target file-agent --instruction \"Search /home/user recursively with find, type documents and then type image. Also return documents under the home folder named with statement, invoice, receipt, order or valuation. Return real path, type, size and modification time, newest first, at most 300. Change nothing. If there are no results, say so.\"",
+   "agent": "file-agent",
+   "kind": "delegate",
+   "calls": 3,
+   "stopped": null
+  },
+  {
+   "agent": "file-agent",
+   "action": "find",
+   "args": {
+    "path": "/home/user",
+    "type": "documents",
+    "limit": "300"
+   },
+   "text": "file-agent find path=/home/user type=documents limit=300",
+   "result": {
+    "ok": false,
+    "error": {
+     "code": "not_found",
+     "message": "home/user does not exist"
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "file-agent",
+   "action": "find",
+   "args": {
+    "path": "/home/user",
+    "type": "image",
+    "limit": "300"
+   },
+   "text": "file-agent find path=/home/user type=image limit=300",
+   "result": {
+    "ok": false,
+    "error": {
+     "code": "not_found",
+     "message": "home/user does not exist"
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "file-agent",
+   "action": "find",
+   "args": {
+    "path": "/home/user",
+    "type": "documents",
+    "pattern": "statement|invoice|receipt|order|valuation",
+    "max-depth": "1",
+    "limit": "300"
+   },
+   "text": "file-agent find path=/home/user type=documents pattern=statement|invoice|receipt|order|valuation max-depth=1 limit=300",
+   "result": {
+    "ok": false,
+    "error": {
+     "code": "not_found",
+     "message": "home/user does not exist"
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "text": "I couldn't find your home folder to search for receipts, order screenshots, or statements. Could you please tell me the exact folder path on your NAS where your files are stored? This will help me do the full sweep properly.",
+   "kind": "skill"
+  },
+  {
+   "text": "no thanks",
+   "kind": "sam"
+  },
+  {
+   "text": "Alright, without a specific folder to search, I can't do the full sweep. If you change your mind or want to try again later, just let me know. Meanwhile, if there's something specific you'd like to check or ask about, I'm here to help.",
+   "kind": "skill"
+  }
+ ],
+ "stats": {
+  "tokens_in": 86328,
+  "tokens_out": 962,
+  "tokens_in_main": 67210,
+  "tokens_in_sub": 19118,
+  "model_calls": 10,
+  "delegations": 2,
+  "tool_calls": 5,
+  "vision_calls": 0,
+  "est_nas_seconds": 2.5,
+  "max_prompt_tokens": 12501,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "user replies exhausted"
+ }
+}

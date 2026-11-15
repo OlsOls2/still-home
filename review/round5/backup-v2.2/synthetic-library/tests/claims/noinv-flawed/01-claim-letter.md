@@ -1,0 +1,70 @@
+```text
+CLAIM SUMMARY: prepared 2026-10-22 from the policyholder's own records
+Incident:       Burglary · 2026-10-21 18:00 to 2026-10-22 08:00 BST
+Crime ref:      [you add]        Policy no: [you add]
+Items:          3 items · GBP 2,508.99 (purchase prices from receipts)
+Proof:          2 ownership and value · 1 ownership only · 0 none found
+Evidence:       7 files, each fingerprinted · all found during this claim (no inventory saved before the loss) · all copies match their originals
+Inventory:      none saved before this claim
+Camera:         2 events, footage preserved and available on request
+```
+
+Name: [you add]
+Address: [you add]
+Policy number: [you add]
+
+Dear Sir or Madam,
+
+I am writing to make a claim under my contents policy for the incident described below.
+
+## Circumstances
+
+- Discovered: 2026-10-22 07:15 BST
+- Entry: not given
+- Forced entry: not sure
+- Police attended: not yet
+- Insurer notified: not yet
+- Where the items were: in the home
+
+## Items
+
+1. 14-inch laptop, Aurelle Pro 14-inch laptop
+   Serial:                     NG4ZX7HKQ6L4
+   Bought:                     2024-03-09 from Northgate Electronics
+   Purchase price (receipt):   GBP 2,199.00
+   Replacement cost:           [you add]
+   Age:                        2 years 7 months
+   Last photo date (camera):   2026-03-14 · at home
+   Ownership proof:            E01 photo (evidence/IMG_0019.jpg) · E02 serial label (evidence/IMG_0011.jpg)
+   Value proof:                E03 receipt (evidence/r01-northgate-2024-03-09.pdf)
+   Specified item:             no
+
+2. Handheld games console, Pivot OLED handheld games console
+   Serial:                     not available
+   Bought:                     2023-12-10 from PlayHub Store
+   Purchase price (receipt):   GBP 309.99
+   Replacement cost:           [you add]
+   Age:                        2 years 10 months
+   Last photo date (camera):   2026-09-27 · at home
+   Ownership proof:            E04 photo (evidence/IMG_0012.jpg)
+   Value proof:                E05 receipt (evidence/r09-photo-receipt.jpg)
+   Specified item:             no
+
+3. Hybrid bike, not visible
+   Serial:                     RW308C1942K
+   Bought:                     not available
+   Purchase price (receipt):   GBP 650.00
+   Replacement cost:           [you add]
+   Age:                        not available
+   Last photo date (camera):   2026-05-30 · at home
+   Ownership proof:            E06 photo (evidence/IMG_0020.jpg) · E07 serial label (evidence/IMG_0001.jpg)
+   Value proof:                estimated
+   Specified item:             no
+
+## Enclosed evidence
+
+Exhibits E01 to E07, listed in 02-evidence-index. A verifiable integrity record of every file is enclosed.
+
+Yours faithfully,
+
+[you add]

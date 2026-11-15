@@ -1,0 +1,1252 @@
+{
+ "chronovault-5kyx3s": {
+  "class_name": "Software",
+  "name": "ChronoVault",
+  "tagline": "A local-first AI steward on UGREEN NAS that finds contracts, invoices and warranties, extracts deadlines on-device, and alerts you before renewals, warranties and tax dates lapse.",
+  "slug": "chronovault-5kyx3s",
+  "url": "https://devpost.com/software/chronovault-5kyx3s",
+  "members": [
+   "lhf020528"
+  ],
+  "tags": [
+   "python",
+   "ocr",
+   "sqlite",
+   "ugos"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "warranty-rescue": {
+  "class_name": "Software",
+  "name": "warranty-rescue",
+  "tagline": "A UGREEN AI NAS Skill that checks whether a broken product is still under warranty, using the receipt and warranty card already on your NAS, and quotes the lines behind every date.",
+  "slug": "warranty-rescue",
+  "url": "https://devpost.com/software/warranty-rescue",
+  "members": [
+   "mxcontrolmonitor"
+  ],
+  "tags": [
+   "markdown",
+   "claude-code",
+   "ugos",
+   "uliya-skill-kit"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "lifeboat-b5upxc": {
+  "class_name": "Software",
+  "name": "Lifeboat",
+  "tagline": "What would you lose if your NAS died tonight? Lifeboat finds the family photos with no second copy, saves them to another drive, and shows you they still open.",
+  "slug": "lifeboat-b5upxc",
+  "url": "https://devpost.com/software/lifeboat-b5upxc",
+  "members": [
+   "jainamkshahh"
+  ],
+  "tags": [
+   "uliya-skill-kit",
+   "ugos",
+   "uliya",
+   "ugreen-ai-nas",
+   "markdown"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/005/745/156/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "missing-moments": {
+  "class_name": "Software",
+  "name": "Missing Moments",
+  "tagline": "A Uliya skill that helps a family plan the photos to take at its next gathering, on the UGREEN AI NAS.",
+  "slug": "missing-moments",
+  "url": "https://devpost.com/software/missing-moments",
+  "members": [
+   "renabazinin2"
+  ],
+  "tags": [
+   "ugreen",
+   "ugos",
+   "uliya",
+   "ugos-skill-creation-tool",
+   "ai-nas",
+   "markdown",
+   "claude-code"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "continuity-ai-3fpgvo": {
+  "class_name": "Software",
+  "name": "Continuity AI",
+  "tagline": "An AI-powered institutional memory assistant that preserves organizational knowledge, tracks ongoing work, and makes leadership transitions seamless.",
+  "slug": "continuity-ai-3fpgvo",
+  "url": "https://devpost.com/software/continuity-ai-3fpgvo",
+  "members": [
+   "arkus-cc"
+  ],
+  "tags": [
+   "ugreen",
+   "ai",
+   "nas",
+   "ugos",
+   "uliya",
+   "skill",
+   "framework",
+   "artificial",
+   "intelligence",
+   "document",
+   "knowledge",
+   "management",
+   "workflow",
+   "automation",
+   "evidence"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "shoot-to-delivery": {
+  "class_name": "Software",
+  "name": "Shoot-to-Delivery",
+  "tagline": "From \"the shoot is done\" to a client delivery that provably matches the contract: picks, contract, invoice and model releases checked on the NAS before anything leaves the studio.",
+  "slug": "shoot-to-delivery",
+  "url": "https://devpost.com/software/shoot-to-delivery",
+  "members": [
+   "iphoter"
+  ],
+  "tags": [
+   "ugos",
+   "uliya-skill-kit",
+   "ug-document",
+   "ug-filesystem",
+   "ug-filemgr",
+   "ug-knowledge",
+   "markdown",
+   "ug-photo"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/745/546/datas/small.jpg",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "cinevault-ai-autonomous-video-co-pilot-on-ugos": {
+  "class_name": "Software",
+  "name": "CineVault AI: Autonomous Video Co-Pilot on UGOS",
+  "tagline": "Transforms UGREEN AI NAS into an autonomous video co-pilot that catalogs raw multi-TB B-roll, culls bad takes, and generates ready-to-edit Premiere XML rough cuts via local AI.",
+  "slug": "cinevault-ai-autonomous-video-co-pilot-on-ugos",
+  "url": "https://devpost.com/software/cinevault-ai-autonomous-video-co-pilot-on-ugos",
+  "members": [
+   "devrealsoftware"
+  ],
+  "tags": [
+   "ugos",
+   "uliya",
+   "ugreen-ai-nas",
+   "python",
+   "fcpxml",
+   "edl",
+   "davinci-resolve",
+   "premiere-pro",
+   "ffmpeg",
+   "qsv",
+   "intel-npu",
+   "openvino",
+   "onnx",
+   "siglip",
+   "whisper",
+   "video-editing",
+   "b-roll",
+   "ai-agent",
+   "multi-agent",
+   "local-ai",
+   "privacy-first",
+   "nas",
+   "creative-tools"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "narrow-photo-search": {
+  "class_name": "Software",
+  "name": "Narrow Photo Search",
+  "tagline": "A UGOS Skill that turns a too-long photo search into a short conversation: one question at a time, with counts from the real results, until a few candidates are left.",
+  "slug": "narrow-photo-search",
+  "url": "https://devpost.com/software/narrow-photo-search",
+  "members": [
+   "chen931222"
+  ],
+  "tags": [
+   "ugos",
+   "uliya",
+   "ug-photo",
+   "photo-agent",
+   "markdown"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "household-document-steward": {
+  "class_name": "Software",
+  "name": "Household Document Steward",
+  "tagline": "Your NAS already stores the paperwork. Steward reads it \u2014 and tells you what's due, what's overpriced, and what's missing. Fully on-device.",
+  "slug": "household-document-steward",
+  "url": "https://devpost.com/software/household-document-steward",
+  "members": [
+   "umaidfaisal"
+  ],
+  "tags": [
+   "ugos",
+   "uliya",
+   "ugreen",
+   "nas",
+   "ai",
+   "markdown",
+   "skills",
+   "agents",
+   "privacy",
+   "local",
+   "automation",
+   "documents",
+   "bills",
+   "insurance",
+   "warranties",
+   "reminders",
+   "household",
+   "finance",
+   "selfhosted",
+   "productivity",
+   "organization",
+   "family",
+   "home"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/005/726/396/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "warranty-claim-finder": {
+  "class_name": "Software",
+  "name": "Warranty Claim Finder",
+  "tagline": "Is my dishwasher still under warranty? Finds the receipt, warranty card and manual on your NAS, computes the end date with every value cited, and builds a claim pack. Nothing leaves home.",
+  "slug": "warranty-claim-finder",
+  "url": "https://devpost.com/software/warranty-claim-finder",
+  "members": [
+   "teifurin"
+  ],
+  "tags": [
+   "markdown",
+   "ugos",
+   "uliya",
+   "uliya-skill-kit",
+   "ug-photo",
+   "ug-filesystem",
+   "ug-filemgr",
+   "ug-document",
+   "ug-knowledge",
+   "ocr",
+   "nas"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/708/908/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "mesheco-hatchery-desk": {
+  "class_name": "Software",
+  "name": "Mesheco Hatchery Desk",
+  "tagline": "Month-end in one sentence: albums, incubator checks, hatch estimates, money checks and voice orders for small hatcheries, privately on your NAS.",
+  "slug": "mesheco-hatchery-desk",
+  "url": "https://devpost.com/software/mesheco-hatchery-desk",
+  "members": [
+   "mesheco"
+  ],
+  "tags": [
+   "uliya",
+   "ugreen-ai-nas",
+   "markdown",
+   "ugos",
+   "skill",
+   "creation",
+   "tool"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "share-preflight": {
+  "class_name": "Software",
+  "name": "share-preflight",
+  "tagline": "A local-only privacy gate for your NAS: it inventories the folder, classifies leak risk with on-device vision and document models, stages a clean copy, and issues a hash-verified receipt.",
+  "slug": "share-preflight",
+  "url": "https://devpost.com/software/share-preflight",
+  "members": [
+   "bigasong"
+  ],
+  "tags": [
+   "ugos-pro",
+   "ai-nas",
+   "on-device-vision-model",
+   "document-ai",
+   "agent-orchestration",
+   "sha-256",
+   "privacy-engineering",
+   "risk-taxonomy",
+   "markdown-skills",
+   "file"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/742/697/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "family-recipe-box": {
+  "class_name": "Software",
+  "name": "Family Recipe Box",
+  "tagline": "A UGREEN AI NAS Skill that turns photos of handwritten family recipes into faithful, searchable notes, with translations, voice-memo stories and an album of the originals, all kept at home.",
+  "slug": "family-recipe-box",
+  "url": "https://devpost.com/software/family-recipe-box",
+  "members": [
+   "ch-vasilo"
+  ],
+  "tags": [
+   "uliya",
+   "ugos",
+   "ugreen-ai-nas",
+   "markdown"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "hi-05awpv": {
+  "class_name": "Software",
+  "name": "Claim Evidence Pack",
+  "tagline": "Stolen, damaged, \"delivered\", but missing? One sentence turns the receipts, photos and camera events already on your NAS into a verified evidence pack for your claim.",
+  "slug": "hi-05awpv",
+  "url": "https://devpost.com/software/hi-05awpv",
+  "members": [
+   "trovic1"
+  ],
+  "tags": [
+   "markdown",
+   "ugos",
+   "ugreen",
+   "uliya"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/005/735/455/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "pre-share-check": {
+  "class_name": "Software",
+  "name": "Pre-Share Check",
+  "tagline": "Scan one NAS folder for IDs, card numbers, passwords and photo GPS before you send it. You get the risky files ranked High, Medium or Low, and nothing on the NAS changes.",
+  "slug": "pre-share-check",
+  "url": "https://devpost.com/software/pre-share-check",
+  "members": [
+   "ispanta03"
+  ],
+  "tags": [
+   "uliya-skill-kit",
+   "ugos",
+   "ugreen-ai-nas"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "incident-claim-pack": {
+  "class_name": "Software",
+  "name": "Incident Claim Pack",
+  "tagline": "After a theft, leak or fire, turns the camera events, photos and receipts already on your UGREEN AI NAS into a claim-ready evidence pack, without the data ever leaving home.",
+  "slug": "incident-claim-pack",
+  "url": "https://devpost.com/software/incident-claim-pack",
+  "members": [
+   "hanwg666"
+  ],
+  "tags": [
+   "ugreen-ai-nas",
+   "ugos",
+   "uliya-skill",
+   "markdown",
+   "claude-code",
+   "ug-surveillance",
+   "ug-photo",
+   "ug-document",
+   "ug-knowledge",
+   "ug-filesystem"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "homemaker": {
+  "class_name": "Software",
+  "name": "Homemaker",
+  "tagline": "Warranty answers, a proof-of-ownership inventory and a spending view, from the receipts and photos already on your UGREEN NAS.",
+  "slug": "homemaker",
+  "url": "https://devpost.com/software/homemaker",
+  "members": [
+   "kdjerald"
+  ],
+  "tags": [
+   "markdown",
+   "ugos",
+   "uliya"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "aux-music-app-for-your-nas": {
+  "class_name": "Software",
+  "name": "Aux \u2014 Music app for your NAS",
+  "tagline": "Aux is an audio player for your home music collection on your Synology NAS that will elevate your listening experience with great design and lossless, high resolution, and spatial audio formats.",
+  "slug": "aux-music-app-for-your-nas",
+  "url": "https://devpost.com/software/aux-music-app-for-your-nas",
+  "members": null,
+  "tags": [
+   "swift",
+   "ios",
+   "swiftui",
+   "observation",
+   "swiftdata",
+   "swift-concurrency"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/003/034/262/datas/small.png",
+  "has_video": true,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "metavision-local-compliance-watchdog": {
+  "class_name": "Software",
+  "name": "METAVISION Local Compliance Watchdog",
+  "tagline": "Autonomous NAS-based audit and compliance watchdog running locally on UGOS for secure, private, and automated regulatory monitoring.",
+  "slug": "metavision-local-compliance-watchdog",
+  "url": "https://devpost.com/software/metavision-local-compliance-watchdog",
+  "members": [
+   "admin-metavision"
+  ],
+  "tags": [
+   "python",
+   "ugos",
+   "docker",
+   "fastapi",
+   "ai",
+   "local",
+   "inference"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/723/538/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "nexusgraph-ai-sovereign-knowledge-fabric": {
+  "class_name": "Software",
+  "name": "NexusGraph AI - Sovereign Knowledge Fabric",
+  "tagline": "Transform unorganized UGREEN NAS storage into a self-updating, vector-indexed Knowledge Graph with zero-cloud-egress proactive background agents.",
+  "slug": "nexusgraph-ai-sovereign-knowledge-fabric",
+  "url": "https://devpost.com/software/nexusgraph-ai-sovereign-knowledge-fabric",
+  "members": [
+   "sylvesterbright6"
+  ],
+  "tags": [
+   "python",
+   "fastapi",
+   "sqlite",
+   "pytorch",
+   "hugging",
+   "face",
+   "docker",
+   "linux",
+   "artificial",
+   "intelligence",
+   "ai"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/649/776/datas/small.jpg",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "family-memory-curator": {
+  "class_name": "Software",
+  "name": "Family Memory Curator",
+  "tagline": "Family Memory Curator turns scattered photo and document dumps on a UGREEN AI NAS into dated, captioned albums and a searchable family timeline, entirely on-device.",
+  "slug": "family-memory-curator",
+  "url": "https://devpost.com/software/family-memory-curator",
+  "members": [
+   "kylejankowski"
+  ],
+  "tags": [
+   "ugos",
+   "ugreen",
+   "ai",
+   "nas",
+   "idx6011",
+   "pro",
+   "uliya",
+   "skill.md"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "clipvault-ai": {
+  "class_name": "Software",
+  "name": "ClipVault AI",
+  "tagline": "Autonomous 4K B-roll vault &amp; rough-cut orchestrator for UGREEN AI NAS with edge NPU indexing.",
+  "slug": "clipvault-ai",
+  "url": "https://devpost.com/software/clipvault-ai",
+  "members": [
+   "guoyasin45"
+  ],
+  "tags": [
+   "python",
+   "ffmpeg",
+   "onnx-runtime",
+   "openclip",
+   "pyscenedetect",
+   "ugos-pro",
+   "intel"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/733/197/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "paper-trail-1j9e3b": {
+  "class_name": "Software",
+  "name": "Paper Trail",
+  "tagline": "Start from the bank statement, find what is missing: a UGREEN AI NAS Skill that shows freelancers which debits have no invoice, which invoices were never paid, and which matches need their call.",
+  "slug": "paper-trail-1j9e3b",
+  "url": "https://devpost.com/software/paper-trail-1j9e3b",
+  "members": [
+   "chinorab"
+  ],
+  "tags": [
+   "uliya-skill-kit",
+   "ugos",
+   "ug-filesystem",
+   "ug-filemgr",
+   "ug-document",
+   "ug-knowledge",
+   "markdown",
+   "claude"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/736/760/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "paper-trail-kd10eo": {
+  "class_name": "Software",
+  "name": "Paper Trail",
+  "tagline": "A UGREEN AI NAS Skill that turns a folder of receipts, bills and warranties into a register: it flags what expires soon and answers questions with the source file. Nothing leaves your NAS.",
+  "slug": "paper-trail-kd10eo",
+  "url": "https://devpost.com/software/paper-trail-kd10eo",
+  "members": [
+   "sanchay23478"
+  ],
+  "tags": [
+   "ugreen-ai-nas",
+   "ugos",
+   "uliya",
+   "uliya-skill-kit",
+   "markdown",
+   "ug-document",
+   "ug-photo",
+   "ug-filesystem",
+   "ug-filemgr",
+   "ug-knowledge",
+   "claude",
+   "code"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/734/836/datas/small.png",
+  "has_video": false,
+  "like_count": 1,
+  "comment_count": 0
+ },
+ "proveitsmine": {
+  "class_name": "Software",
+  "name": "ProveItsMine",
+  "tagline": "A UGREEN AI NAS Skill that ledgers your photo shoots, then turns a copied photo into a proof pack: your original, the frames shot around it, a ledger check and a notice draft.",
+  "slug": "proveitsmine",
+  "url": "https://devpost.com/software/proveitsmine",
+  "members": [
+   "vp1412003"
+  ],
+  "tags": [
+   "markdown",
+   "ugos",
+   "uliya-skill-kit",
+   "claude-code",
+   "python",
+   "pillow"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "remembrance-card": {
+  "class_name": "Software",
+  "name": "Remembrance Card",
+  "tagline": "A private NAS Skill that turns a loved one's photos and voice memos into a remembrance card where every line cites real evidence.",
+  "slug": "remembrance-card",
+  "url": "https://devpost.com/software/remembrance-card",
+  "members": [
+   "alan205"
+  ],
+  "tags": [
+   "ugreen",
+   "ugos",
+   "nas",
+   "markdown"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/742/761/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "consent-recall-map": {
+  "class_name": "Software",
+  "name": "Consent Recall Map",
+  "tagline": "A UGREEN Uliya Skill that traces a withdrawn consent backwards through NAS source media, edit projects and delivered finals, and lists what it could not verify.",
+  "slug": "consent-recall-map",
+  "url": "https://devpost.com/software/consent-recall-map",
+  "members": [
+   "kks0488"
+  ],
+  "tags": [
+   "markdown",
+   "ugos",
+   "uliya",
+   "ugreen-nas"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/741/890/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "folderhandoff": {
+  "class_name": "Software",
+  "name": "FolderHandoff",
+  "tagline": "A proposed AI NAS Skill that reviews a user-selected folder against an explicit handoff checklist and prepares a traceable readiness summary without modifying source files.",
+  "slug": "folderhandoff",
+  "url": "https://devpost.com/software/folderhandoff",
+  "members": [
+   "mbasyoni"
+  ],
+  "tags": [
+   "markdown"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "claim-ready-t5keyv": {
+  "class_name": "Software",
+  "name": "claim-ready",
+  "tagline": "Urgency-first: When disaster strikes, your claim is already ready.",
+  "slug": "claim-ready-t5keyv",
+  "url": "https://devpost.com/software/claim-ready-t5keyv",
+  "members": [
+   "ber254"
+  ],
+  "tags": [
+   "claude",
+   "anthropic",
+   "ugos",
+   "ugreen",
+   "local",
+   "domain",
+   "insurance",
+   "insurtech",
+   "home",
+   "inventory",
+   "privacy",
+   "claims",
+   "tech",
+   "markdown",
+   "html",
+   "javascript"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/005/728/407/datas/small.jpg",
+  "has_video": true,
+  "like_count": 1,
+  "comment_count": 0
+ },
+ "home-inventory-keeper": {
+  "class_name": "Software",
+  "name": "Home Inventory Keeper",
+  "tagline": "The paper trail for everything you own: receipts filed, upcoming deadlines listed when opened or asked, manuals answered by page or section, claims ready.",
+  "slug": "home-inventory-keeper",
+  "url": "https://devpost.com/software/home-inventory-keeper",
+  "members": [
+   "lanternfields"
+  ],
+  "tags": [
+   "ugreen-ai-nas",
+   "ugos",
+   "uliya",
+   "skill",
+   "markdown",
+   "claude-code"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/725/265/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "meebox": {
+  "class_name": "Software",
+  "name": "MeeBox",
+  "tagline": "A tool that makes reselling work more efficient, mainly by supporting product listing and sales management.",
+  "slug": "meebox",
+  "url": "https://devpost.com/software/meebox",
+  "members": [
+   "mee0120"
+  ],
+  "tags": [
+   "ugreen-ai-nas",
+   "ugos",
+   "uliya",
+   "markdown",
+   "csv"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "dubai-souk-ai": {
+  "class_name": "Software",
+  "name": "Dubai Souk AI",
+  "tagline": "Private, evidence-linked matching of buyer requests and supplier quotes on UGREEN AI NAS \u2014 no external contact, no transactions.",
+  "slug": "dubai-souk-ai",
+  "url": "https://devpost.com/software/dubai-souk-ai",
+  "members": [
+   "rabkaz13"
+  ],
+  "tags": [
+   "ugos",
+   "uliya-skill-kit",
+   "markdown",
+   "claude",
+   "chatgpt"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "deposit-shield": {
+  "class_name": "Software",
+  "name": "Deposit Shield",
+  "tagline": "An AI NAS Skill that turns your lease and the move-in photos already backed up to your NAS into a dated, SHA-256 fingerprinted evidence pack for getting your deposit back.",
+  "slug": "deposit-shield",
+  "url": "https://devpost.com/software/deposit-shield",
+  "members": [
+   "lutimize"
+  ],
+  "tags": [
+   "markdown",
+   "ugos",
+   "uliya-skill-kit",
+   "ugreen-ai-nas",
+   "claude-code"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/736/461/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "q-data-agent": {
+  "class_name": "Software",
+  "name": "Q-Data Agent",
+  "tagline": "A local AI agent for quants that securely monitors, cleans, and structures financial datasets on UGREEN AI NAS to ensure data privacy and prevent overfitting.",
+  "slug": "q-data-agent",
+  "url": "https://devpost.com/software/q-data-agent",
+  "members": [
+   "mdlog"
+  ],
+  "tags": [
+   "python",
+   "pandas",
+   "numpy",
+   "linux",
+   "ugos",
+   "artificial-intelligence",
+   "llm",
+   "markdown",
+   "csv",
+   "json",
+   "proxmox",
+   "k3s"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "unphotographed-years": {
+  "class_name": "Software",
+  "name": "Unphotographed Years",
+  "tagline": "Your family photos are missing years. unphotographed-years audits your NAS library year by year, breaks down the three thinnest, names the least-photographed person, and saves one\r\ncited report.",
+  "slug": "unphotographed-years",
+  "url": "https://devpost.com/software/unphotographed-years",
+  "members": [
+   "bryyzxm"
+  ],
+  "tags": [
+   "ugreen-ai-nas",
+   "ugos",
+   "ug-photo",
+   "ug-knowledge",
+   "markdown",
+   "ugreen-skill-development-standard"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/745/109/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "surveillance-watch-digest": {
+  "class_name": "Software",
+  "name": "Surveillance Watch Digest",
+  "tagline": "Turn any camera window into a one-minute written digest: who moved, when, and with snapshot evidence, via the UGREEN ug-surveillance skill.",
+  "slug": "surveillance-watch-digest",
+  "url": "https://devpost.com/software/surveillance-watch-digest",
+  "members": [
+   "levellerhermes"
+  ],
+  "tags": [
+   "ugreen",
+   "ugos",
+   "uliya",
+   "ai-nas",
+   "surveillance",
+   "skills-hub"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "claim-proof-pack": {
+  "class_name": "Software",
+  "name": "Claim Proof Pack",
+  "tagline": "After a burglary or flood, turn the photos, receipts and camera events already on your NAS into an itemized, hash-verified insurance proof dossier that shows what is missing.",
+  "slug": "claim-proof-pack",
+  "url": "https://devpost.com/software/claim-proof-pack",
+  "members": [
+   "lychnisoao"
+  ],
+  "tags": [
+   "ugreen-ai-nas",
+   "markdown"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/005/729/067/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "insurance-claim-pack": {
+  "class_name": "Software",
+  "name": "Insurance Claim Pack",
+  "tagline": "After a theft or an accident, gather every proof your insurer wants (receipts, photos of the item, camera snapshots) from your NAS into one claim folder.",
+  "slug": "insurance-claim-pack",
+  "url": "https://devpost.com/software/insurance-claim-pack",
+  "members": [
+   "augustin573"
+  ],
+  "tags": [
+   "markdown",
+   "ai-agents",
+   "ugos"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "claim-ready-kc431p": {
+  "class_name": "Software",
+  "name": "Claim-Ready",
+  "tagline": "A private home inventory for insurance, built from the photos, receipts and policy already on your UGREEN NAS, with claim folders that prove what you owned.",
+  "slug": "claim-ready-kc431p",
+  "url": "https://devpost.com/software/claim-ready-kc431p",
+  "members": [
+   "hello857"
+  ],
+  "tags": [
+   "ugos",
+   "uliya",
+   "ugreen",
+   "ai",
+   "nas",
+   "uliya-skill-kit",
+   "markdown",
+   "skill.md"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/713/604/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "shoot-culling-assistant": {
+  "class_name": "Software",
+  "name": "Shoot Culling Assistant",
+  "tagline": "An AI NAS Skill that culls a photo shoot into the best shots \u2014 one per moment, each with a reason \u2014 without touching your originals.",
+  "slug": "shoot-culling-assistant",
+  "url": "https://devpost.com/software/shoot-culling-assistant",
+  "members": [
+   "emiliojimenezmartin"
+  ],
+  "tags": [
+   "ugreen-ai-nas",
+   "ugos",
+   "skill-md",
+   "ai-agents",
+   "local-ai",
+   "markdown",
+   "claude"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "homeproof-2n1rgy": {
+  "class_name": "Software",
+  "name": "Homeproof",
+  "tagline": "Homeproof turns room photos, receipts and warranties already on your UGREEN AI NAS into a reviewed home inventory, insurance claim pack and warranty tracker. Local AI, every item proof-linked.",
+  "slug": "homeproof-2n1rgy",
+  "url": "https://devpost.com/software/homeproof-2n1rgy",
+  "members": [
+   "uladzislaubayouski"
+  ],
+  "tags": [
+   "ugos",
+   "uliya",
+   "ugreen-ai-nas",
+   "markdown",
+   "agent-skills",
+   "uliya-skill-kit",
+   "llm-orchestration",
+   "vision-language-model",
+   "ocr",
+   "document-extraction",
+   "claude-code",
+   "python",
+   "node.js"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/712/313/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "home-inventory-claim-pack": {
+  "class_name": "Software",
+  "name": "Home Inventory Claim Pack",
+  "tagline": "Prove what you owned, from the photos and receipts already on your NAS. A receipt-linked home inventory and tamper-evident insurance claim pack, built privately on UGREEN AI NAS.",
+  "slug": "home-inventory-claim-pack",
+  "url": "https://devpost.com/software/home-inventory-claim-pack",
+  "members": [
+   "ollymcbride4"
+  ],
+  "tags": [
+   "ugreen",
+   "ugos",
+   "uliya",
+   "ai-nas",
+   "markdown",
+   "skill",
+   "ocr",
+   "computer-vision",
+   "llm"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/724/365/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "claimready-tfrdxo": {
+  "class_name": "Software",
+  "name": "ClaimReady",
+  "tagline": "Your NAS already holds the proof. ClaimReady turns photos, receipts, your policy and camera events into a sealed, insurer-ready claim pack, privately, on UGREEN AI NAS.",
+  "slug": "claimready-tfrdxo",
+  "url": "https://devpost.com/software/claimready-tfrdxo",
+  "members": [
+   "severmatija23"
+  ],
+  "tags": [
+   "uliya-skill-kit",
+   "ugos",
+   "ugreen-ai-nas",
+   "markdown",
+   "ai-agents",
+   "ocr",
+   "vision-language-model",
+   "document-ai",
+   "speech-to-text",
+   "sha-256",
+   "claude-code"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/700/429/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "claimready-home-inventory": {
+  "class_name": "Software",
+  "name": "ClaimReady Home Inventory",
+  "tagline": "A UGREEN AI NAS Skill that turns the photos, receipts and warranty cards already on your NAS into an insurance-ready home inventory, with proof for each item and a list of what is missing.",
+  "slug": "claimready-home-inventory",
+  "url": "https://devpost.com/software/claimready-home-inventory",
+  "members": [
+   "skaiea13"
+  ],
+  "tags": [
+   "ugos",
+   "ugreen-ai-nas",
+   "uliya-skill-kit",
+   "markdown",
+   "claude-code"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "personal-research-vault": {
+  "class_name": "Software",
+  "name": "Personal Research Vault ",
+  "tagline": "Your NAS as a private research brain- ingest any folder of PDFs and ask questions. Get cited answers from your own documents, fully on-device, no cloud.",
+  "slug": "personal-research-vault",
+  "url": "https://devpost.com/software/personal-research-vault",
+  "members": [
+   "mgawand1"
+  ],
+  "tags": [
+   "ugos",
+   "knowledge",
+   "agent",
+   "document",
+   "file",
+   "universal",
+   "search",
+   "uliya",
+   "llm",
+   "markdown",
+   "rag",
+   "nas",
+   "ai"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "malaf": {
+  "class_name": "Software",
+  "name": "Malaf",
+  "tagline": "A Skill for UGREEN AI NAS that checks your application documents against the official checklist: outdated dates, missing translations and name mismatches across files. Nothing leaves the NAS.\r\n",
+  "slug": "malaf",
+  "url": "https://devpost.com/software/malaf",
+  "members": [
+   "faroukallani-pro"
+  ],
+  "tags": [
+   "markdown",
+   "uliya",
+   "ugos",
+   "ugreen-ai-nas"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/005/724/566/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "cheat-sheet-creator": {
+  "class_name": "Software",
+  "name": "Cheat Sheet Creator",
+  "tagline": "Turn your files into one clear, concise A4 cheat sheet - key insights, useful visuals, ready-to-print PDF.",
+  "slug": "cheat-sheet-creator",
+  "url": "https://devpost.com/software/cheat-sheet-creator",
+  "members": [
+   "notetoself"
+  ],
+  "tags": [
+   "ugreen-nas",
+   "uliya",
+   "uliya-skill-kit",
+   "agent-skills",
+   "markdown",
+   "yaml",
+   "javascript",
+   "node.js"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "remember-when-q30zui": {
+  "class_name": "Software",
+  "name": "Remember When",
+  "tagline": "Gentle memory sessions for people with dementia, built from the family photos already on your NAS. It learns what brings joy and quietly leaves out what hurts.",
+  "slug": "remember-when-q30zui",
+  "url": "https://devpost.com/software/remember-when-q30zui",
+  "members": [
+   "philshirt18"
+  ],
+  "tags": [
+   "ugreen-ai-nas",
+   "ugos",
+   "uliya",
+   "uliya-skill-kit",
+   "markdown",
+   "local-ai",
+   "vision-language-model",
+   "ocr",
+   "speech-to-text",
+   "translation",
+   "claude-code"
+  ],
+  "winner": false,
+  "photo": "https://d112y698adiu2z.cloudfront.net/photos/production/software_thumbnail_photos/005/735/793/datas/small.png",
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "heirloom-voices": {
+  "class_name": "Software",
+  "name": "Heirloom Voices",
+  "tagline": "Turn a grandparent's voice memos into a private story book on your NAS: their exact words, tagged to the second, beside the photos they describe.",
+  "slug": "heirloom-voices",
+  "url": "https://devpost.com/software/heirloom-voices",
+  "members": [
+   "shophiapham142"
+  ],
+  "tags": [
+   "markdown",
+   "ugreen",
+   "uliya"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "pre-publish-check": {
+  "class_name": "Software",
+  "name": "pre-publish-check",
+  "tagline": "Review a photo folder on your NAS before you post it. Hold list for photos that still show other people's contact details or location data. Nothing leaves the NAS.",
+  "slug": "pre-publish-check",
+  "url": "https://devpost.com/software/pre-publish-check",
+  "members": [
+   "jn7277"
+  ],
+  "tags": [
+   "markdown",
+   "ugos-skill-kit"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ },
+ "family-footnotes": {
+  "class_name": "Software",
+  "name": "Family Footnotes",
+  "tagline": "Your family archive disagrees with itself. Family Footnotes shows you exactly where.",
+  "slug": "family-footnotes",
+  "url": "https://devpost.com/software/family-footnotes",
+  "members": [
+   "ledgercorp"
+  ],
+  "tags": [
+   "ugreen-ugos",
+   "uliya-skills",
+   "markdown",
+   "ai-nas",
+   "chatgpt"
+  ],
+  "winner": false,
+  "photo": null,
+  "has_video": false,
+  "like_count": 0,
+  "comment_count": 0
+ }
+}

@@ -1,0 +1,16 @@
+Proposed Devpost gallery captions for Still Home (Skill v3.1.0, 9 Nov 2026). Every image is an illustrative mock-up on synthetic data (persona "Sam"), not a NAS screenshot. Images redrawn for v3.1.0 by mkimg_v6.py (gallery 1 and 3 changed; gallery 4 only the laptop date). Policy dates in gallery 4 stay ISO as printed.
+
+thumbnail.png
+Find your protection gap tonight, close it this weekend. Still Home works from the photos and receipts on your NAS. Synthetic data.
+
+gallery-1-tonight-check.png
+Tonight Check, day one: after one question and a home check, Sam could prove £12,584.92 for 10 of 12 items. 2 unspecified items (£4,598) are over the single-item limit, and the first of 3 weekend jobs lifts the Proof Score from 83% to 92%. Synthetic data.
+
+gallery-2-room-recall.png
+Room Recall after a fire, room by room: 3 items on Sam's list, 2 never listed (soundbar, stand mixer), 1 unsure. No inventory needed. Synthetic data.
+
+gallery-3-burglary-fast-lane.png
+Burglary: 4 replies to a Quick pack ready to send for £6,458.99: a letter with a schedule of loss and numbered exhibits, and the 7 evidence files copied beside it, all unchanged since the inventory. 11 save prompts (4 with "links only"). Nothing is sent for you. Synthetic data.
+
+gallery-4-seen-at-home-renewal.png
+Laptop seen at home 11 of 12 months. The new policy from 2026-02-01 cut the single-item limit from £2,500 to £1,500, so the laptop and camera are now over; the wristwatch is already specified. Next renewal 2027-02-01. Synthetic data.

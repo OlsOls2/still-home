@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces.ttf');font-weight:100 900;}
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces-Italic.ttf');font-weight:100 900;font-style:italic;}
+@font-face{font-family:'Inter';src:url('file:///workspace/work/ugreen/fonts/Inter.ttf');font-weight:100 900;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Regular.ttf');font-weight:400;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Medium.ttf');font-weight:500;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-SemiBold.ttf');font-weight:600;}
+:root{
+ --paper:#F4EFE6; --oat:#EBE3D4; --card:#FBF8F2; --ink:#1C1B19; --ink2:#5E584E; --ink3:#766F63;
+ --rule:#D8CEBC; --forest:#1F4D3A; --forest2:#2E6A50; --ftint:#DDE7DD;
+ --ochre:#8A5A12; --otint:#F2E1BE; --brick:#9E3B26; --btint:#F3D8CD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1500px;height:1000px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:Inter;font-feature-settings:'tnum' 1,'cv11' 1;
+ -webkit-font-smoothing:antialiased;position:relative}
+body::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+.serif{font-family:Fraunces;font-variation-settings:'SOFT' 50,'WONK' 0,'opsz' 144;letter-spacing:-.01em}
+.mono{font-family:Plex}
+.kicker{font-family:Plex;font-weight:500;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 11px;border-radius:999px;
+ font:600 16px/1 Inter;letter-spacing:.005em;white-space:nowrap}
+.chip::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok{background:var(--ftint);color:var(--forest)}
+.warn{background:var(--otint);color:var(--ochre)}
+.bad{background:var(--btint);color:var(--brick)}
+.foot{position:absolute;left:72px;right:72px;bottom:26px;display:flex;justify-content:space-between;
+ font:400 15px Plex;color:var(--ink3);letter-spacing:.04em;border-top:1px solid var(--rule);padding-top:12px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;
+ box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,45,20,.06),0 12px 32px -12px rgba(60,45,20,.18)}
+.photo{background:url('file:///workspace/work/ugreen/img/src/photo-living-room.png');background-size:cover;border-radius:10px}
+.head{position:absolute;left:72px;top:58px;right:72px}
+.h1{font-family:Fraunces;font-variation-settings:'SOFT' 50,'opsz' 144;font-weight:420;font-size:50px;line-height:1.06;letter-spacing:-.015em;margin-top:14px}
+.sub{font:400 21px/1.4 Inter;color:var(--ink2);margin-top:12px}
+.sub .mono{font-size:19px}
+.cardtitle{font:600 15px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+
+    .ph{position:absolute;left:0;top:0;width:780px;height:1000px;border-radius:0;
+        background-position:62% 50%;background-size:auto 1000px}
+    .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 70%,rgba(244,239,230,.25))}
+    .right{position:absolute;left:860px;top:80px;width:580px}
+    .title{font-family:Fraunces;font-variation-settings:'SOFT' 30,'opsz' 144;font-weight:500;font-size:150px;
+        line-height:.9;letter-spacing:-.035em;color:var(--ink);margin-top:26px}
+    .promise{font-family:Fraunces;font-style:italic;font-variation-settings:'SOFT' 100,'opsz' 72;font-weight:380;
+        font-size:46px;line-height:1.12;color:var(--forest);margin-top:30px;letter-spacing:-.01em}
+    .meta{font:400 20px/1.45 Inter;color:var(--ink2);margin-top:22px}
+    .tile{position:absolute;left:560px;top:690px;width:868px;padding:26px 32px 26px}
+    .row1{display:flex;justify-content:space-between;align-items:baseline}
+    .item{font:600 30px Inter;letter-spacing:-.01em}
+    .count{font-family:Fraunces;font-variation-settings:'opsz' 72;font-weight:500;font-size:34px;color:var(--forest)}
+    .count small{font:500 15px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-left:10px}
+    .tfoot{display:flex;justify-content:space-between;margin-top:18px;font:500 17px Plex;color:var(--ink2)}
+    .foot{left:860px;right:72px;bottom:auto;top:900px;border:0;padding:0;display:none}
+    .label{position:absolute;left:28px;bottom:22px;font:400 14px Plex;color:#F6F0E4;letter-spacing:.05em;
+        background:rgba(28,27,25,.42);padding:5px 10px;border-radius:6px}
+    </style></head><body>
+    <div class="photo ph"></div>
+    <div class="right">
+      <div class="kicker">Home inventory claim pack</div>
+      <div class="title">Still<br>Home</div>
+      <div class="promise">Proof your valuables were still at home.</div>
+      <div class="meta">For insurance claims, with your policy’s limits checked.</div>
+    </div>
+    <div class="card tile">
+      <div class="row1"><div class="item">14-inch laptop</div>
+        <div class="count">11 of 12<small>months seen at home</small></div></div>
+      <div style="margin-top:22px"><div style='display:flex;gap:10.9px'><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>N</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>D</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>J</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>F</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>M</div></div><div><div style='width:56px;height:56px;border-radius:14px;border:2.5px dashed #A8701A;background:rgba(138,90,18,.06);'></div><div style='font:500 16px Plex;color:#A8701A;text-align:center;margin-top:8px'>A</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>M</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>J</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>J</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>A</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>S</div></div><div><div style='width:56px;height:56px;border-radius:14px;background:var(--forest);'></div><div style='font:500 16px Plex;color:var(--ink3);text-align:center;margin-top:8px'>O</div></div></div></div>
+      <div class="tfoot"><span>Nov 2025 → Oct 2026 · <span style="color:#8A5A12">April: no photo</span></span><span style="color:var(--forest)">Last at home 2026-10-18</span></div>
+    </div>
+    <div class="label">Illustrative mock-up · synthetic data</div>
+    </body></html>

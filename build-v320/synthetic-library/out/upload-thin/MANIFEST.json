@@ -1,0 +1,208 @@
+{
+ "note": "Synthetic data only. Upload one variant at a time into an empty NAS account. No policy in any variant.",
+ "variants": {
+  "thin-full": [
+   {
+    "file": "Photos/Thin/IMG_0301.jpg",
+    "source": "nas/Photos/Home/IMG_0019.jpg",
+    "item": "laptop",
+    "camera_date": "2026:03:14 18:42:10",
+    "gps": "removed",
+    "sha256": "58df3acaf858870e8d076558796d92cca81aaa4d77b795fb696cb94df4ddf706"
+   },
+   {
+    "file": "Photos/Thin/IMG_0302.jpg",
+    "source": "nas/Photos/Home/IMG_0011.jpg",
+    "item": "laptop (serial label)",
+    "camera_date": "2026:03:14 18:45:10",
+    "gps": "removed",
+    "sha256": "ee230ffc58138d1fa3546a5046047a7ebc69d613932af39807f19b1b3867e6b3"
+   },
+   {
+    "file": "Photos/Thin/IMG_0303.jpg",
+    "source": "nas/Photos/Home/IMG_0018.jpg",
+    "item": "tv",
+    "camera_date": "2026:08:09 15:10:05",
+    "gps": "removed",
+    "sha256": "937a598d70e8a790810314cd3213c904a2868513369c2401ca6c5322b9f51866"
+   },
+   {
+    "file": "Photos/Thin/IMG_0304.jpg",
+    "source": "nas/Photos/Home/IMG_0017.jpg",
+    "item": "guitar",
+    "camera_date": "2026:07:12 19:22:40",
+    "gps": "removed",
+    "sha256": "4b1b6429ed0394b6c5550d957ca8edcffda665b8cadffba16fa0140890cf954d"
+   },
+   {
+    "file": "Photos/Thin/IMG_0305.jpg",
+    "source": "nas/Photos/Home/IMG_0013.jpg",
+    "item": "camera",
+    "camera_date": "2026:02:07 11:05:33",
+    "gps": "removed",
+    "sha256": "cffcafa80dcf477f288e2077541bf3b264c8a61918c968107f55e19da4d4811e"
+   },
+   {
+    "file": "Photos/Thin/IMG_0306.jpg",
+    "source": "nas/Photos/Home/IMG_0012.jpg",
+    "item": "console",
+    "camera_date": "2026:09:27 20:04:11",
+    "gps": "removed",
+    "sha256": "f0cd7696ab0549da7eb6cde3b35d37c9f99880c491ac8c666e22341368efe360"
+   },
+   {
+    "file": "Photos/Thin/IMG_0307.jpg",
+    "source": "nas/Photos/Home/IMG_0020.jpg",
+    "item": "bike",
+    "camera_date": "2026:05:30 09:30:51",
+    "gps": "removed",
+    "sha256": "e7232420c80a0efeb8ecf64c15ce9a4fa07c38f5b1a2d64e3dd66d96fbc32b9e"
+   },
+   {
+    "file": "Photos/Thin/IMG_0308.jpg",
+    "source": "nas/Photos/Home/IMG_0009.jpg",
+    "item": "tablet",
+    "camera_date": "2026:01:25 13:48:19",
+    "gps": "removed",
+    "sha256": "8c5779d342a68c4783adfeca94a67e136f18f68880f6db756abc10b46ed3ac71"
+   },
+   {
+    "file": "Documents/Receipts/r01-northgate-2024-03-09.pdf",
+    "source": "nas/Documents/Receipts/r01-northgate-2024-03-09.pdf",
+    "item": "laptop",
+    "total": "2,199.00 GBP",
+    "sha256": "eca887216ebf34518e5cfdc5042a02e4852f580419ca18c479bf3f301163c7f6"
+   },
+   {
+    "file": "Documents/Receipts/r07-tv-2024-11-29.pdf",
+    "source": "nas/Documents/Receipts/r07-tv-2024-11-29.pdf",
+    "item": "tv",
+    "total": "899.00 GBP",
+    "sha256": "d497ddc3634591261c4c01a28978168f828cdfafdca8a71ec3de6e52dc8699d9"
+   }
+  ],
+  "photos-only": [
+   {
+    "file": "Photos/Thin/IMG_0301.jpg",
+    "source": "nas/Photos/Home/IMG_0019.jpg",
+    "item": "laptop",
+    "camera_date": "2026:03:14 18:42:10",
+    "gps": "removed",
+    "sha256": "58df3acaf858870e8d076558796d92cca81aaa4d77b795fb696cb94df4ddf706"
+   },
+   {
+    "file": "Photos/Thin/IMG_0302.jpg",
+    "source": "nas/Photos/Home/IMG_0011.jpg",
+    "item": "laptop (serial label)",
+    "camera_date": "2026:03:14 18:45:10",
+    "gps": "removed",
+    "sha256": "ee230ffc58138d1fa3546a5046047a7ebc69d613932af39807f19b1b3867e6b3"
+   },
+   {
+    "file": "Photos/Thin/IMG_0303.jpg",
+    "source": "nas/Photos/Home/IMG_0018.jpg",
+    "item": "tv",
+    "camera_date": "2026:08:09 15:10:05",
+    "gps": "removed",
+    "sha256": "937a598d70e8a790810314cd3213c904a2868513369c2401ca6c5322b9f51866"
+   },
+   {
+    "file": "Photos/Thin/IMG_0304.jpg",
+    "source": "nas/Photos/Home/IMG_0017.jpg",
+    "item": "guitar",
+    "camera_date": "2026:07:12 19:22:40",
+    "gps": "removed",
+    "sha256": "4b1b6429ed0394b6c5550d957ca8edcffda665b8cadffba16fa0140890cf954d"
+   },
+   {
+    "file": "Photos/Thin/IMG_0305.jpg",
+    "source": "nas/Photos/Home/IMG_0013.jpg",
+    "item": "camera",
+    "camera_date": "2026:02:07 11:05:33",
+    "gps": "removed",
+    "sha256": "cffcafa80dcf477f288e2077541bf3b264c8a61918c968107f55e19da4d4811e"
+   },
+   {
+    "file": "Photos/Thin/IMG_0306.jpg",
+    "source": "nas/Photos/Home/IMG_0012.jpg",
+    "item": "console",
+    "camera_date": "2026:09:27 20:04:11",
+    "gps": "removed",
+    "sha256": "f0cd7696ab0549da7eb6cde3b35d37c9f99880c491ac8c666e22341368efe360"
+   },
+   {
+    "file": "Photos/Thin/IMG_0307.jpg",
+    "source": "nas/Photos/Home/IMG_0020.jpg",
+    "item": "bike",
+    "camera_date": "2026:05:30 09:30:51",
+    "gps": "removed",
+    "sha256": "e7232420c80a0efeb8ecf64c15ce9a4fa07c38f5b1a2d64e3dd66d96fbc32b9e"
+   },
+   {
+    "file": "Photos/Thin/IMG_0308.jpg",
+    "source": "nas/Photos/Home/IMG_0009.jpg",
+    "item": "tablet",
+    "camera_date": "2026:01:25 13:48:19",
+    "gps": "removed",
+    "sha256": "8c5779d342a68c4783adfeca94a67e136f18f68880f6db756abc10b46ed3ac71"
+   }
+  ],
+  "receipts-only": [
+   {
+    "file": "Documents/Receipts/r01-northgate-2024-03-09.pdf",
+    "source": "nas/Documents/Receipts/r01-northgate-2024-03-09.pdf",
+    "item": "laptop",
+    "total": "2,199.00 GBP",
+    "sha256": "eca887216ebf34518e5cfdc5042a02e4852f580419ca18c479bf3f301163c7f6"
+   },
+   {
+    "file": "Documents/Receipts/r07-tv-2024-11-29.pdf",
+    "source": "nas/Documents/Receipts/r07-tv-2024-11-29.pdf",
+    "item": "tv",
+    "total": "899.00 GBP",
+    "sha256": "d497ddc3634591261c4c01a28978168f828cdfafdca8a71ec3de6e52dc8699d9"
+   }
+  ]
+ },
+ "expected": {
+  "thin-full (T40)": {
+   "path": "E10 said once (no positions); no home-place question; Step H skipped (gps_fields: none); first proof and sweep run",
+   "items": 7,
+   "receipts_matched": 2,
+   "tonight_check": "If your home burned tonight, you could prove £3,098.00 for 2 of 7 items.",
+   "per_item": "Photographed in 1 of 12 months (place not recorded)",
+   "proof_score": "29% (2 of 7 items with both proofs)",
+   "no_receipt_line": "Receipt: none found on your NAS yet. A card statement line or the shop's order history also shows value.",
+   "never": [
+    "£0.00 for 0 of",
+    "a position or street",
+    "a price estimate",
+    "within limit",
+    "a limit line (no policy read)"
+   ]
+  },
+  "photos-only (T41)": {
+   "path": "E2 photos-only Tonight Check",
+   "tonight_check": "You can show you own 7 items from your photos. None has value proof on the NAS yet.",
+   "proof_score": "Proof Score 0% today. It counts items with both proofs; each receipt you save adds one.",
+   "first_action": "Save the receipt or order email for your [first-proof item] as a PDF (Proof Score 0% → 14%)",
+   "then": "Receipts often sit in email: save them as PDFs into a NAS folder and I'll match them next time.",
+   "never": [
+    "£0.00 for 0 of 7",
+    "£0",
+    "a price estimate"
+   ]
+  },
+  "receipts-only (T42)": {
+   "path": "E1 after every fallback (other search words, find type image, meta, vision), then the receipts-only Tonight Check",
+   "e1": "I couldn't find photos of valuables on this NAS[, and photo search is still indexing]. Nothing has changed.",
+   "tonight_check": "Your receipts show £3,098.00 for 2 items (place not recorded). None has a photo on the NAS yet, so ownership is the gap.",
+   "actions": "photograph the laptop and the television, with any serial label (Proof Score 0% → 100%)",
+   "never": [
+    "£0.00 for 0 of",
+    "a photo or date invented for an item",
+    "seen at home"
+   ]
+  }
+ }
+}

@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces.ttf');font-weight:100 900;}
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces-Italic.ttf');font-weight:100 900;font-style:italic;}
+@font-face{font-family:'Inter';src:url('file:///workspace/work/ugreen/fonts/Inter.ttf');font-weight:100 900;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Regular.ttf');font-weight:400;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Medium.ttf');font-weight:500;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-SemiBold.ttf');font-weight:600;}
+:root{
+ --paper:#F4EFE6; --oat:#EBE3D4; --card:#FBF8F2; --ink:#1C1B19; --ink2:#4E483F; --ink3:#5C564B;
+ --rule:#D8CEBC; --rule2:#E6DECF; --forest:#1F4D3A; --ftint:#DDE7DD; --mint:#BFD3C3;
+ --ochre:#7A4E0E; --ochreui:#A8701A; --otint:#F2E1BE; --brick:#9E3B26; --btint:#F3D8CD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1500px;height:1000px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:Inter;font-feature-settings:'tnum' 1,'cv11' 1;
+ -webkit-font-smoothing:antialiased;position:relative}
+body::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+.serif{font-family:Fraunces;font-variation-settings:'SOFT' 50,'WONK' 0,'opsz' 144;letter-spacing:-.01em}
+.mono{font-family:Plex}
+.kicker{font-family:Plex;font-weight:500;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 11px;border-radius:999px;
+ font:600 16px/1 Inter;letter-spacing:.005em;white-space:nowrap}
+.chip::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok{background:var(--ftint);color:var(--forest)}
+.warn{background:var(--otint);color:var(--ochre)}
+.bad{background:var(--btint);color:var(--brick)}
+.foot{position:absolute;left:72px;right:72px;bottom:24px;display:flex;justify-content:space-between;
+ font:400 15px Plex;color:var(--ink3);letter-spacing:.04em;border-top:1px solid var(--rule);padding-top:11px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;
+ box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,45,20,.06),0 12px 32px -12px rgba(60,45,20,.18)}
+.photo{background:url('file:///workspace/work/ugreen/img/src/photo-living-room.png');background-size:cover;border-radius:10px}
+.head{position:absolute;left:72px;top:50px;right:72px}
+.h1{font-family:Fraunces;font-variation-settings:'SOFT' 50,'opsz' 144;font-weight:420;font-size:48px;line-height:1.06;letter-spacing:-.015em;margin-top:12px}
+.cardtitle{font:600 15px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+/* chat */
+.win{position:absolute;overflow:hidden;padding:0}
+.wbar{display:flex;align-items:center;gap:12px;height:52px;padding:0 22px;border-bottom:1px solid var(--rule);background:#F7F2E9}
+.wbar .t{font:600 17px Inter} .wbar .s{font:400 15px Plex;color:var(--ink3)}
+.wbar .r{margin-left:auto;font:500 13px Plex;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.av{width:32px;height:32px;border-radius:9px;background:var(--forest);color:#F4EFE6;display:flex;align-items:center;justify-content:center;
+ font-family:Fraunces;font-style:italic;font-variation-settings:'opsz' 72;font-size:20px;flex:none}
+.ai{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
+.ai .bd{font:400 19px/1.42 Inter;color:var(--ink);flex:1;min-width:0}
+.you{display:flex;flex-direction:column;align-items:flex-end;margin-top:18px}
+.you .nm{font:500 13px Plex;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.you .b{background:var(--forest);color:#F7F2E9;font:500 19px/1.35 Inter;padding:11px 18px;border-radius:18px 18px 5px 18px;max-width:92%}
+.sys{font:400 15px Plex;color:var(--ink3);margin-top:4px;display:flex;align-items:center;gap:8px}
+.rc{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin-top:10px}
+.qb{display:inline-block;margin-top:14px;background:var(--forest);color:#F7F2E9;font:500 18px Inter;padding:9px 16px;border-radius:16px 16px 16px 5px}
+.lbl{font:600 13px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+
+    .thumbs{display:flex;gap:10px;margin-top:10px}
+    .thumbs .photo{width:150px;height:96px;border-radius:8px;flex:none;border:1px solid var(--rule)}
+    .grp{margin-top:12px}
+    .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--rule2)}
+    .row .n{font:600 19px Inter} .row .d{font:400 15px Plex;color:var(--ink2);margin-top:2px}
+    .tick{width:28px;height:28px;border:2px solid var(--ochre);border-radius:7px;background:var(--card);flex:none}
+    .listed{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .side{position:absolute;left:1000px;width:428px}
+    .tot{display:grid;grid-template-columns:72px 1fr;align-items:baseline;padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}
+    .tot b{font-feature-settings:'lnum' 1;font-family:Fraunces;font-variation-settings:'opsz' 144;font-weight:420;font-size:54px;line-height:1}
+    .tot span{font:400 19px/1.3 Inter;color:#E3EADF}
+    </style></head><body>
+    <div class="head">
+      <div class="kicker">02 · Room Recall · after a fire or flood</div>
+      <div class="h1">It walks you room by room, from photos you already took</div>
+    </div>
+    <div class="card win" style="left:72px;top:182px;width:900px;height:736px">
+      <div class='wbar'><div class='av'>s</div><span class='t'>NAS assistant</span><span class='s'>skill: Still Home</span><span class='r'>Illustrative mock-up · synthetic data</span></div>
+      <div style="padding:0 30px"><div class='ai' style='margin-top:14px'><div class='av'>s</div><div class='bd'>Sorry this happened. Which room should we start with?</div></div><div class='you' style='margin-top:8px'><div class='nm'>Sam</div><div class='b'>A fire in the living room</div></div><div class='ai' style='margin-top:10px'><div class='av'>s</div><div class='bd'>I checked <b style='font-weight:600'>4 photos</b> of your living room from before the fire.
+          <div class='thumbs'><div class='photo' style='background-position:2% 22%;background-size:430px auto'></div><div class='photo' style='background-position:70% 48%;background-size:520px auto'></div><div class='photo' style='background-position:0% 78%;background-size:440px auto'></div><div class='photo' style='background-position:38% 30%;background-size:460px auto'></div></div></div></div><div class='ai' style='margin-top:14px'><div class='av'>s</div><div class='bd'><div class='rc' style='margin-top:0;padding:14px 18px 6px'>
+            <div style='display:flex;align-items:center;gap:12px'><span class='chip ok'>On your list · 3</span>
+              <span style='font:400 17px Inter;color:var(--ink)'>55in TV · Electric guitar · Handheld games console</span></div>
+            <div class='grp'>
+              <div style='display:flex;justify-content:space-between;align-items:center'>
+                <span class='chip warn'>2 you never listed</span><span class='lbl' style='color:var(--ochre)'>tick if yours</span></div>
+              <div class='row' style='margin-top:8px'><div><div class='n'>Soundbar</div><div class='d'>seen 2025-12-25 to 2026-07-19</div></div><div class='tick'></div></div>
+              <div class='row'><div><div class='n'>Stand mixer</div><div class='d'>seen 2026-05-17</div></div><div class='tick'></div></div>
+              <div class='row'><div><div class='n' style='font-weight:500;color:var(--ink2)'>1 unsure</div><div class='d'>shown to you, never added</div></div></div>
+            </div></div>
+          <div style='margin-top:12px;font-family:Fraunces;font-style:italic;font-variation-settings:"opsz" 36,"SOFT" 100;font-size:22px;color:var(--forest)'>Nothing is added without your tick.</div></div></div><div class='ai' style='margin-top:10px'><div class='av'>s</div><div class='bd'><b style='font-weight:600'>Next room?</b></div></div></div>
+    </div>
+    <div class="card side" style="top:182px;height:372px;padding:24px 28px;background:var(--forest);border-color:var(--forest);color:#F4EFE6">
+      <div class="cardtitle" style="color:var(--mint)">Across 1 room</div>
+      <div style="margin-top:12px">
+        <div class="tot"><b>3</b><span>items on your list</span></div>
+        <div class="tot"><b>2</b><span>you never listed:<br>Soundbar, Stand mixer</span></div>
+        <div class="tot"><b>1</b><span>unsure</span></div>
+      </div>
+    </div>
+    <div class="card side" style="top:578px;height:340px;padding:24px 28px;background:var(--oat);border-color:#D9CBB0">
+      <div class="cardtitle">No inventory needed</div>
+      <div style="font-family:Fraunces;font-variation-settings:'opsz' 72;font-weight:450;font-size:28px;line-height:1.18;margin-top:12px">Works even if you never made an inventory.</div>
+      <div style="font:400 18px/1.45 Inter;color:var(--ink2);margin-top:14px">Everyday photos on your NAS (with photo AI indexing on) show what was in the room and when. Photos with people: you choose once to use or skip them; used ones only date things.</div>
+      <div style="font:500 16px Plex;color:var(--forest);margin-top:14px">Room by room, then one total.</div>
+    </div>
+    <div class="foot"><span>Illustrative mock-up · synthetic data · not a NAS screenshot · persona “Sam”</span><span>Still Home · 02 / 04</span></div>
+    </body></html>

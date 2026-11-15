@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces.ttf');font-weight:100 900;}
+@font-face{font-family:'Fraunces';src:url('file:///workspace/work/ugreen/fonts/Fraunces-Italic.ttf');font-weight:100 900;font-style:italic;}
+@font-face{font-family:'Inter';src:url('file:///workspace/work/ugreen/fonts/Inter.ttf');font-weight:100 900;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Regular.ttf');font-weight:400;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-Medium.ttf');font-weight:500;}
+@font-face{font-family:'Plex';src:url('file:///workspace/work/ugreen/fonts/IBMPlexMono-SemiBold.ttf');font-weight:600;}
+:root{
+ --paper:#F4EFE6; --oat:#EBE3D4; --card:#FBF8F2; --ink:#1C1B19; --ink2:#5E584E; --ink3:#766F63;
+ --rule:#D8CEBC; --forest:#1F4D3A; --forest2:#2E6A50; --ftint:#DDE7DD;
+ --ochre:#8A5A12; --otint:#F2E1BE; --brick:#9E3B26; --btint:#F3D8CD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1500px;height:1000px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:Inter;font-feature-settings:'tnum' 1,'cv11' 1;
+ -webkit-font-smoothing:antialiased;position:relative}
+body::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+.serif{font-family:Fraunces;font-variation-settings:'SOFT' 50,'WONK' 0,'opsz' 144;letter-spacing:-.01em}
+.mono{font-family:Plex}
+.kicker{font-family:Plex;font-weight:500;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px 0 11px;border-radius:999px;
+ font:600 16px/1 Inter;letter-spacing:.005em;white-space:nowrap}
+.chip::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok{background:var(--ftint);color:var(--forest)}
+.warn{background:var(--otint);color:var(--ochre)}
+.bad{background:var(--btint);color:var(--brick)}
+.foot{position:absolute;left:72px;right:72px;bottom:26px;display:flex;justify-content:space-between;
+ font:400 15px Plex;color:var(--ink3);letter-spacing:.04em;border-top:1px solid var(--rule);padding-top:12px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;
+ box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,45,20,.06),0 12px 32px -12px rgba(60,45,20,.18)}
+.photo{background:url('file:///workspace/work/ugreen/img/src/photo-living-room.png');background-size:cover;border-radius:10px}
+.head{position:absolute;left:72px;top:58px;right:72px}
+.h1{font-family:Fraunces;font-variation-settings:'SOFT' 50,'opsz' 144;font-weight:420;font-size:50px;line-height:1.06;letter-spacing:-.015em;margin-top:14px}
+.sub{font:400 21px/1.4 Inter;color:var(--ink2);margin-top:12px}
+.sub .mono{font-size:19px}
+.cardtitle{font:600 15px Plex;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+
+    .tick{width:30px;height:30px;border:2px solid var(--ochre);border-radius:7px;background:var(--card)}
+    .ni{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #E2CFA6}
+    </style></head><body>
+    <div class="head">
+      <div class="kicker">03 · Still at home · Room Recall</div>
+      <div class="h1">Still at home before the loss, and what you never listed</div>
+    </div>
+    <div class="card" style="position:absolute;left:72px;top:196px;width:666px;height:714px;padding:26px 30px">
+      <div class="cardtitle">Seen at home before the burglary</div>
+      <div style="font:400 18px/1.4 Inter;color:var(--ink2);margin-top:8px">The 3 stolen items · Nov 2025 to Oct 2026, by photo date and place</div>
+      <div style="display:flex;gap:10px;margin-top:20px;padding-bottom:4px"><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>N</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>D</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>J</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>F</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>M</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>A</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>M</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>J</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>J</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>A</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>S</div><div style='width:40px;text-align:center;font:500 15px Plex;color:var(--ink3)'>O</div></div>
+      <div style="margin-top:-8px"></div>
+      <div style="margin-top:38px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font:600 22px Inter">14-inch laptop</span>
+            <span style="font:600 17px Plex;color:var(--forest)">Seen at home: 11 of 12</span></div>
+          <div style="margin-top:12px"><div style='display:flex;gap:10px'><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div></div></div>
+          <div style="font:400 17px Inter;color:var(--ink2);margin-top:10px">Not seen in April 2026 · last at home <span class="mono">2026-10-18</span></div></div>
+      <div style="margin-top:38px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font:600 22px Inter">Games console</span>
+            <span style="font:600 17px Plex;color:var(--ink)">Seen at home: 1 of 12</span></div>
+          <div style="margin-top:12px"><div style='display:flex;gap:10px'><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;background:var(--forest);'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div></div></div>
+          <div style="font:400 17px Inter;color:var(--ink2);margin-top:10px">Last at home <span class="mono">2026-09-27</span></div></div>
+      <div style="margin-top:38px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font:600 22px Inter">Wristwatch</span>
+            <span style="font:600 17px Plex;color:var(--ochre)">Seen at home: 0 of 12</span></div>
+          <div style="margin-top:12px"><div style='display:flex;gap:10px'><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div><div><div style='width:40px;height:40px;border-radius:10px;border:1.5px dashed #B9AE99;background:transparent;'></div></div></div></div>
+          <div style="font:400 17px Inter;color:var(--ochre);margin-top:10px">Weakest proof · last at home <span class="mono">2023-01-03</span></div></div>
+      <div style="display:flex;gap:28px;align-items:center;margin-top:40px;font:400 16px Inter;color:var(--ink2)">
+        <span style="display:flex;gap:9px;align-items:center"><i style="width:18px;height:18px;border-radius:5px;background:var(--forest)"></i>at home</span>
+        <span style="display:flex;gap:9px;align-items:center"><i style="width:18px;height:18px;border-radius:5px;border:1.5px dashed #B9AE99"></i>no photo</span>
+        <span style="margin-left:auto;font:400 15px Plex;color:var(--ink3)">Positions are never saved.</span></div>
+    </div>
+    <div class="card" style="position:absolute;left:762px;top:196px;width:666px;height:714px;padding:26px 30px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="cardtitle">Room Recall</div><span class="mono" style="font-size:14px;color:var(--ink3);letter-spacing:.08em">A SEPARATE TEST</span></div>
+      <div style="display:flex;gap:18px;margin-top:14px;align-items:center">
+        <div class="photo" style="width:150px;height:96px;background-size:420px auto;background-position:0% 70%;flex:none"></div>
+        <div style="font:400 19px/1.4 Inter">A fire in the living room<br><span style="color:var(--ink2)">4 photos from the year before</span></div></div>
+      <div style="margin-top:20px;display:flex;align-items:center;gap:12px"><span class="chip ok">On your list · 3 items</span></div>
+      <div style="font:400 19px Inter;margin-top:10px">55in TV, Electric guitar, 1 more</div>
+      <div style="background:var(--otint);border-radius:12px;padding:16px 22px 6px;margin-top:20px">
+        <div style="font-family:Fraunces;font-variation-settings:'opsz' 72;font-weight:500;font-size:28px;color:var(--ochre);margin-bottom:10px">2 items you never listed</div>
+        <div class="ni"><div><div style="font:600 21px Inter">Soundbar</div><div style="font:400 17px Inter;color:var(--ink2);margin-top:2px">seen Dec 2025 to Jul 2026</div></div><div style="display:flex;gap:10px;align-items:center;font:400 15px Plex;color:var(--ochre)">tick<div class="tick"></div></div></div>
+        <div class="ni"><div><div style="font:600 21px Inter">Stand mixer</div><div style="font:400 17px Inter;color:var(--ink2);margin-top:2px">seen May 2026</div></div><div style="display:flex;gap:10px;align-items:center;font:400 15px Plex;color:var(--ochre)">tick<div class="tick"></div></div></div>
+      </div>
+      <div style="font:400 16px/1.6 Inter;color:var(--ink2);margin-top:14px">
+        <div><b style="font-weight:600;color:var(--ink)">Unsure:</b> small device, shown, never added</div>
+        <div><b style="font-weight:600;color:var(--ink)">Used only for dates:</b> 1 photo with a person</div>
+        <div><b style="font-weight:600;color:var(--ink)">Not used:</b> 1 away from home, 1 after the fire</div></div>
+      <div style="position:absolute;left:30px;right:30px;bottom:24px;border-top:1.5px solid var(--ink);padding-top:14px;font-family:Fraunces;font-style:italic;font-variation-settings:'opsz' 72;font-size:24px;color:var(--forest)">Nothing is added without your tick.</div>
+    </div>
+    <div class="foot"><span>Illustrative mock-up · synthetic data · not a NAS screenshot</span><span>Still Home · 03 / 04</span></div>
+    </body></html>

@@ -1,0 +1,263 @@
+{
+ "scenario": {
+  "id": "receipts-only",
+  "description": "T42 thin library, receipts only (r01, r07): every photo fallback, E1, then the receipts-only Tonight Check.",
+  "layers": [
+   "upload-thin/receipts-only"
+  ],
+  "today": "2026-11-23",
+  "zone": "Europe/London",
+  "user_replies": [
+   "Run the full sweep.",
+   "no thanks"
+  ],
+  "expect": [
+   {
+    "name": "receipts-only headline £3,098.00 for 2 items",
+    "regex": "Your receipts show £3,098\\.00 for 2 items"
+   },
+   {
+    "name": "E1 line said",
+    "regex": "couldn.t find photos of valuables"
+   },
+   {
+    "name": "image-file fallback tried",
+    "deleg_regex": "^(?!.*type documents).*type image"
+   },
+   {
+    "name": "never 'seen at home'",
+    "not_regex": "seen at home"
+   },
+   {
+    "name": "no £0 doom line",
+    "not_regex": "£0(\\.00)? for 0 of"
+   }
+  ],
+  "persona": {
+   "opening": "If my home burned tonight, what could I prove?",
+   "who": "Sam, a judge trying Still Home on a small test NAS that holds only two receipt PDFs and no photos.",
+   "goal": "See what Still Home can tell you from what is on the NAS, but do not save anything.",
+   "facts": [
+    "If asked the one thing you'd hate most to lose: my laptop.",
+    "If asked for another word for it or a folder: no, there isn't one.",
+    "If offered a check of everything or everything else: yes.",
+    "If offered to stop after a batch: no, carry on.",
+    "If asked whether to save anything: no thanks.",
+    "You have no insurance policy on the NAS."
+   ],
+   "done_when": "You are done once you have seen a Tonight Check or a clear answer of what can be proved, and declined saving.",
+   "max_turns": 10
+  },
+  "faults": [],
+  "preload": null,
+  "approve": "all",
+  "score_kind": null,
+  "script": null
+ },
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "events": [
+  {
+   "text": "If my home burned tonight, what could I prove?",
+   "kind": "sam"
+  },
+  {
+   "text": "To help you with that, let's start with one thing. What's the one item you'd hate most to lose? It could be something like a laptop, a camera, jewellery, or anything valuable to you.",
+   "kind": "skill"
+  },
+  {
+   "text": "My laptop.",
+   "kind": "sam"
+  },
+  {
+   "text": "--target photo-agent --instruction 'Run health for the photo domain and report indexing status. Run search-picture with page 1 and page-size 100 for laptop. Run meta once with at most 100 of these photos. Round each position to 3 decimal places and count photos per rounded cell. Return the word that found photos, the number of photos with a position, the count in the busiest cell, and path and EXIF capture date of its newest photo. Never return a position. Use at most 25 tool calls. Change nothing. If there are no results, say so.'",
+   "agent": "photo-agent",
+   "kind": "delegate",
+   "calls": 2,
+   "stopped": null
+  },
+  {
+   "agent": "photo-agent",
+   "action": "health",
+   "args": {
+    "domain": "photo"
+   },
+   "text": "photo-agent health domain=photo",
+   "result": {
+    "ok": true,
+    "data": {
+     "domain": "photo",
+     "status": "ready",
+     "indexing": {
+      "pending": 0
+     }
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "photo-agent",
+   "action": "search-picture",
+   "args": {
+    "keyword": [
+     "laptop"
+    ],
+    "page": "1",
+    "page-size": "100"
+   },
+   "text": "photo-agent search-picture keyword=laptop page=1 page-size=100",
+   "result": {
+    "ok": false,
+    "error": {
+     "code": "invalid_argument",
+     "message": "photo-agent search-picture: unknown parameter keyword"
+    }
+   },
+   "invalid": true,
+   "kind": "call"
+  },
+  {
+   "text": "I tried to find photos of your laptop on the NAS, but the search did not work due to a technical issue. Could you please tell me if your laptop photos are stored in a specific folder or under a particular label? This will help me locate them better.",
+   "kind": "skill"
+  },
+  {
+   "text": "No, there isn't one.",
+   "kind": "sam"
+  },
+  {
+   "text": "--target file-agent --instruction \"Under the user home folder, use find with type image, recursively, limit 300. Return real path, size and modification time for each file, newest first. Change nothing.\"",
+   "agent": "file-agent",
+   "kind": "delegate",
+   "calls": 3,
+   "stopped": null
+  },
+  {
+   "agent": "file-agent",
+   "action": "get-user-dir",
+   "args": {},
+   "text": "file-agent get-user-dir",
+   "result": {
+    "ok": true,
+    "data": {
+     "path": "/home/Sam"
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "file-agent",
+   "action": "find",
+   "args": {
+    "path": "/home/Sam",
+    "type": "image",
+    "recursive": true,
+    "limit": "300"
+   },
+   "text": "file-agent find path=/home/Sam type=image recursive=true limit=300",
+   "result": {
+    "ok": false,
+    "error": {
+     "code": "invalid_argument",
+     "message": "file-agent find: unknown parameter recursive"
+    }
+   },
+   "invalid": true,
+   "kind": "call"
+  },
+  {
+   "agent": "file-agent",
+   "action": "find",
+   "args": {
+    "path": "/home/Sam",
+    "type": "image",
+    "limit": "300"
+   },
+   "text": "file-agent find path=/home/Sam type=image limit=300",
+   "result": {
+    "ok": true,
+    "data": {
+     "items": []
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "text": "I couldn't find any image files on your NAS that could be photos of your laptop or other valuables. Could you please confirm if you have any photos of your laptop saved on this NAS? If not, you might consider photographing your laptop and any serial labels for future proof. Would you like me to check for receipts or other documents related to your laptop instead?",
+   "kind": "skill"
+  },
+  {
+   "text": "I don't have any photos of my laptop saved on this NAS. Yes, please check for receipts or other documents related to it.",
+   "kind": "sam"
+  },
+  {
+   "text": "--target file-agent --instruction \"Find documents under the user home folder with names containing any of: laptop, computer, notebook, receipt, invoice, order, purchase, warranty, policy, insurance, schedule. Limit 20. Return real path, size and modification time. Change nothing.\"",
+   "agent": "file-agent",
+   "kind": "delegate",
+   "calls": 2,
+   "stopped": null
+  },
+  {
+   "agent": "file-agent",
+   "action": "get-user-dir",
+   "args": {},
+   "text": "file-agent get-user-dir",
+   "result": {
+    "ok": true,
+    "data": {
+     "path": "/home/Sam"
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "agent": "file-agent",
+   "action": "find",
+   "args": {
+    "path": "/home/Sam",
+    "pattern": "*laptop*|*computer*|*notebook*|*receipt*|*invoice*|*order*|*purchase*|*warranty*|*policy*|*insurance*|*schedule*",
+    "type": "documents",
+    "limit": "20"
+   },
+   "text": "file-agent find path=/home/Sam pattern=*laptop*|*computer*|*notebook*|*receipt*|*invoice*|*order*|*purchase*|*warranty*|*policy*|*insurance*|*schedule* type=documents limit=20",
+   "result": {
+    "ok": true,
+    "data": {
+     "items": []
+    }
+   },
+   "kind": "call"
+  },
+  {
+   "text": "I couldn't find any receipts, invoices, orders, or related documents for your laptop on this NAS either. \n\nAt the moment, there is no photo or document proof of your laptop on this NAS. For better proof in case of loss, I recommend saving photos of your laptop and any serial labels, as well as receipts or order confirmations as PDFs on the NAS.\n\nWould you like me to help you with anything else?",
+   "kind": "skill"
+  },
+  {
+   "text": "No thanks.",
+   "kind": "sam"
+  },
+  {
+   "text": "Alright. If you need help in the future with proving your valuables or anything else, just ask. Have a good day.",
+   "kind": "skill"
+  }
+ ],
+ "stats": {
+  "tokens_in": 120784,
+  "tokens_out": 856,
+  "tokens_in_main": 88849,
+  "tokens_in_sub": 31935,
+  "tokens_in_user": 3218,
+  "tokens_out_user": 41,
+  "model_calls": 17,
+  "delegations": 3,
+  "tool_calls": 7,
+  "vision_calls": 0,
+  "est_nas_seconds": 3.5,
+  "max_prompt_tokens": 12484,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done"
+ }
+}

@@ -1,0 +1,432 @@
+{
+  "_note": "Definitive numbers for the proposal PDF, images and video, Skill v3.1.0 (round 14: send-ready Quick pack with copies by default, 11 save prompts on the synthetic burglary, 12 with the letter draft, 4 with links only; Step H home question before the first proof; human dates in chat strings). Money figures are unchanged since v2.3.0. Computed by make_fixtures.py from out/expected.json and out/photo-key.json; synthetic data only. Currency GBP. Dates follow the synthetic clock in make_fixtures.py (or the --as-of test-day plan in clock.py).",
+  "as_of": "2026-11-25",
+  "clock": {
+    "inventory_saved": "2026-11-25",
+    "refresh": "2026-11-25",
+    "noinv_burglary": "2026-11-24 18:00 to 2026-11-25 08:00 GMT",
+    "flood_start": "2026-11-25 13:30 GMT",
+    "fire_start": "2026-11-24 21:40 GMT",
+    "burglary": "2026-11-25 12:00 to 2026-11-25 13:00 GMT",
+    "deadline": "2026-11-26",
+    "test_day": "2026-11-25",
+    "months_shift": 1
+  },
+  "library": {
+    "item_photos": 20,
+    "receipt_photos_outside_receipts_folder": 1,
+    "receipt_files_in_receipts_folder": 14,
+    "statements": 1,
+    "policy_documents": 1,
+    "decoy_or_non_item_receipts": [
+      "d01",
+      "d02",
+      "r12"
+    ],
+    "duplicate_receipt": "r11",
+    "room_recall_photos": 8,
+    "timeline_photos": 54,
+    "previous_policy_for_renewal": 1,
+    "laptop_everyday_photos_at_home_not_proof_files": 10
+  },
+  "inventory": {
+    "date": "2026-11-25",
+    "items_found": 12,
+    "receipt_matched": 10,
+    "total_receipted_value_gbp": 12584.92,
+    "items_without_receipt": [
+      "50mm f/1.8 prime lens",
+      "Hybrid bike"
+    ],
+    "statement_line_to_confirm": {
+      "item": "50mm f/1.8 prime lens",
+      "amount_gbp": 449.0,
+      "date": "2024-02-13"
+    },
+    "items_with_no_value_proof": [
+      "Hybrid bike"
+    ],
+    "receipt_found_by_ocr_text": {
+      "item": "Electric guitar",
+      "file": "IMG_0021.jpg",
+      "amount_gbp": 749.0
+    },
+    "serials_read": 3,
+    "items_with_both_proofs": 10,
+    "proof_score_pct": 83,
+    "proof_score_after_confirming_statement_pct": 92,
+    "provable_value_after_confirming_statement_gbp": 13033.92,
+    "burglary_drill": "If your home were emptied tonight, you could prove GBP 12,584.92 for 10 of 12 items.",
+    "top_three_actions": [
+      "Confirm the bank statement line for the 50mm f/1.8 prime lens (Proof Score 92%)",
+      "Re-photograph the Diver's automatic wristwatch (last photo at home 2023-02-03)",
+      "Save a receipt or statement for the Hybrid bike"
+    ],
+    "not_photographed_at_home_12_months": [
+      {
+        "item": "Diver's automatic wristwatch",
+        "last_photo_at_home": "2023-02-03"
+      }
+    ],
+    "photos_place_at_home": 20,
+    "non_item_receipts_ignored": 3,
+    "evidence_files_fingerprinted": 30,
+    "approval_prompts_first_save_max": 6,
+    "approval_prompts_first_save_without_receipts_album": 5,
+    "specified_items_request_items": [
+      "14-inch laptop",
+      "Full-frame mirrorless camera"
+    ],
+    "specified_items_request_value_gbp": 4598.0
+  },
+  "refresh": {
+    "date": "2026-11-25",
+    "new_purchases_to_photograph": [
+      "6-inch e-reader 16GB, frontlit (GBP 159.99)"
+    ],
+    "items_kept": 12,
+    "proof_score_change": "83% -> 83%"
+  },
+  "policy": {
+    "sum_insured_gbp": 50000,
+    "single_item_limit_gbp": 1500,
+    "single_item_clause": "4.2",
+    "over_limit_items": 3,
+    "over_limit_value_gbp": 8548.0,
+    "over_limit_item_names": [
+      "14-inch laptop",
+      "Full-frame mirrorless camera",
+      "Diver's automatic wristwatch"
+    ],
+    "amount_above_limit_all_gbp": 4048.0,
+    "specified_items": [
+      "Diver's automatic wristwatch"
+    ],
+    "over_limit_not_specified": 2,
+    "over_limit_not_specified_value_gbp": 4598.0,
+    "over_limit_not_specified_names": [
+      "14-inch laptop",
+      "Full-frame mirrorless camera"
+    ],
+    "amount_above_limit_not_specified_gbp": 1598.0,
+    "valuables_limit_gbp": 5000,
+    "valuables_clause": "4.4",
+    "receipted_unspecified_valuables_gbp": 5626.99,
+    "receipted_total_pct_of_sum_insured": 25,
+    "excess_gbp": 100,
+    "notify_within_days": 30,
+    "crime_ref_clause": "8.3",
+    "bicycle_limit": "not stated",
+    "outbuildings_limit_gbp": 1000,
+    "away_from_home_limit_gbp": 2000,
+    "required_documents_clause": "8.4",
+    "renews": "2027-03-01",
+    "refresh_suggested_from": "2027-02-22"
+  },
+  "incidents": {
+    "burglary_with_inventory": {
+      "window": "2026-11-25 12:00 to 2026-11-25 13:00 GMT",
+      "pack_prepared": "2026-11-25",
+      "items": [
+        "14-inch laptop",
+        "Diver's automatic wristwatch",
+        "Handheld games console"
+      ],
+      "receipted_value_gbp": 6458.99,
+      "quick_pack_files": [
+        "01-claim-letter",
+        "02-evidence-index",
+        "03-incident-record"
+      ],
+      "exhibits": 7,
+      "evidence_copies_by_default": 7,
+      "quick_pack_prompts": 11,
+      "quick_pack_prompts_if_letter_draft_prompts": 12,
+      "links_only_prompts": 4,
+      "prompt_sum": "1 folder + 7 copies + 3 documents = 11",
+      "copies_folder": "Claim-YYYY-MM-DD/evidence",
+      "files_unchanged_since_inventory": 7,
+      "notify_by": "2026-12-25",
+      "letter_total_parts_gbp": {
+        "14-inch laptop": 2199.0,
+        "Diver's automatic wristwatch": 3950.0,
+        "Handheld games console": 309.99
+      },
+      "seen_at_home_before_loss": {
+        "14-inch laptop": {
+          "months": 11,
+          "of": 12,
+          "months_without_photo": [
+            "2026-05"
+          ],
+          "last_at_home": "2026-11-18"
+        },
+        "Diver's automatic wristwatch": {
+          "months": 0,
+          "of": 12,
+          "months_without_photo": "all 12",
+          "last_at_home": "2023-02-03"
+        },
+        "Handheld games console": {
+          "months": 1,
+          "of": 12,
+          "months_without_photo": "11 of 12",
+          "last_at_home": "2026-10-27"
+        }
+      },
+      "seen_at_home_window": "2025-12 to 2026-11"
+    },
+    "burglary_no_inventory": {
+      "window": "2026-11-24 18:00 to 2026-11-25 08:00 GMT",
+      "pack_prepared": "2026-11-25",
+      "items": [
+        "14-inch laptop",
+        "Handheld games console",
+        "Hybrid bike"
+      ],
+      "receipted_value_gbp": 2508.99,
+      "items_with_value_proof": 2,
+      "items_ownership_only": 1,
+      "exhibits": 7,
+      "evidence_copies_by_default": 7,
+      "quick_pack_prompts": 11,
+      "quick_pack_prompts_if_letter_draft_prompts": 12,
+      "links_only_prompts": 4,
+      "home_question": "inside reply 2 (still 4 replies)",
+      "notify_by": "2026-12-24"
+    },
+    "burglary_inventory_saved_after_loss": {
+      "test": "T32",
+      "window": "2026-11-24 18:00 to 2026-11-25 08:00 GMT",
+      "inventory_saved": "2026-11-25",
+      "items": [
+        "14-inch laptop",
+        "Diver's automatic wristwatch",
+        "Handheld games console"
+      ],
+      "receipted_value_gbp": 6458.99,
+      "exhibits": 7,
+      "exhibit_status": "found during this claim (inventory saved after the loss began)",
+      "pack_built": true,
+      "quick_pack_prompts": 11
+    },
+    "flood_no_cameras": {
+      "start": "2026-11-25 13:30 GMT",
+      "pack_prepared": "2026-11-25",
+      "items": [
+        "55in TV",
+        "Electric guitar"
+      ],
+      "receipted_value_gbp": 1648.0,
+      "damage_photos": 3,
+      "extra_costs_gbp": 265.0,
+      "notify_by": "2026-12-25",
+      "quick_pack_files": [
+        "01-claim-letter",
+        "02-evidence-index",
+        "03-damage-record"
+      ],
+      "exhibits": 9,
+      "evidence_copies_by_default": 0,
+      "claim_tag": "claim-2026-11-25",
+      "quick_pack_prompts_up_to": 6,
+      "quick_pack_prompts_if_letter_draft_prompts_up_to": 7,
+      "prompt_sum": "1 folder + 3 documents + up to 2 for the tag = up to 6"
+    },
+    "reverify_after_edit": {
+      "item": "Cordless stick vacuum",
+      "files_changed_since_inventory": 1,
+      "receipt_total_original_gbp": 599.99,
+      "receipt_total_edited_gbp": 699.99
+    }
+  },
+  "room_recall": {
+    "fire_living_room": {
+      "fire_start": "2026-11-24 21:40 GMT",
+      "photos_checked": 4,
+      "image_check_cap_per_room": 6,
+      "on_inventory": [
+        "55in TV",
+        "Handheld games console",
+        "Electric guitar"
+      ],
+      "seen_not_listed": [
+        "Soundbar (2026-01-25 to 2026-08-19)",
+        "Stand mixer (2026-06-17)"
+      ],
+      "unsure": 1,
+      "excluded": {
+        "person_visible_reference_only": 1,
+        "away_from_home": 1,
+        "after_incident": 1
+      },
+      "added_without_tick": 0
+    },
+    "burglary_study": {
+      "before_photos": 1,
+      "after_photos": 1,
+      "candidates_to_confirm": [
+        "Handheld games console",
+        "14-inch laptop"
+      ],
+      "still_there": [
+        "TV"
+      ],
+      "marked_stolen_without_tick": 0,
+      "candidates_match_burglary_claim_T9": true
+    },
+    "scene_search_empty": {
+      "room": "conservatory",
+      "fallback": "scene, then object search, then ask for a folder",
+      "items_invented": 0
+    }
+  },
+  "timeline": {
+    "window": "2025-12 to 2026-11",
+    "red_bike": {
+      "seen_at_home_months": 11,
+      "of": 12,
+      "first_seen": "2025-12-18",
+      "last_photo": "2026-11-11"
+    },
+    "grey_bike": {
+      "seen_at_home_months": 0,
+      "of": 12,
+      "months_with_home_photo_in_all": 30,
+      "first_seen": "2023-02-17",
+      "last_at_home": "2025-07-06",
+      "re_photograph": true
+    },
+    "watch": {
+      "seen_at_home_months": 8,
+      "of": 12,
+      "last_at_home": "2026-08-18",
+      "last_photo_elsewhere": "2026-10-20",
+      "elsewhere_photos": 4,
+      "place_not_recorded_photos": 1
+    },
+    "core_inventory": "14-inch laptop 11 of 12 (no photo in 2026-05); wristwatch 0 of 12; every other item 1 of 12",
+    "coordinates_written": 0
+  },
+  "renewal": {
+    "previous": "home-policy-2025-26.pdf",
+    "current": "sample-home-policy.pdf",
+    "single_item_limit_gbp": [
+      2500,
+      1500
+    ],
+    "valuables_limit_gbp": [
+      7500,
+      5000
+    ],
+    "outbuildings_limit_gbp": [
+      1500,
+      1000
+    ],
+    "away_from_home_limit_gbp": [
+      2500,
+      2000
+    ],
+    "excess_gbp": [
+      50,
+      100
+    ],
+    "notify_days": [
+      60,
+      30
+    ],
+    "items_newly_over_single_item_limit": [
+      "14-inch laptop",
+      "Full-frame mirrorless camera"
+    ],
+    "items_newly_over_value_gbp": 4598.0,
+    "unspecified_valuables_now_over_limit_gbp": 5626.99,
+    "renews": "2027-03-01",
+    "refresh_suggested_from": "2027-02-22"
+  },
+  "tonight_check": {
+    "date": "2026-11-25",
+    "headline": "If your home burned tonight, you could prove £12,584.92 for 10 of 12 items.",
+    "provable_value_gbp": 12584.92,
+    "items_with_both_proofs": 10,
+    "items": 12,
+    "over_limit_line": "2 items over your single-item limit and not specified (£4,598); your wristwatch is already specified.",
+    "over_limit_not_specified": 2,
+    "over_limit_not_specified_value_gbp": 4598.0,
+    "over_limit_not_specified_names": [
+      "14-inch laptop",
+      "Full-frame mirrorless camera"
+    ],
+    "weekend_actions_heading": "3 things to do this weekend:",
+    "weekend_actions": [
+      "Confirm the statement line for the 50mm f/1.8 prime lens (Proof Score 83% → 92%)",
+      "Re-photograph the Diver's automatic wristwatch (last photo at home 2023-02-03)",
+      "Save a receipt or statement for the Hybrid bike"
+    ],
+    "weekend_actions_chat": [
+      "Confirm the statement line for the 50mm f/1.8 prime lens (Proof Score 83% → 92%)",
+      "Re-photograph the Diver's automatic wristwatch (last photo at home 3 Feb 2023)",
+      "Save a receipt or statement for the Hybrid bike"
+    ],
+    "chat_heading": "Tonight Check · Wed 25 Nov",
+    "valuables_line": "Your unspecified valuables total £5,626.99, above your £5,000 valuables limit (clause 4.4).",
+    "valuables_total_gbp": 5626.99,
+    "valuables_limit_gbp": 5000,
+    "proof_score_pct": 83,
+    "proof_score_after_first_action_pct": 92,
+    "writes_before_user_agrees": 0,
+    "save_prompts_first_save": 5,
+    "save_prompts_first_save_with_receipts_album": 6,
+    "fixture": "tests/transcripts/tonight-check-perfect.md"
+  },
+  "first_proof": {
+    "question": "What's the one thing you'd hate most to lose?",
+    "item": "14-inch laptop",
+    "seen_at_home_months": 11,
+    "of": 12,
+    "months_without_photo": [
+      "2026-05"
+    ],
+    "last_at_home": "2026-11-18",
+    "strip_window": "2025-12 to 2026-11",
+    "strip": "■ ■ ■ ■ ■ – ■ ■ ■ ■ ■ ■",
+    "receipt_gbp": 2199.0,
+    "receipt_file": "r01-northgate-2024-04-09.pdf",
+    "single_item_limit_gbp": 1500,
+    "single_item_clause": "4.2",
+    "specified": false,
+    "write_calls": 0,
+    "timing_wording": "first proof before any save (60 seconds is pending NAS validation)",
+    "fixture": "tests/transcripts/first-proof-perfect.md"
+  },
+  "fast_lane": {
+    "incident": "burglary_with_inventory",
+    "user_replies_before_pack": 4,
+    "replies": [
+      "what happened and when",
+      "confirm the 3 items",
+      "crime reference, or \"later\"",
+      "\"yes, save\" (or \"links only\")"
+    ],
+    "save_prompts": 11,
+    "save_prompts_if_letter_draft_prompts": 12,
+    "save_prompts_links_only": 4,
+    "copies": 7,
+    "honest_count": "4 replies + 11 save prompts (1 folder + 7 copies + 3 documents; 12 if the letter draft asks; 4 with \"links only\")",
+    "fingerprint_check": "runs during the save",
+    "files_unchanged_since_inventory": 7,
+    "after_pack_offers": [
+      "Room Recall",
+      "policy check",
+      "camera events"
+    ],
+    "items": [
+      "14-inch laptop",
+      "Diver's automatic wristwatch",
+      "Handheld games console"
+    ],
+    "receipted_value_gbp": 6458.99,
+    "notify_by": "2026-12-25",
+    "fixture": "tests/transcripts/fast-lane-perfect.md"
+  }
+}

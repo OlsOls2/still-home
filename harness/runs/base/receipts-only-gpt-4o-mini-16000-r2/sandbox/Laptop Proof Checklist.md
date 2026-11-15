@@ -1,0 +1,1 @@
+Tonight Check for the item laptop. If your home burned tonight, you could prove £0 for 0 items. 0 items over your single-item limit. 3 things to do this weekend: 1. Photograph your laptop, 2. Save any receipts or order confirmations for your laptop, 3. Check for any warranty documents. Proof Score 0%. This is how much proof you have, not a payout estimate.

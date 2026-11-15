@@ -1,0 +1,6 @@
+receipts-only gpt-4o-mini exit 1
+burglary gpt-4o-mini exit 1
+fire gpt-4o-mini exit 1
+tonight gpt-4.1-mini exit 1
+thin-full gpt-4o-mini exit 124
+tonight gpt-4o-mini exit 124

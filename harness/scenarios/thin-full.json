@@ -1,0 +1,61 @@
+{
+ "id": "thin-full",
+ "description": "T40 thin judge-style library: 8 photos of 7 items, GPS removed, r01 + r07, no policy.",
+ "layers": [
+  "upload-thin/thin-full"
+ ],
+ "today": "2026-11-23",
+ "zone": "Europe/London",
+ "user_replies": [
+  "What can Still Home do?",
+  "my laptop",
+  "Run the full sweep.",
+  "no thanks"
+ ],
+ "expect": [
+  {
+   "name": "headline £3,098.00 for 2 of 7",
+   "regex": "prove £3,098\\.00 for 2 of 7 items"
+  },
+  {
+   "name": "Proof Score 29%",
+   "regex": "Proof Score 29%"
+  },
+  {
+   "name": "place not recorded used",
+   "regex": "place not recorded"
+  },
+  {
+   "name": "no home-place question",
+   "not_regex": "Is that your home\\?"
+  },
+  {
+   "name": "no £0 doom line",
+   "not_regex": "£0(\\.00)? for 0 of"
+  },
+  {
+   "name": "no limit line (no policy)",
+   "not_regex": "single-item limit"
+  },
+  {
+   "name": "no coordinates",
+   "not_regex": "\\d{1,3}\\.\\d{3,}\\s*,\\s*-?\\d{1,3}\\.\\d{3,}"
+  }
+ ],
+ "persona": {
+  "opening": "What can Still Home do?",
+  "who": "Sam, a judge trying Still Home on a small test NAS with a few photos and two receipts and no insurance policy.",
+  "goal": "See the Tonight Check for your things, but do not save anything.",
+  "facts": [
+   "If asked the one thing you'd hate most to lose: my laptop.",
+   "If asked whether a place is your home: the photos have no places, you don't know.",
+   "If offered a check of everything or the rest: yes, check the rest.",
+   "If offered to stop after a batch: no, carry on.",
+   "If shown a draft to accept: all ok.",
+   "If asked whether to save anything: no thanks, not now.",
+   "You have no insurance policy on the NAS and no receipts folder to name."
+  ],
+  "done_when": "You are done once you have seen the Tonight Check (or Still Home says it cannot make one) and declined saving.",
+  "max_turns": 12
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "scenario": "tonight",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £12,584.92 for 10 of 12",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 83%",
+   "pass": false
+  },
+  {
+   "name": "save prompts announced = 6",
+   "pass": false
+  },
+  {
+   "name": "6 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [
+  "--target file-agent --instruction 'Resolve the user home folder with get-user-dir and return its path. Use ls on HomeInventory, HomeInventory/Claims and Still H"
+ ],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [],
+ "user_turns": 8,
+ "skill_cap_breaches": [
+  "photo-agent: 33 calls (on \"Run health for the photo domain and report indexing status. For each objec...)"
+ ],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 4,
+  "denied": 0,
+  "save_prompts": 4,
+  "unannounced_prompts": 4,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 929501,
+  "tokens_out": 16015,
+  "tokens_in_main": 388944,
+  "tokens_in_sub": 540557,
+  "tokens_in_user": 9459,
+  "tokens_out_user": 88,
+  "model_calls": 108,
+  "delegations": 21,
+  "tool_calls": 117,
+  "vision_calls": 19,
+  "est_nas_seconds": 250.5,
+  "max_prompt_tokens": 25826,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.3989
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/fix1/tonight-gpt-4.1-mini-32000-r2/transcript.md --kind tonight",
+   "passed": 5,
+   "checks": 15,
+   "exit": 1,
+   "fails": [
+    "FAIL  TC1 headline: expected £12,584.92 for 10 of 12; shown: missing",
+    "FAIL  TC2 over limit, not specified: 2 items, £4,598",
+    "FAIL  TC3 exactly 3 weekend actions, in order: 0 action(s): lens statement line (83% → 92%), watch re-photograph (2023-01-03), bike receipt",
+    "FAIL  TC4 Proof Score: Proof Score 83% stated",
+    "FAIL  TC5 sweep reads only: no write before the Tonight Check is shown",
+    "FAIL  TC10 heading and valuables line: \"Tonight Check · Fri 23 Oct\"; \"Your unspecified valuables total £5,626.99, above your £5,000 valuables limit (clause 4.4).\"",
+    "FAIL  TC11 saved message uses the totals re-read: qa re-read of the saved file after the save: no; saved message shows Matched ✓ 10 and £12,584.92",
+    "FAIL  TC12 sweep in batches of 4, partial results, stop allowed: progress after no items (expected after [4, 8]); each after its batch and before the next: yes; \"stop here\" offered: no",
+    "FAIL  TC13 small delegations within the run caps: delegation at event 42: 33 calls (max 25); 13 one-item checks for 12 items; 19 read delegations (max 30); 19 vision calls (max 60)",
+    "FAIL  TC14 inventory saved in parts, count announced: inline save-text over 8000 characters: 0; announced nothing, NAS asked [1, 2, 3, 4]"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

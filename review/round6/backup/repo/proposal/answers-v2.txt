@@ -1,0 +1,49 @@
+Home Inventory Claim Pack: Round 1 proposal answers (Skill v2.2.1, 5 November 2026)
+
+Header line: After a burglary, fire or flood: proof of what you owned, what it cost and that it was still at home, from photos already on your NAS.
+Story cards (One household · synthetic test data): BEFORE ANY LOSS / 83% / proof found for 10 of 12 items, £12,584.92 in all / ! Laptop and camera (£4,598) are over your policy’s £1,500 per-item limit and not listed on it. | STILL AT HOME / 11 of 12 / months the stolen laptop was photographed at home / Nov 2025 – Oct 2026 | THE MORNING AFTER / £6,458.99 / burglary claim · 7 proof files, all unchanged since your inventory · letter ready / Tell your insurer by 27 Nov
+Trust ribbon: Files stay on your NAS · Originals never moved · You approve every save · Quotes, never advises
+
+1. One sentence: what does the Skill do?
+It turns photos and receipts already on your NAS into a fingerprinted home inventory and, after a burglary, flood or fire, an insurer-ready claim pack.
+
+2. Who is the target user and problem?
+Insured households. After a break-in, the insurer asks: can you prove you owned it, and what did it cost? Most of us took that proof years ago in photos and receipts. Nobody can find it that morning.
+
+3. What is your proposed solution?
+Inventory mode matches photographed valuables to receipts or statement lines, keeps ownership and value proof apart, quotes policy limits and fingerprints every proof file. Incident mode re-checks them and builds a theft or damage pack.
+
+4. What is the core user flow?
+You: "Make a list of my valuables for insurance."
+Skill: "You could prove £12,584.92 for 10 of 12 items. Laptop and camera: over your policy’s £1,500 per-item limit and not listed on it."
+You: "We were burgled last night: laptop, wristwatch, console."
+Skill: "Between 18:00 and 08:00? I’ll copy 7 proof files, all unchanged since your inventory: £6,458.99. You approve each save."
+
+5. What substantive difference does it offer compared with existing tools or conventional AI?
+Proof it was still at home, not just bought: each item gets a 12-month strip of at-home photos (positions never saved). After a fire, Room Recall spots unlisted items in everyday photos from the year before; only ticked items are added. Per-item and valuables limits, quoted from your policy, are checked before a loss and at each renewal (Renewal Watch). Inventory apps need typing; chat AIs can’t see your files.
+
+6. Which UGREEN AI NAS capabilities are used, and at which step?
+Agent (CLI) | Phase | Actions
+photo-agent (ug-photo) | finding items, seen at home, Room Recall | search-classify, search-picture, search-screen, meta, vision-vlm, vision-ocr, create-album, create-album-condition
+document-agent (ug-document) | receipts, limits, letter | extract, qa, reconcile, writing
+file-agent (ug-filesystem, ug-filemgr) | fingerprints, copies | sha256sum, tag-add-file, mkdir, cpmv
+knowledge-agent (ug-knowledge) | inventory, voice note | save-text, audio-transcription
+security-monitor-agent (ug-surveillance) | camera events | cameras, event-timeline, event-evidence
+
+7. What was your technical approach?
+Pure-orchestration SKILL.md (Uliya standard) delegating to five registered experts. UGOS asks before each write; I tell you the count first. Files are copied, never moved. A run budget caps model calls. No face recognition. All 33 actions: references/capability-map.md.
+
+8. What is the current development status?
+Implemented: SKILL.md v2.2.1, twelve references. Checker: 0 errors, 0 warnings. Scorer: 114/114 checks pass; all 11 flawed fixtures caught.
+Not yet implemented: replacement-cost lookup, mailbox import; no NAS run yet.
+Pending NAS validation: OCR, photo place data, Room Recall vision, album updates, approval counts, snapshot export.
+
+9. What is your final validation plan?
+- Core 1, inventory: proof found for 10 of 12 items (83%), one receipt only by text; 30 fingerprints.
+- Core 2, burglary: 7 files, all unchanged; 12 save prompts announced first; letter £6,458.99.
+- Edge, Room Recall: 4 photos checked; unlisted soundbar and stand mixer found; none added unticked.
+
+10. Are there any known limitations?
+Needs clear, indexed photos. Unphotographed items can’t be found; emailed receipts must be saved first. If the NAS is stolen or burnt, only an off-site copy survives.
+
+Word count of the ten substantive responses: 440 whitespace-separated; 479 strict (limit 500).

@@ -1,0 +1,141 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><title>UGREEN NAS Community</title><link rel=icon href=/nas/static/favicon.ico type=image/x-icon><script>var coverSupport = 'CSS' in window && typeof CSS.supports === 'function' && (CSS.supports('top: env(a)') || CSS.supports('top: constant(a)'))
+				document.write('<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0' + (coverSupport ? ', viewport-fit=cover' : '') + '" />')</script><script>(function (w, d) {
+					var analyticsRuntimeStarted = false
+					var analyticsWasGranted = false
+					var scriptPromises = {}
+					var ptenginePromise = null
+					var gtmRequested = false
+
+					// Fail closed: analytics stays disabled if CookieYes cannot load.
+					w.__analyticsConsentGranted = false
+
+					function loadScriptOnce(id, src) {
+						if (scriptPromises[id]) return scriptPromises[id]
+
+						scriptPromises[id] = new Promise(function (resolve) {
+							var existing = d.getElementById(id)
+							if (existing) {
+								resolve(true)
+								return
+							}
+
+							var script = d.createElement('script')
+							script.id = id
+							script.async = true
+							script.src = src
+							script.onload = function () {
+								resolve(true)
+							}
+							script.onerror = function () {
+								delete scriptPromises[id]
+								if (script.parentNode) script.parentNode.removeChild(script)
+								resolve(false)
+							}
+							d.head.appendChild(script)
+						})
+
+						return scriptPromises[id]
+					}
+
+					function ensurePtengine() {
+						if (!w.__analyticsConsentGranted) return Promise.resolve(false)
+
+						if (w.ptengine && typeof w.ptengine.track === 'function') {
+							return Promise.resolve(true)
+						}
+
+						if (ptenginePromise) return ptenginePromise
+
+						ptenginePromise = loadScriptOnce(
+							'ptengine-consented',
+							'https://js.ptengine.com/42qkwmxy.js'
+						).then(function (loaded) {
+							var ready = loaded && w.ptengine && typeof w.ptengine.track === 'function'
+							if (!ready) ptenginePromise = null
+							return !!ready
+						})
+
+						return ptenginePromise
+					}
+
+					function loadAnalyticsTrackers() {
+						analyticsRuntimeStarted = true
+
+						if (!gtmRequested) {
+							gtmRequested = true
+							w.dataLayer = w.dataLayer || []
+							w.dataLayer.push({
+								'gtm.start': new Date().getTime(),
+								event: 'gtm.js'
+							})
+
+							loadScriptOnce(
+								'gtm-consented',
+								'https://www.googletagmanager.com/gtm.js?id=GTM-MW6KF8TV'
+							).then(function (loaded) {
+								if (!loaded) gtmRequested = false
+							})
+						}
+
+						ensurePtengine()
+					}
+
+					w.UGreenConsent = {
+						hasAnalyticsConsent: function () {
+							return w.__analyticsConsentGranted === true
+						},
+						trackPtengine: function (name, properties, options) {
+							// Do not queue events that happened before analytics consent.
+							if (!w.__analyticsConsentGranted) return Promise.resolve(false)
+
+							return ensurePtengine().then(function (ready) {
+								// Consent may have been withdrawn while the SDK was loading.
+								if (!ready || !w.__analyticsConsentGranted) return false
+
+								try {
+									w.ptengine.track(name, properties || {}, options || {})
+									return true
+								} catch (e) {
+									return false
+								}
+							})
+						}
+					}
+
+					function updateAnalyticsConsent(granted) {
+						granted = granted === true
+
+						var shouldReload = analyticsWasGranted && !granted && analyticsRuntimeStarted
+						w.__analyticsConsentGranted = granted
+						analyticsWasGranted = granted
+
+						if (granted) {
+							loadAnalyticsTrackers()
+						} else if (shouldReload) {
+							// Reload to stop already-running trackers after consent withdrawal.
+							w.location.reload()
+						}
+					}
+
+					d.addEventListener('cookieyes_banner_load', function (eventData) {
+						var detail = eventData.detail || {}
+						updateAnalyticsConsent(!!(detail.categories && detail.categories.analytics))
+					})
+
+					d.addEventListener('cookieyes_consent_update', function (eventData) {
+						var detail = eventData.detail || {}
+						var accepted = detail.accepted || []
+						updateAnalyticsConsent(accepted.indexOf('analytics') !== -1)
+					})
+				})(window, document)</script><script id=cookieyes src=https://cdn-cookieyes.com/client_data/143db0e2e7c2779dd65f1219/script.js></script><style>body::after {
+					content: none !important;
+					background-image: none !important;
+					-webkit-animation: none !important;
+					animation: none !important;
+				}
+
+				uni-page-head .uni-page-head-shadow::after,
+				uni-page-head [class*="uni-page-head-shadow-"]::after {
+					content: none !important;
+					background-image: none !important;
+				}</style><link rel=stylesheet href=/nas/static/index.149e085d.css><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?compat=recaptcha"></script></head><body><noscript><strong>Please enable JavaScript to continue.</strong></noscript><div id=app></div><script src=/nas/static/js/chunk-vendors.3ea4fef6.js></script><script src=/nas/static/js/index.d325c423.js></script></body></html>

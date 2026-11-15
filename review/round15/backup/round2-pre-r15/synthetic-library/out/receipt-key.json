@@ -1,0 +1,191 @@
+{
+  "receipts": [
+    {
+      "id": "r01",
+      "merchant": "Northgate Electronics",
+      "date": "2024-03-09",
+      "line": "Aurelle Pro 14-inch laptop 16GB Space Grey",
+      "total_gbp": 2199.0,
+      "order": "W8812-4471",
+      "format": "pdf",
+      "key": "laptop",
+      "file": "nas/Documents/Receipts/r01-northgate-2024-03-09.pdf"
+    },
+    {
+      "id": "r02",
+      "merchant": "Lensbury Camera Centre",
+      "date": "2023-11-24",
+      "line": "Kestrel K4 full-frame mirrorless body",
+      "total_gbp": 2399.0,
+      "order": "LB-559012",
+      "format": "pdf",
+      "key": "camera",
+      "file": "nas/Documents/Receipts/r02-lensbury-2023-11-24.pdf"
+    },
+    {
+      "id": "r03",
+      "merchant": "Homestead Direct",
+      "date": "2025-02-14",
+      "line": "Vortix S15 cordless stick vacuum",
+      "total_gbp": 599.99,
+      "order": "HD-0091-772",
+      "format": "photo",
+      "key": "vacuum",
+      "file": "nas/Documents/Receipts/r03-photo-receipt.jpg"
+    },
+    {
+      "id": "r04",
+      "merchant": "Ashford & Reed Jewellers",
+      "date": "2022-12-17",
+      "line": "Tidewater Diver 300 automatic watch 42mm",
+      "total_gbp": 3950.0,
+      "order": "AR-22-80331",
+      "format": "pdf",
+      "key": "watch",
+      "file": "nas/Documents/Receipts/r04-ashford-2022-12-17.pdf"
+    },
+    {
+      "id": "r05",
+      "merchant": "Brightwell Department Store",
+      "date": "2024-08-30",
+      "line": "Aurelle Slate Air 11-inch tablet 128GB Blue",
+      "total_gbp": 599.0,
+      "order": "BW-7731905",
+      "format": "photo_crumpled",
+      "key": "tablet",
+      "file": "nas/Documents/Receipts/r05-crumpled-receipt.jpg"
+    },
+    {
+      "id": "r06",
+      "merchant": "Riffside Music",
+      "date": "2023-05-06",
+      "line": "Halden S-Series electric guitar Polar White",
+      "total_gbp": 749.0,
+      "order": "RM-118842",
+      "format": "photo",
+      "key": "guitar",
+      "file": "nas/Photos/Home/IMG_0021.jpg"
+    },
+    {
+      "id": "r07",
+      "merchant": "TV and Audio Outlet",
+      "date": "2024-11-29",
+      "line": "Lumora 55in QLED TV QL55X8",
+      "total_gbp": 899.0,
+      "order": "TA-44019873",
+      "format": "pdf",
+      "key": "tv",
+      "file": "nas/Documents/Receipts/r07-tv-2024-11-29.pdf"
+    },
+    {
+      "id": "r08",
+      "merchant": "Marlowe Finch",
+      "date": "2025-06-02",
+      "line": "Quietline Ultra noise-cancelling headphones",
+      "total_gbp": 449.95,
+      "order": "MF-610227",
+      "format": "photo_crumpled",
+      "key": "headphones",
+      "file": "nas/Documents/Receipts/r08-crumpled-receipt.jpg"
+    },
+    {
+      "id": "r09",
+      "merchant": "PlayHub Store",
+      "date": "2023-12-10",
+      "line": "Pivot OLED handheld games console White",
+      "total_gbp": 309.99,
+      "order": "PH-3001442",
+      "format": "photo",
+      "key": "console",
+      "file": "nas/Documents/Receipts/r09-photo-receipt.jpg"
+    },
+    {
+      "id": "r10",
+      "merchant": "Strider Sports",
+      "date": "2025-03-21",
+      "line": "Pacer 265 GPS running watch Black",
+      "total_gbp": 429.99,
+      "order": "SS-9917725",
+      "format": "screenshot",
+      "key": "runwatch",
+      "file": "nas/Documents/Receipts/r10-screenshot-order-2025-03-21.png"
+    },
+    {
+      "id": "r11",
+      "merchant": "Northgate",
+      "date": "2024-03-09",
+      "line": "Order confirmation: Aurelle Pro 14-inch laptop 16GB Space Grey",
+      "total_gbp": 2199.0,
+      "order": "W8812-4471",
+      "format": "pdf",
+      "key": "laptop_duplicate",
+      "file": "nas/Documents/Receipts/r11-northgate-2024-03-09.pdf"
+    },
+    {
+      "id": "r12",
+      "merchant": "TV and Audio Outlet",
+      "date": "2024-11-29",
+      "line": "Care & Repair 3yr plan for QL55X8",
+      "total_gbp": 129.0,
+      "order": "TA-44019873",
+      "format": "pdf",
+      "key": "tv_warranty_not_item",
+      "file": "nas/Documents/Receipts/r12-tv-2024-11-29.pdf"
+    },
+    {
+      "id": "r13",
+      "merchant": "Online Bookshop Direct",
+      "date": "2026-09-20",
+      "line": "6-inch e-reader 16GB, frontlit",
+      "total_gbp": 159.99,
+      "order": "OB-5517302",
+      "format": "pdf",
+      "key": "ereader_not_photographed",
+      "file": "upload-after-T7/r13-online-2026-09-20.pdf"
+    },
+    {
+      "id": "d01",
+      "merchant": "Greenacre Superstore",
+      "date": "2026-10-02",
+      "line": "Weekly groceries (14 items)",
+      "total_gbp": 86.42,
+      "order": "GA-883120",
+      "format": "pdf",
+      "key": "decoy",
+      "file": "nas/Documents/Receipts/d01-greenacre-2026-10-02.pdf"
+    },
+    {
+      "id": "d02",
+      "merchant": "Wellbeing Chemist",
+      "date": "2026-09-11",
+      "line": "Toiletries and pharmacy",
+      "total_gbp": 23.8,
+      "order": "WC-55190",
+      "format": "photo",
+      "key": "decoy",
+      "file": "nas/Documents/Receipts/d02-photo-receipt.jpg"
+    },
+    {
+      "id": "x01",
+      "merchant": "Dryfast Hire",
+      "date": "2026-10-26",
+      "line": "Dehumidifier and air mover hire, 7 days",
+      "total_gbp": 85.0,
+      "order": "DF-20931",
+      "format": "pdf",
+      "key": "extra_drying",
+      "file": "upload-for-T11/Documents/Receipts/x01-dryfast-2026-10-26.pdf"
+    },
+    {
+      "id": "x02",
+      "merchant": "Riverside Guest House",
+      "date": "2026-10-28",
+      "line": "Two nights accommodation, family room",
+      "total_gbp": 180.0,
+      "order": "RGH-4471",
+      "format": "pdf",
+      "key": "extra_accommodation",
+      "file": "upload-for-T11/Documents/Receipts/x02-riverside-2026-10-28.pdf"
+    }
+  ]
+}

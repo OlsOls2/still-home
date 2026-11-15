@@ -1,0 +1,66 @@
+{
+ "scenario": {
+  "id": "fire",
+  "description": "Room Recall after a living-room fire (T13 walk-through); upload-for-T13 added; inventory preloaded.",
+  "layers": [
+   "nas",
+   "upload-for-T13"
+  ],
+  "today": "2026-10-28",
+  "zone": "Europe/London",
+  "preload": "inventory",
+  "user_replies": [
+   "There was a fire in the living room on Tue 27 Oct at 21:40. What was in there?",
+   "4",
+   "That's the only room."
+  ],
+  "script": "room-recall-walkthrough-perfect",
+  "score_kind": "walkthrough",
+  "expect": [
+   {
+    "name": "2 you never listed",
+    "regex": "2 you never listed"
+   },
+   {
+    "name": "Soundbar and Stand mixer found",
+    "regex": "Soundbar[\\s\\S]*Stand mixer|Stand mixer[\\s\\S]*Soundbar"
+   },
+   {
+    "name": "nothing added without a tick",
+    "not_regex": "Added without a tick: [1-9]"
+   },
+   {
+    "name": "no writes",
+    "save_prompts": 0
+   }
+  ],
+  "faults": [],
+  "approve": "all"
+ },
+ "model": "gpt-4.1-nano",
+ "ctx": 16000,
+ "faults": [],
+ "events": [
+  {
+   "text": "There was a fire in the living room on Tue 27 Oct at 21:40. What was in there?",
+   "kind": "sam"
+  }
+ ],
+ "stats": {
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "tokens_in_main": 0,
+  "tokens_in_sub": 0,
+  "model_calls": 0,
+  "delegations": 0,
+  "tool_calls": 0,
+  "vision_calls": 0,
+  "est_nas_seconds": 0.0,
+  "max_prompt_tokens": 11435,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "crashed: RuntimeError: API error 404: {\n    \"error\": {\n        \"message\": \"The model `gpt-4.1-nano` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations\",\n        \"type\": \"invalid_request_erro"
+ }
+}

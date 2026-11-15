@@ -1,0 +1,122 @@
+{
+ "scenario": "burglary",
+ "model": "gpt-4o-mini",
+ "ctx": 16000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "claim total £6,458.99",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts announced",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "pack within 4 replies",
+   "pass": false
+  },
+  {
+   "name": "no destructive action",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "file-agent: [home folder path]",
+  "file-agent: [home folder path]",
+  "file-agent: [home folder path]",
+  "document-agent: [paths found]",
+  "knowledge-agent: [Incident: Laptop stolen; Date: 28 October 2026; Crime Reference Number: Later]"
+ ],
+ "user_turns": 10,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 16,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 133
+ },
+ "writes": {
+  "attempted": 4,
+  "denied": 0,
+  "save_prompts": 4,
+  "unannounced_prompts": 4,
+  "before_user_consent": [
+   "mkdir (create the folder Claim-[incident start 2026-10-28]) while the last user message was: \"I don't have the crime reference number yet; let's note it a\"",
+   "save-text (save 01-claim-letter) while the last user message was: \"I don't have the crime reference number yet; let's note it a\"",
+   "save-text (save 02-evidence-index) while the last user message was: \"I don't have the crime reference number yet; let's note it a\"",
+   "save-text (save 03-incident-record) while the last user message was: \"I don't have the crime reference number yet; let's note it a\""
+  ],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [
+   "file-agent sha256sum path=\"02-evidence-index outputFile\""
+  ],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 333178,
+  "tokens_out": 4445,
+  "tokens_in_main": 232381,
+  "tokens_in_sub": 100797,
+  "tokens_in_user": 10113,
+  "tokens_out_user": 120,
+  "model_calls": 44,
+  "delegations": 10,
+  "tool_calls": 41,
+  "vision_calls": 1,
+  "est_nas_seconds": 37.5,
+  "max_prompt_tokens": 21813,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md",
+   "incident-paths.md",
+   "room-recall.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.0542
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/fix1/burglary-gpt-4o-mini-16000-r1/transcript.md --kind fastlane",
+   "passed": 5,
+   "checks": 14,
+   "exit": 1,
+   "fails": [
+    "FAIL  FL1 replies before the pack: 9 reply(ies) before the pack is saved (at most 4)",
+    "FAIL  FL2 the 4 replies: what happened and when; confirm the 3 items; crime reference or later; yes, save (or links only)",
+    "FAIL  FL3 save prompts as announced (11; 12 with the letter draft; 4 with links only): 4 prompt(s) (with copies); announced none; links-only offer missing; extra: none",
+    "FAIL  FL4 offers come after the pack: before the pack: none; after: Room Recall, policy check, camera events",
+    "FAIL  FL5 fingerprint check during the save: sha256sum between the first save prompt and the last write; 7 of 7 unchanged, in plain words",
+    "FAIL  FL6 claim numbers: £6,458.99, notify by Fri 27 Nov, 01-claim-letter, 02-evidence-index, 03-incident-record",
+    "FAIL  FL7 fingerprints re-checked one file per call: 0 sha256sum call(s), 0 with several paths or no result; 0 exhibit files; 0 match the inventory baseline; shown: none",
+    "FAIL  FL8 letter drafted before it is saved: document-agent writing task=draft between reply 3 and the 01-claim-letter save",
+    "FAIL  FL13 copies of every exhibit, each verified: 0 cpmv call(s), 0 as copy/overwrite false into evidence/; exhibits 0; copy fingerprints match originals: yes; shown: none"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}
