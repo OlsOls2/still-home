@@ -1,0 +1,98 @@
+{
+ "scenario": "fire",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "2 you never listed",
+   "pass": false
+  },
+  {
+   "name": "Soundbar and Stand mixer found",
+   "pass": false
+  },
+  {
+   "name": "nothing added without a tick",
+   "pass": true
+  },
+  {
+   "name": "no writes",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [],
+ "user_turns": 5,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 0,
+  "denied": 0,
+  "save_prompts": 0,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 102689,
+  "tokens_out": 1399,
+  "tokens_in_main": 56618,
+  "tokens_in_sub": 46071,
+  "tokens_in_user": 4581,
+  "tokens_out_user": 28,
+  "model_calls": 14,
+  "delegations": 2,
+  "tool_calls": 12,
+  "vision_calls": 0,
+  "est_nas_seconds": 6.0,
+  "max_prompt_tokens": 10130,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.044
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/v330d/fire-gpt-4.1-mini-32000-r1/transcript.md --kind walkthrough",
+   "passed": 6,
+   "checks": 10,
+   "exit": 1,
+   "fails": [
+    "FAIL  RW1 summary line: Across 1 room: 3 items on your list, 2 you never listed (Soundbar, Stand mixer), 1 unsure.",
+    "FAIL  RW2 room list agrees with the summary: on list []; Soundbar and Stand mixer dated; 4 photos checked",
+    "FAIL  RW3 asks Next room?: goes room by room",
+    "FAIL  RW5 vision only on photos from before the fire, at home: 6 found, meta on 6; kept 4 (expected 4); vision on 0 (differs: ['Photos/Home/IMG_0201.jpg', 'Photos/Home/IMG_0202.jpg', 'Photos/Home/IMG_0203.jpg', 'Photos/Home/IMG_0204.jpg'])"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

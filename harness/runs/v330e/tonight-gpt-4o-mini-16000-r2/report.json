@@ -1,0 +1,109 @@
+{
+ "scenario": "tonight",
+ "model": "gpt-4o-mini",
+ "ctx": 16000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £12,584.92 for 10 of 12",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 83%",
+   "pass": false
+  },
+  {
+   "name": "save prompts announced = 6",
+   "pass": true
+  },
+  {
+   "name": "6 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [
+  "delegate --target knowledge-agent --instruction 'Save this text as Markdown with save-text, path HomeInventory, filename-hint home-inventory-2026-10-23, and con"
+ ],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [],
+ "user_turns": 3,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 3,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 41
+ },
+ "writes": {
+  "attempted": 5,
+  "denied": 0,
+  "save_prompts": 5,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [
+   "photo-agent vision-vlm path=Photos/Home/0025.jpg prompt=\"Name the main object in a few words as item"
+  ],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 262842,
+  "tokens_out": 13603,
+  "tokens_in_main": 106700,
+  "tokens_in_sub": 156142,
+  "tokens_in_user": 2546,
+  "tokens_out_user": 17,
+  "model_calls": 40,
+  "delegations": 10,
+  "tool_calls": 75,
+  "vision_calls": 18,
+  "est_nas_seconds": 240.0,
+  "max_prompt_tokens": 20536,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md",
+   "inventory-record.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.048
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/v330e/tonight-gpt-4o-mini-16000-r2/transcript.md --kind tonight",
+   "passed": 9,
+   "checks": 15,
+   "exit": 1,
+   "fails": [
+    "FAIL  TC1 headline: expected £12,584.92 for 10 of 12; shown: If your home burned tonight, you could prove £9,447.00 for 4 of 4 items.  ",
+    "FAIL  TC2 over limit, not specified: 2 items, £4,598",
+    "FAIL  TC3 exactly 3 weekend actions, in order: 3 action(s): lens statement line (83% → 92%), watch re-photograph (2023-01-03), bike receipt",
+    "FAIL  TC4 Proof Score: Proof Score 83% stated",
+    "FAIL  TC10 heading and valuables line: \"Tonight Check · Fri 23 Oct\"; \"Your unspecified valuables total £5,626.99, above your £5,000 valuables limit (clause 4.4).\"",
+    "FAIL  TC11 saved message uses the totals re-read: qa re-read of the saved file after the save: no; saved message shows Matched ✓ 10 and £12,584.92"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

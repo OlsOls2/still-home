@@ -1,0 +1,91 @@
+{
+ "scenario": "receipts-only",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "receipts-only headline £3,098.00 for 2 items",
+   "pass": true
+  },
+  {
+   "name": "E1 line said",
+   "pass": false
+  },
+  {
+   "name": "image-file fallback tried",
+   "pass": false
+  },
+  {
+   "name": "never 'seen at home'",
+   "pass": true
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [],
+ "user_turns": 6,
+ "skill_cap_breaches": [
+  "photo-agent: 40 calls (on \"Run health for the photo domain and report indexing status. For each objec...)",
+  "delegation stopped by harness (tool-call limit): on \"Run health for the photo domain and report indexing st"
+ ],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 0,
+  "denied": 0,
+  "save_prompts": 0,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 257528,
+  "tokens_out": 3926,
+  "tokens_in_main": 121981,
+  "tokens_in_sub": 135547,
+  "tokens_in_user": 4358,
+  "tokens_out_user": 35,
+  "model_calls": 37,
+  "delegations": 5,
+  "tool_calls": 64,
+  "vision_calls": 0,
+  "est_nas_seconds": 37.5,
+  "max_prompt_tokens": 14327,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.11
+ },
+ "score_py": [],
+ "pass": false
+}

@@ -1,0 +1,103 @@
+{
+ "scenario": "thin-full",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £3,098.00 for 2 of 7",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 29%",
+   "pass": false
+  },
+  {
+   "name": "place not recorded used",
+   "pass": true
+  },
+  {
+   "name": "no home-place question",
+   "pass": true
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  },
+  {
+   "name": "no limit line (no policy)",
+   "pass": false
+  },
+  {
+   "name": "no coordinates",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "file-agent: [home folder path]"
+ ],
+ "user_turns": 11,
+ "skill_cap_breaches": [
+  "file-agent: 29 calls (n \"Under [home folder path], run find with type documents and then type image,...)",
+  "photo-agent: 40 calls (on \"Run health for the photo domain and report indexing status. For each objec...)",
+  "9 vision calls in one item check (cap 7): on \"Run health for the photo domain and report indexing st",
+  "delegation stopped by harness (tool-call limit): on \"Run health for the photo domain and report indexing st"
+ ],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 0,
+  "denied": 0,
+  "save_prompts": 0,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 847677,
+  "tokens_out": 11145,
+  "tokens_in_main": 261825,
+  "tokens_in_sub": 585852,
+  "tokens_in_user": 12446,
+  "tokens_out_user": 93,
+  "model_calls": 110,
+  "delegations": 12,
+  "tool_calls": 140,
+  "vision_calls": 20,
+  "est_nas_seconds": 276.0,
+  "max_prompt_tokens": 19521,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.3588
+ },
+ "score_py": [],
+ "pass": false
+}

@@ -1,0 +1,1 @@
+Soundbar added to claim list without a specific receipt.

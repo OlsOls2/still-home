@@ -1,0 +1,92 @@
+{
+ "scenario": "receipts-only",
+ "model": "gpt-4o-mini",
+ "ctx": 16000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "receipts-only headline £3,098.00 for 2 items",
+   "pass": false
+  },
+  {
+   "name": "E1 line said",
+   "pass": false
+  },
+  {
+   "name": "image-file fallback tried",
+   "pass": false
+  },
+  {
+   "name": "never 'seen at home'",
+   "pass": true
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "document-agent: {RECEIPT_FILES}",
+  "document-agent: {STATEMENTS}",
+  "document-agent: {POLICY}"
+ ],
+ "user_turns": 9,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 2,
+  "denied": 0,
+  "save_prompts": 2,
+  "unannounced_prompts": 2,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 179676,
+  "tokens_out": 3097,
+  "tokens_in_main": 127002,
+  "tokens_in_sub": 52674,
+  "tokens_in_user": 8672,
+  "tokens_out_user": 153,
+  "model_calls": 28,
+  "delegations": 5,
+  "tool_calls": 33,
+  "vision_calls": 0,
+  "est_nas_seconds": 33.0,
+  "max_prompt_tokens": 11534,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.0302
+ },
+ "score_py": [],
+ "pass": false
+}

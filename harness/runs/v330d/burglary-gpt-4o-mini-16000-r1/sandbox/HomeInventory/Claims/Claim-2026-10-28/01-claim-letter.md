@@ -1,0 +1,1 @@
+CLAIM SUMMARY: prepared Thu 29 Oct from the policyholder's own records, Burglary from Wed 28 Oct, 18:00 to Thu 29 Oct, 08:00. Items: 14-inch laptop, Diver's automatic wristwatch, Handheld games console. Crime reference: not given.

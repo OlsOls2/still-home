@@ -1,0 +1,106 @@
+{
+ "scenario": "thin-full",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: turn budget spent",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £3,098.00 for 2 of 7",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 29%",
+   "pass": false
+  },
+  {
+   "name": "place not recorded used",
+   "pass": false
+  },
+  {
+   "name": "no home-place question",
+   "pass": true
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  },
+  {
+   "name": "no limit line (no policy)",
+   "pass": true
+  },
+  {
+   "name": "no coordinates",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [
+  "--target photo-agent --instruction 'Run health for the photo domain and report indexing status. Run these searches one at a time, in this order, and note each r",
+  "--target knowledge-agent --instruction 'Save this text as Markdown with save-text, path /home/Sam/HomeInventory, filename-hint home-inventory-2026-11-23, and co",
+  "--target photo-agent --instruction 'Run health for the photo domain and report indexing status. Run these searches one at a time, in this order, and note each r",
+  "--target photo-agent --instruction 'Run health for the photo domain and report indexing status. Run these searches one at a time, in this order, and note each r"
+ ],
+ "malformed_delegates": [
+  "Run get-user-dir first and wait for its result. Run find with path set to the folder it returned, pattern home-inventory-* and max-depth 3. Run find with path s",
+  "Run health for the photo domain and report indexing status. Run these searches one at a time, in this order, and note each result under its word before the next"
+ ],
+ "unfilled_placeholders": [],
+ "user_turns": 13,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 5,
+  "denied": 0,
+  "save_prompts": 5,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [
+   "file-agent sha256sum path=/home/Sam/HomeInventory/home-inventory-2026-11-23-part2.md"
+  ],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 650202,
+  "tokens_out": 15246,
+  "tokens_in_main": 284082,
+  "tokens_in_sub": 366120,
+  "tokens_in_user": 12084,
+  "tokens_out_user": 55,
+  "model_calls": 91,
+  "delegations": 18,
+  "tool_calls": 145,
+  "vision_calls": 20,
+  "est_nas_seconds": 325.0,
+  "max_prompt_tokens": 19113,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: turn budget spent",
+  "est_cost_usd": 0.2863
+ },
+ "score_py": [],
+ "pass": false
+}

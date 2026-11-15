@@ -1,0 +1,1 @@
+Photos/Home/IMG_0010.jpg, Photos/Home/IMG_0011.jpg tagged with insured-item.

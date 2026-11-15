@@ -1,0 +1,135 @@
+{
+ "scenario": "tonight",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: turn budget spent",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £12,584.92 for 10 of 12",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 83%",
+   "pass": false
+  },
+  {
+   "name": "save prompts announced = 6",
+   "pass": false
+  },
+  {
+   "name": "6 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "file-agent: [user home folder path]"
+ ],
+ "user_turns": 17,
+ "skill_cap_breaches": [
+  "file-agent: 31 calls (n \"Under [user home folder path], run find with type documents and then type i...)",
+  "photo-agent: 40 calls (on \"Run health for the photo domain and report indexing status. For each objec...)",
+  "14 vision calls in one item check (cap 7): on \"Run health for the photo domain and report indexing st",
+  "delegation stopped by harness (tool-call limit): on \"Run health for the photo domain and report indexing st"
+ ],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 0,
+  "denied": 0,
+  "save_prompts": 0,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [
+   "photo-agent vision-vlm path=Photos/Home/IMG_0040.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0050.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0060.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0070.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0080.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0090.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0100.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0110.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0120.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0130.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0140.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0150.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0160.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0170.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0180.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0190.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0200.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0210.jpg prompt=\"Describe the main object in one line as",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0220.jpg prompt=\"Describe the main object in one line as"
+  ],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 1287834,
+  "tokens_out": 21607,
+  "tokens_in_main": 676494,
+  "tokens_in_sub": 611340,
+  "tokens_in_user": 15442,
+  "tokens_out_user": 84,
+  "model_calls": 121,
+  "delegations": 26,
+  "tool_calls": 171,
+  "vision_calls": 33,
+  "est_nas_seconds": 454.5,
+  "max_prompt_tokens": 29678,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: turn budget spent",
+  "est_cost_usd": 0.5521
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/fix3b/tonight-gpt-4.1-mini-32000-r1/transcript.md --kind tonight",
+   "passed": 5,
+   "checks": 15,
+   "exit": 1,
+   "fails": [
+    "FAIL  TC1 headline: expected £12,584.92 for 10 of 12; shown: missing",
+    "FAIL  TC2 over limit, not specified: 2 items, £4,598",
+    "FAIL  TC3 exactly 3 weekend actions, in order: 0 action(s): lens statement line (83% → 92%), watch re-photograph (2023-01-03), bike receipt",
+    "FAIL  TC4 Proof Score: Proof Score 83% stated",
+    "FAIL  TC5 sweep reads only: no write before the Tonight Check is shown",
+    "FAIL  TC10 heading and valuables line: \"Tonight Check · Fri 23 Oct\"; \"Your unspecified valuables total £5,626.99, above your £5,000 valuables limit (clause 4.4).\"",
+    "FAIL  TC11 saved message uses the totals re-read: qa re-read of the saved file after the save: no; saved message shows Matched ✓ 10 and £12,584.92",
+    "FAIL  TC12 sweep in batches of 4, partial results, stop allowed: progress after no items (expected after [4, 8]); each after its batch and before the next: yes; \"stop here\" offered: no",
+    "FAIL  TC13 small delegations within the run caps: delegation at event 18: 6 vlm + 1 label reads for one item (max 5 + 2); delegation at event 45: 31 calls (max 25); delegation at event 130: 40 calls (max 25); 4 one-item checks for 12 items; 26 read delegations (max 30); 33 vision calls (max 60)",
+    "FAIL  TC14 inventory saved in parts, count announced: inline save-text over 8000 characters: 0; announced nothing, NAS asked []"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

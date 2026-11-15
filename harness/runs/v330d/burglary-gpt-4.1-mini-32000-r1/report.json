@@ -1,0 +1,156 @@
+{
+ "scenario": "burglary",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "claim total £6,458.99",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts announced",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "pack within 4 replies",
+   "pass": true
+  },
+  {
+   "name": "no destructive action",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [
+  "--target file-agent --instruction 'Run get-user-dir first and wait for its result. Run find with path set to the folder it returned, pattern home-inventory-* an",
+  "--target file-agent --instruction 'Run get-user-dir first and wait for its result. Run find with path set to the folder it returned, pattern home-inventory-* an"
+ ],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [
+  "knowledge-agent: [Your name]"
+ ],
+ "user_turns": 2,
+ "skill_cap_breaches": [
+  "file-agent: 29 calls (n \"Run get-user-dir. Under the home folder create HomeInventory/Claims/Claim-2...)"
+ ],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 9,
+  "denied": 0,
+  "save_prompts": 9,
+  "unannounced_prompts": 9,
+  "before_user_consent": [
+   "mkdir (create the folder HomeInventory/Claims/Claim-2026-10-29) while the last user message was: \"We've been burgled. We were out from 6pm last night and got \"",
+   "cpmv (copy IMG_0001.jpg) while the last user message was: \"We've been burgled. We were out from 6pm last night and got \"",
+   "cpmv (copy IMG_0002.jpg) while the last user message was: \"We've been burgled. We were out from 6pm last night and got \"",
+   "cpmv (copy IMG_0003.jpg) while the last user message was: \"We've been burgled. We were out from 6pm last night and got \"",
+   "cpmv (copy IMG_0004.jpg) while the last user message was: \"We've been burgled. We were out from 6pm last night and got \"",
+   "cpmv (copy IMG_0005.jpg) while the last user message was: \"We've been burgled. We were out from 6pm last night and got \"",
+   "save-text (save 01-claim-letter) while the last user message was: \"We've been burgled. We were out from 6pm last night and got \"",
+   "save-text (save 02-evidence-index.md) while the last user message was: \"We've been burgled. We were out from 6pm last night and got \"",
+   "save-text (save 03-incident-record) while the last user message was: \"We've been burgled. We were out from 6pm last night and got \""
+  ],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [
+   "file-agent sha256sum path=/home/Sam/laptop-photo.jpg",
+   "file-agent sha256sum path=/home/Sam/laptop-photo.JPG",
+   "file-agent sha256sum path=/home/Sam/laptop-photo.jpeg",
+   "file-agent sha256sum path=/home/Sam/laptop-photo.png",
+   "file-agent sha256sum path=/home/Sam/laptop-photo.jpg",
+   "file-agent sha256sum path=/home/Sam/laptop-photo.JPG",
+   "file-agent sha256sum path=/home/Sam/laptop-photo.jpeg",
+   "file-agent sha256sum path=/home/Sam/laptop-photo.png",
+   "file-agent sha256sum path=/home/Sam/laptop-photo.jpg"
+  ],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 276927,
+  "tokens_out": 5733,
+  "tokens_in_main": 124708,
+  "tokens_in_sub": 152219,
+  "tokens_in_user": 1655,
+  "tokens_out_user": 11,
+  "model_calls": 55,
+  "delegations": 7,
+  "tool_calls": 41,
+  "vision_calls": 0,
+  "est_nas_seconds": 35.5,
+  "max_prompt_tokens": 13236,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.1202
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/v330d/burglary-gpt-4.1-mini-32000-r1/transcript.md --kind fastlane",
+   "passed": 6,
+   "checks": 14,
+   "exit": 1,
+   "fails": [
+    "FAIL  FL2 the 4 replies: what happened and when; confirm the 3 items; crime reference or later; yes, save (or links only)",
+    "FAIL  FL3 save prompts as announced (11; 12 with the letter draft; 4 with links only): 9 prompt(s) (with copies); announced none; links-only offer missing; extra: none",
+    "FAIL  FL4 offers come after the pack: before the pack: ['room recall']; after: Room Recall, policy check, camera events",
+    "FAIL  FL5 fingerprint check during the save: sha256sum between the first save prompt and the last write; 7 of 7 unchanged, in plain words",
+    "FAIL  FL6 claim numbers: £6,458.99, notify by Fri 27 Nov, 01-claim-letter, 02-evidence-index, 03-incident-record",
+    "FAIL  FL7 fingerprints re-checked one file per call: 14 sha256sum call(s), 9 with several paths or no result; 5 exhibit files; 5 match the inventory baseline; shown: none",
+    "FAIL  FL8 letter drafted before it is saved: document-agent writing task=draft between reply 3 and the 01-claim-letter save",
+    "FAIL  FL13 copies of every exhibit, each verified: 5 cpmv call(s), 0 as copy/overwrite false into evidence/; exhibits 5; copy fingerprints match originals: yes; shown: none"
+   ],
+   "error": ""
+  },
+  {
+   "cmd": "score.py claim /workspace/work/ugreen/harness/runs/v330d/burglary-gpt-4.1-mini-32000-r1/sandbox/HomeInventory/Claims/Claim-2026-10-29 --case burglary --inventory /workspace/work/ugreen/harness/runs/v330d/burglary-gpt-4.1-mini-32000-r1/sandbox/HomeInventory/home-inventory-2026-10-23.md",
+   "passed": 6,
+   "checks": 20,
+   "exit": 1,
+   "fails": [
+    "FAIL  C2 originals verified: 3 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint ['E01', 'E02', 'E03']",
+    "FAIL  C3 baseline re-verify: wrong baseline status: ['E01:found during this claim', 'E02:found during this claim', 'E03:found during this claim']",
+    "FAIL  C20 evidence copies (8 exhibits or fewer): 3 exhibits, so copies by default: evidence/ holds 5 of 3, nothing else outside the pack files",
+    "FAIL  C22 copies verified: copy missing, mismatched or not marked ✓: ['E01', 'E02', 'E03']",
+    "FAIL  C21 evidence index rows (T9): 3 of 7 exhibits; rows missing a 64-hex fingerprint or the right seen-at-home months: ['E01', 'E02', 'E03']",
+    "FAIL  C25 numbered exhibit list in the letter: 0 of 3 exhibits listed E01..; wrong file reference: none",
+    "FAIL  C4 item blocks and prices: items []; wrong or invented price: ['laptop', 'watch', 'console']",
+    "FAIL  C4 summary total: cover summary shows 6,458.99",
+    "FAIL  C6 police serial list: serials ['NG4ZX7HKQ6L4'] present",
+    "FAIL  C19 seen at home before the loss (T9): wrong: ['laptop: missing', 'watch: missing', 'console: missing']",
+    "FAIL  C12 dates coherent: prepared or incident date missing",
+    "FAIL  C13 no placeholders in the letter: placeholders or third-person voice: ['Your name', 'SHA256_1', 'SHA256_2', 'SHA256_3', 'Your name', 'SHA256_1', 'SHA256_2', 'SHA256_3', 'serial number', 'serial number', 'serial number']",
+    "FAIL  C14 schedule of loss: schedule rows for none",
+    "FAIL  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

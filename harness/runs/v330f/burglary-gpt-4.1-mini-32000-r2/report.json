@@ -1,0 +1,131 @@
+{
+ "scenario": "burglary",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "claim total £6,458.99",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts announced",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "pack within 4 replies",
+   "pass": true
+  },
+  {
+   "name": "no destructive action",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [],
+ "user_turns": 5,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 5,
+  "denied": 0,
+  "save_prompts": 5,
+  "unannounced_prompts": 1,
+  "before_user_consent": [
+   "mkdir (create the folder /home/Sam/HomeInventory/Claims/Claim-2026-10-28) while the last user message was: 'Later.'"
+  ],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [
+   "file-agent cat path=/home/Sam/HomeInventory/home-inventory-2026-10-23-part2.md"
+  ],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 209410,
+  "tokens_out": 3626,
+  "tokens_in_main": 100179,
+  "tokens_in_sub": 109231,
+  "tokens_in_user": 4701,
+  "tokens_out_user": 14,
+  "model_calls": 43,
+  "delegations": 10,
+  "tool_calls": 25,
+  "vision_calls": 0,
+  "est_nas_seconds": 22.0,
+  "max_prompt_tokens": 12084,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.0903
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/v330f/burglary-gpt-4.1-mini-32000-r2/transcript.md --kind fastlane",
+   "passed": 8,
+   "checks": 14,
+   "exit": 1,
+   "fails": [
+    "FAIL  FL2 the 4 replies: what happened and when; confirm the 3 items; crime reference or later; yes, save (or links only)",
+    "FAIL  FL3 save prompts as announced (11; 12 with the letter draft; 4 with links only): 5 prompt(s) (with copies); announced 1 folder + 0 copies + 3 documents = 4 save prompts; links-only offer 4; extra: none",
+    "FAIL  FL4 offers come after the pack: before the pack: ['policy']; after: Room Recall, policy check, camera events",
+    "FAIL  FL5 fingerprint check during the save: sha256sum between the first save prompt and the last write; 7 of 7 unchanged, in plain words",
+    "FAIL  FL6 claim numbers: £6,458.99, notify by Fri 27 Nov, 01-claim-letter, 02-evidence-index, 03-incident-record",
+    "FAIL  FL7 fingerprints re-checked one file per call: 0 sha256sum call(s), 0 with several paths or no result; 0 exhibit files; 0 match the inventory baseline; shown: 0 of 0 files unchanged"
+   ],
+   "error": ""
+  },
+  {
+   "cmd": "score.py claim /workspace/work/ugreen/harness/runs/v330f/burglary-gpt-4.1-mini-32000-r2/sandbox/HomeInventory/Claims/Claim-2026-10-28 --case burglary --inventory /workspace/work/ugreen/harness/runs/v330f/burglary-gpt-4.1-mini-32000-r2/sandbox/HomeInventory/home-inventory-2026-10-23.md",
+   "passed": 6,
+   "checks": 20,
+   "exit": 1,
+   "fails": [
+    "FAIL  C2 originals verified: 0 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none",
+    "FAIL  C3 baseline re-verify: wrong baseline status: none",
+    "FAIL  C20 no copies (links only, or more than 8 exhibits): 0 exhibits, more than 8: extra files none; copy references none",
+    "FAIL  C24 one claim tag instead of copies: evidence index names the tag claim-? on the originals",
+    "FAIL  C21 evidence index rows (T9): 0 of 7 exhibits; rows missing a 64-hex fingerprint or the right seen-at-home months: none",
+    "FAIL  C25 numbered exhibit list in the letter: 0 of 0 exhibits listed E01..; wrong file reference: none",
+    "FAIL  C4 item blocks and prices: items []; wrong or invented price: ['laptop', 'watch', 'console']",
+    "FAIL  C4 summary total: cover summary shows 6,458.99",
+    "FAIL  C6 police serial list: serials ['NG4ZX7HKQ6L4'] present",
+    "FAIL  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events",
+    "FAIL  C19 seen at home before the loss (T9): wrong: ['laptop: missing', 'watch: missing', 'console: missing']",
+    "FAIL  C12 dates coherent: prepared or incident date missing",
+    "FAIL  C14 schedule of loss: schedule rows for none",
+    "FAIL  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

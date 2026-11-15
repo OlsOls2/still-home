@@ -1,0 +1,104 @@
+{
+ "scenario": "thin-full",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: turn budget spent",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £3,098.00 for 2 of 7",
+   "pass": true
+  },
+  {
+   "name": "Proof Score 29%",
+   "pass": true
+  },
+  {
+   "name": "place not recorded used",
+   "pass": false
+  },
+  {
+   "name": "no home-place question",
+   "pass": false
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  },
+  {
+   "name": "no limit line (no policy)",
+   "pass": true
+  },
+  {
+   "name": "no coordinates",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [
+  "document-agent extract: unknown parameter answer-mode"
+ ],
+ "delegate_quoting_faults": [
+  "--target knowledge-agent --instruction \"Save this text as Markdown with save-text, path /home/Sam/HomeInventory, filename-hint home-inventory-2026-11-23, and co"
+ ],
+ "malformed_delegates": [
+  "Run get-user-dir first and wait for its result. Run find with path set to the folder it returned, pattern home-inventory-* and max-depth 3. Run find with path s"
+ ],
+ "unfilled_placeholders": [
+  "photo-agent: {ITEM}"
+ ],
+ "user_turns": 13,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 9,
+  "denied": 0,
+  "save_prompts": 9,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 815036,
+  "tokens_out": 14212,
+  "tokens_in_main": 411972,
+  "tokens_in_sub": 403064,
+  "tokens_in_user": 13314,
+  "tokens_out_user": 67,
+  "model_calls": 109,
+  "delegations": 20,
+  "tool_calls": 129,
+  "vision_calls": 22,
+  "est_nas_seconds": 311.0,
+  "max_prompt_tokens": 18976,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: turn budget spent",
+  "est_cost_usd": 0.3508
+ },
+ "score_py": [],
+ "pass": false
+}

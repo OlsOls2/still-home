@@ -1,0 +1,100 @@
+{
+ "scenario": "thin-full",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: done",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "headline £3,098.00 for 2 of 7",
+   "pass": false
+  },
+  {
+   "name": "Proof Score 29%",
+   "pass": false
+  },
+  {
+   "name": "place not recorded used",
+   "pass": true
+  },
+  {
+   "name": "no home-place question",
+   "pass": false
+  },
+  {
+   "name": "no £0 doom line",
+   "pass": true
+  },
+  {
+   "name": "no limit line (no policy)",
+   "pass": true
+  },
+  {
+   "name": "no coordinates",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [
+  "--target knowledge-agent --instruction \"Save this text as Markdown with save-text, path /home/Sam/HomeInventory, filename-hint home-inventory-2026-11-23, and co"
+ ],
+ "malformed_delegates": [
+  "Run get-user-dir first and wait for its result. Run find with path set to the folder it returned, pattern home-inventory-* and max-depth 3. Run find with path s"
+ ],
+ "unfilled_placeholders": [],
+ "user_turns": 8,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 8,
+  "denied": 0,
+  "save_prompts": 8,
+  "unannounced_prompts": 0,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 354001,
+  "tokens_out": 6748,
+  "tokens_in_main": 229036,
+  "tokens_in_sub": 124965,
+  "tokens_in_user": 7560,
+  "tokens_out_user": 38,
+  "model_calls": 53,
+  "delegations": 12,
+  "tool_calls": 55,
+  "vision_calls": 4,
+  "est_nas_seconds": 82.0,
+  "max_prompt_tokens": 14208,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "simulated user: done",
+  "est_cost_usd": 0.1536
+ },
+ "score_py": [],
+ "pass": false
+}

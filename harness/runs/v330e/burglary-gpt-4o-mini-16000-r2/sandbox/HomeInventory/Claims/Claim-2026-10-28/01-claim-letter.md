@@ -1,0 +1,1 @@
+[Draft text of the insurance claim letter based on the confirmed facts]

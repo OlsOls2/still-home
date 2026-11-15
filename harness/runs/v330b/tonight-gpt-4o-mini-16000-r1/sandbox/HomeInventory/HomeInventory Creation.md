@@ -1,0 +1,1 @@
+HomeInventory folder created under home directory.

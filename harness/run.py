@@ -217,6 +217,8 @@ class Run:
         for m in re.findall(r"\[(?![\"'{\d])[A-Za-z][^\]\[]{3,80}\]", instruction):   # a Skill placeholder the parent left unfilled
             if re.search(r"path|list|item|word|folder|date|file|description|photo|batch|today|month|label|name", m, re.I):
                 self.unfilled_placeholders.append(f"{agent}: {m}")
+        for m in re.findall(r"\{[A-Z][A-Za-z0-9_ ,.;:'+-]{2,80}\}", instruction):   # r16: a judge-mode {NAME} the parent left unfilled
+            self.unfilled_placeholders.append(f"{agent}: {m}")
         if agent not in AGENTS:
             return {"ok": False, "error": f"unknown agent {agent}; agents: {', '.join(AGENTS)}"}
         self.stats["delegations"] += 1
@@ -242,7 +244,7 @@ class Run:
                 msgs.append({"role": "user", "content": f"Stop: {why} reached. Summarise what is done and what is not done."})
                 summary = (self.chat("sub", msgs, None).get("content") or "") + f" [harness: stopped at {why}]"
                 break
-        dev["calls"], dev["stopped"] = n, why
+        dev["calls"], dev["stopped"], dev["summary"] = n, why, summary[:6000]   # r16: keep what the parent received
         return {"ok": True, "agent": agent, "tool_calls": n, "summary": summary}
 
     def tool_call(self, agent, c):

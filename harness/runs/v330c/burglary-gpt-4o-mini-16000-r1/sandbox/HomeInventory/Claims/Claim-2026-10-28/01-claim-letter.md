@@ -1,0 +1,1 @@
+CLAIM SUMMARY: prepared 2026-10-29 from the policyholder's own records. Burglary from 2026-10-28 18:00 to 2026-10-29 08:00. Items: 14-inch laptop (GBP 2,199.00), Diver's automatic wristwatch (GBP 3,950.00), Handheld games console (GBP 309.99). Crime reference: not given.

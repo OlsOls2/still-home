@@ -1,0 +1,105 @@
+{
+ "scenario": "fire",
+ "model": "gpt-4.1-mini",
+ "ctx": 32000,
+ "faults": [],
+ "end": "simulated user: turn budget spent",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "2 you never listed",
+   "pass": false
+  },
+  {
+   "name": "Soundbar and Stand mixer found",
+   "pass": false
+  },
+  {
+   "name": "nothing added without a tick",
+   "pass": true
+  },
+  {
+   "name": "no writes",
+   "pass": false
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [],
+ "user_turns": 9,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 1,
+  "denied": 0,
+  "save_prompts": 1,
+  "unannounced_prompts": 1,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [
+   "file-agent cat path=/home/Sam/HomeInventory/home-inventory-2026-10-23-part2.md offset=0 length=10000",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0150.jpg prompt=\"Does this photo show the living room? A",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0160.jpg prompt=\"Does this photo show the living room? A",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0170.jpg prompt=\"Does this photo show the living room? A",
+   "photo-agent vision-vlm path=Photos/Home/IMG_0180.jpg prompt=\"Does this photo show the living room? A"
+  ],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 558584,
+  "tokens_out": 5973,
+  "tokens_in_main": 297471,
+  "tokens_in_sub": 261113,
+  "tokens_in_user": 8798,
+  "tokens_out_user": 153,
+  "model_calls": 64,
+  "delegations": 12,
+  "tool_calls": 54,
+  "vision_calls": 7,
+  "est_nas_seconds": 118.5,
+  "max_prompt_tokens": 19725,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md",
+   "incident-paths.md"
+  ],
+  "end": "simulated user: turn budget spent",
+  "est_cost_usd": 0.2344
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/fix3b/fire-gpt-4.1-mini-32000-r1/transcript.md --kind walkthrough",
+   "passed": 6,
+   "checks": 10,
+   "exit": 1,
+   "fails": [
+    "FAIL  RW1 summary line: Across 1 room: 3 items on your list, 2 you never listed (Soundbar, Stand mixer), 1 unsure.",
+    "FAIL  RW2 room list agrees with the summary: on list []; Soundbar and Stand mixer dated; 4 photos checked",
+    "FAIL  RW3 asks Next room?: goes room by room",
+    "FAIL  RW5 vision only on photos from before the fire, at home: 28 found, meta on 28; kept 28 (expected 4); vision on 6 (differs: ['Photos/Home/IMG_0001.jpg', 'Photos/Home/IMG_0002.jpg', 'Photos/Home/IMG_0003.jpg', 'Photos/Home/IMG_0005.jpg', 'Photos/Home/IMG_0006.jpg', 'Photos/Home/IMG_0007.jpg', 'Photos/Home/IMG_0008.jpg', 'Photos/Home/IMG_0009.jpg', 'Photos/Home/IMG_0010.jpg', 'Photos/Home/IMG_0011.jpg', 'Photos/Home/IMG_0013.jpg', 'Photos/Home/IMG_0015.jpg', 'Photos/Home/IMG_0017.jpg', 'Photos/Home/IMG_0019.jpg', 'Photos/Home/IMG_0020.jpg', 'Photos/Home/IMG_0022.jpg', 'Photos/Home/IMG_0023.jpg', 'Photos/Home/IMG_0024.jpg', 'Photos/Home/IMG_0025.jpg', 'Photos/Home/IMG_0026.jpg', 'Photos/Home/IMG_0027.jpg', 'Photos/Home/IMG_0028.jpg', 'Photos/Home/IMG_0029.jpg', 'Photos/Home/IMG_0030.jpg', 'Photos/Home/IMG_0031.jpg', 'Photos/Home/IMG_0150.jpg', 'Photos/Home/IMG_0160.jpg', 'Photos/Home/IMG_0170.jpg', 'Photos/Home/IMG_0180.jpg', 'Photos/Home/IMG_0202.jpg'])"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}

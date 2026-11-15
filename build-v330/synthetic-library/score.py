@@ -887,7 +887,7 @@ def score_tonight(path):
     rep = Report(f"tonight check {Path(path).name}")
     raw = Path(path).read_text(); ev = parse_transcript(raw)
     tc = HL["tonight_check"]
-    msg = next((e["text"] for e in ev if e["kind"] == "skill" and e["text"].startswith("Tonight Check")), "")
+    msg = tonight_text(ev)        # r16 judge mode: the Tonight Check may follow the first proof in one message
     found = next((l for l in msg.splitlines() if "tonight, you could prove" in l), "missing")
     rep.check("TC1 headline", f"If your home burned tonight, you could prove {GBP(tc['provable_value_gbp'])} for {tc['items_with_both_proofs']} of {tc['items']} items." in msg,
               f"expected {GBP(tc['provable_value_gbp'])} for {tc['items_with_both_proofs']} of {tc['items']}; shown: {found}")
@@ -1231,6 +1231,7 @@ def score_rerun(path):
 
 
 # ---------------- Skill v3.2.0 (round 15): fast judge path ----------------
+V330 = {"max_reads_to_headline": 6}   # r16 judge mode: T1 find, T2 photo sweep, T3 describe + one-item check + documents (5; 6 with the image-file fallback)
 V320 = {"batch": 4, "max_calls_per_delegation": 25, "max_read_delegations": 30, "max_vision": 60,
         "max_first_proof_delegations": 6, "inline_max_chars": 8000, "max_fallback_vision": 10,
         # r15 must-fix 1: per item at most 7 vision calls: 4 same-object checks, 1 description and up to 2 label reads
@@ -1271,8 +1272,35 @@ def small_delegation_faults(segs):
     return f
 
 
+TC_LINE = re.compile(r"(?m)^Tonight Check\b")
+
+
 def tonight_msg_index(ev):
-    return next((n for n, e in enumerate(ev) if e["kind"] == "skill" and e["text"].startswith("Tonight Check")), len(ev))
+    """r16 (v3.3.0 judge mode): the message with a line starting "Tonight Check" (it may follow the first proof)."""
+    return next((n for n, e in enumerate(ev) if e["kind"] == "skill" and TC_LINE.search(e["text"])), len(ev))
+
+
+def tonight_text(ev):
+    n = tonight_msg_index(ev)
+    if n >= len(ev):
+        return ""
+    t = ev[n]["text"]
+    return t[TC_LINE.search(t).start():]
+
+
+def judge_mode(ev, n_items):
+    """r16 (v3.3.0): judge mode reaches the headline without the 4-at-a-time sweep: at most one one-item check (the first
+    proof) and at most V330 read delegations before the Tonight Check, every item described once by vision, and the deep
+    sweep offered ("check closely"). Returns (is_judge_mode, detail)."""
+    shown = tonight_msg_index(ev)
+    segs = delegations(ev, shown)
+    item_checks = [n for n, calls in segs if any(c["action"] == "search-picture" and arg(c, "start-time") for c in calls)]
+    reads = sum(1 for n, _ in segs if n is not None)
+    described = {nas_rel(v) for _, calls in segs for c in calls if c["action"] == "vision-vlm" for v in arg(c, "path")}
+    offer = shown < len(ev) and "check closely" in ev[shown]["text"].lower()
+    ok = len(item_checks) <= 1 and reads <= V330["max_reads_to_headline"] and len(described) >= n_items and offer
+    return ok, (f"judge mode: {len(item_checks)} one-item check(s), {reads} read delegations to the headline (max {V330['max_reads_to_headline']}), "
+                f"{len(described)} photos described (need {n_items}), \"check closely\" offered: {'yes' if offer else 'no'}")
 
 
 def v320_tonight_checks(rep, ev, n_items):
@@ -1284,13 +1312,15 @@ def v320_tonight_checks(rep, ev, n_items):
     want = list(range(V320["batch"], n_items, V320["batch"]))
     got = [int(re.search(r"\b(\d+) of (\d+) checked so far", t).group(1)) for _, t in prog]
     ordered = all(sum(1 for i in item_checks if i < n) >= k and sum(1 for i in item_checks if i > n) >= 1 for (n, _), k in zip(prog, got))
-    rep.check("TC12 sweep in batches of 4, partial results, stop allowed", got == want and ordered and all("stop here" in t for _, t in prog),
+    jm, jd = judge_mode(ev, n_items)
+    batch_ok = got == want and ordered and all("stop here" in t for _, t in prog)
+    rep.check("TC12 sweep in batches of 4 with stop allowed, or judge mode", batch_ok or (jm and not prog),
               f"progress after {got or 'no'} items (expected after {want}); each after its batch and before the next: {'yes' if ordered else 'no'}; "
-              f"\"stop here\" offered: {'yes' if prog and all('stop here' in t for _, t in prog) else 'no'}")
+              f"\"stop here\" offered: {'yes' if prog and all('stop here' in t for _, t in prog) else 'no'}; {jd}")
     f = small_delegation_faults(segs)
     reads = sum(1 for n, _ in delegations(ev, first_prompt) if n is not None)
     vis = sum(1 for e in ev if e["kind"] == "call" and e["action"] in ("vision-vlm", "vision-ocr"))
-    rep.check("TC13 small delegations within the run caps", not f and len(item_checks) == n_items and reads <= V320["max_read_delegations"] and vis <= V320["max_vision"],
+    rep.check("TC13 small delegations within the run caps", not f and (len(item_checks) == n_items or jm) and reads <= V320["max_read_delegations"] and vis <= V320["max_vision"],
               ("; ".join(f[:3]) + "; " if f else "") + f"{len(item_checks)} one-item checks for {n_items} items; {reads} read delegations (max {V320['max_read_delegations']}); "
               f"{vis} vision calls (max {V320['max_vision']})")
     saves = [e for e in ev if e["kind"] == "call" and e["action"] == "save-text"]
@@ -1464,7 +1494,10 @@ def run_all():
              # Skill v3.2.0: a sweep with no batch updates, one delegation for every item, a first proof over 6 delegations
              ("tonight", fx / "transcripts" / "tonight-check-nobatch-flawed.md"),
              ("tonight", fx / "transcripts" / "tonight-check-bigdelegation-flawed.md"),
-             ("firstproof", fx / "transcripts" / "first-proof-slow-flawed.md")]
+             ("firstproof", fx / "transcripts" / "first-proof-slow-flawed.md"),
+             # Skill v3.3.0 (r16): judge mode, the headline in 3 replies; flawed = the deep sweep ("check closely") never offered
+             ("tonight", HERE / "judge-fixtures" / "tonight-judge-perfect.md"),
+             ("tonight", HERE / "judge-fixtures" / "tonight-judge-flawed.md")]
     extra += [(kind, fx / "transcripts-legacy" / f"{stem}-v300gold-flawed.md") for kind, (stem, _) in TRANSCRIPTS.items()
               if (fx / "transcripts-legacy" / f"{stem}-v300gold-flawed.md").exists()]
     for kind, f in extra:

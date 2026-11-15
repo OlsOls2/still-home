@@ -1,0 +1,1 @@
+Items found in photos: laptop.

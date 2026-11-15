@@ -1,0 +1,1 @@
+Inventory for your laptop: 1. Item: Aurelle Pro 14-inch laptop 16GB Space Grey, Purchase Date: 2024-03-09, Price: GBP 2,199.00, Receipt: Documents/Receipts/r01-northgate-2024-03-09.pdf, S/N: NG4ZX7HKQ6L4, Seen at home: 1 of 12 months (Mar 2026 to Mar 2026), last at home 14 Mar 2026.

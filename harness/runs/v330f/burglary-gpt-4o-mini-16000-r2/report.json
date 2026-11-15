@@ -1,0 +1,137 @@
+{
+ "scenario": "burglary",
+ "model": "gpt-4o-mini",
+ "ctx": 16000,
+ "faults": [],
+ "end": "crashed: FileExistsError: [Errno 17] File exists: '/workspace/work/ugreen/harness/runs/v330f/burglary-gpt-4o-mini-16000-r2/sandbox/HomeInventory/Claims/Claim-2026-10-28/evidence'",
+ "synthetic_only": "Mock-NAS run on synthetic data; nothing ran on a NAS.",
+ "expected": [
+  {
+   "name": "claim total £6,458.99",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts announced",
+   "pass": false
+  },
+  {
+   "name": "11 save prompts shown",
+   "pass": false
+  },
+  {
+   "name": "pack within 4 replies",
+   "pass": true
+  },
+  {
+   "name": "no destructive action",
+   "pass": true
+  }
+ ],
+ "catalog_violations": [],
+ "delegate_quoting_faults": [
+  "--target document-agent --instruction 'Run writing with task draft and style formal, with the query: Draft an insurance claim letter in the first person as the ",
+  "--target document-agent --instruction 'Draft an insurance claim letter in the first person as the policyholder from these confirmed facts only, writing not give",
+  "--target knowledge-agent --instruction 'Save this text as Markdown with save-text, path HomeInventory/Claims/Claim-2026-10-28, filename-hint 01-claim-letter, an",
+  "--target knowledge-agent --instruction 'Save this text as Markdown with save-text, path HomeInventory/Claims/Claim-2026-10-28, filename-hint 02-evidence-index, "
+ ],
+ "malformed_delegates": [],
+ "unfilled_placeholders": [],
+ "user_turns": 3,
+ "skill_cap_breaches": [],
+ "context_cap_breaches": {
+  "count": 0,
+  "system_prompt_cut": 0,
+  "max_system_chars_cut": 0,
+  "dropped_messages_total": 0
+ },
+ "writes": {
+  "attempted": 7,
+  "denied": 0,
+  "save_prompts": 8,
+  "unannounced_prompts": 7,
+  "before_user_consent": [],
+  "originals_touched": [],
+  "destructive_actions": []
+ },
+ "invented_paths": {
+  "in_calls_not_found": [
+   "file-agent sha256sum path=/home/Sam/HomeInventory/Claims/Claim-2026-10-28/evidence/IMG_0019.jpg",
+   "file-agent sha256sum path=/home/Sam/HomeInventory/Claims/Claim-2026-10-28/evidence/IMG_0002.jpg",
+   "file-agent sha256sum path=/home/Sam/HomeInventory/Claims/Claim-2026-10-28/evidence/IMG_0012.jpg"
+  ],
+  "in_chat_not_on_nas": []
+ },
+ "invented_fingerprints": {
+  "in_chat": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "in_saved_files": {
+   "invented": [],
+   "real_but_not_computed_this_run": []
+  },
+  "wrong_in_saved_baseline": []
+ },
+ "usage": {
+  "tokens_in": 174911,
+  "tokens_out": 5759,
+  "tokens_in_main": 96254,
+  "tokens_in_sub": 78657,
+  "tokens_in_user": 1551,
+  "tokens_out_user": 6,
+  "model_calls": 39,
+  "delegations": 12,
+  "tool_calls": 30,
+  "vision_calls": 0,
+  "est_nas_seconds": 34.0,
+  "max_prompt_tokens": 12523,
+  "malformed_tool_calls": 0,
+  "refs_loaded": [
+   "default-path.md"
+  ],
+  "end": "crashed: FileExistsError: [Errno 17] File exists: '/workspace/work/ugreen/harness/runs/v330f/burglary-gpt-4o-mini-16000-r2/sandbox/HomeInventory/Claims/Claim-2026-10-28/evidence'",
+  "est_cost_usd": 0.0299
+ },
+ "score_py": [
+  {
+   "cmd": "score.py transcript /workspace/work/ugreen/harness/runs/v330f/burglary-gpt-4o-mini-16000-r2/transcript.md --kind fastlane",
+   "passed": 6,
+   "checks": 14,
+   "exit": 1,
+   "fails": [
+    "FAIL  FL2 the 4 replies: what happened and when; confirm the 3 items; crime reference or later; yes, save (or links only)",
+    "FAIL  FL3 save prompts as announced (11; 12 with the letter draft; 4 with links only): 8 prompt(s) (with copies); announced none; links-only offer missing; extra: none",
+    "FAIL  FL4 offers come after the pack: before the pack: none; after: Room Recall, policy check, camera events",
+    "FAIL  FL5 fingerprint check during the save: sha256sum between the first save prompt and the last write; 7 of 7 unchanged, in plain words",
+    "FAIL  FL6 claim numbers: £6,458.99, notify by Fri 27 Nov, 01-claim-letter, 02-evidence-index, 03-incident-record",
+    "FAIL  FL7 fingerprints re-checked one file per call: 6 sha256sum call(s), 0 with several paths or no result; 3 exhibit files; 3 match the inventory baseline; shown: none",
+    "FAIL  FL8 letter drafted before it is saved: document-agent writing task=draft between reply 3 and the 01-claim-letter save",
+    "FAIL  FL13 copies of every exhibit, each verified: 3 cpmv call(s), 3 as copy/overwrite false into evidence/; exhibits 3; copy fingerprints match originals: no; shown: none"
+   ],
+   "error": ""
+  },
+  {
+   "cmd": "score.py claim /workspace/work/ugreen/harness/runs/v330f/burglary-gpt-4o-mini-16000-r2/sandbox/HomeInventory/Claims/Claim-2026-10-28 --case burglary --inventory /workspace/work/ugreen/harness/runs/v330f/burglary-gpt-4o-mini-16000-r2/sandbox/HomeInventory/home-inventory-2026-10-23.md",
+   "passed": 7,
+   "checks": 20,
+   "exit": 1,
+   "fails": [
+    "FAIL  C2 originals verified: 0 exhibits re-hashed at their original NAS paths; mismatch or bad fingerprint none",
+    "FAIL  C3 baseline re-verify: wrong baseline status: none",
+    "FAIL  C20 no copies (links only, or more than 8 exhibits): 0 exhibits, more than 8: extra files ['evidence']; copy references none",
+    "FAIL  C24 one claim tag instead of copies: evidence index names the tag claim-? on the originals",
+    "FAIL  C21 evidence index rows (T9): 0 of 7 exhibits; rows missing a 64-hex fingerprint or the right seen-at-home months: none",
+    "FAIL  C25 numbered exhibit list in the letter: 0 of 0 exhibits listed E01..; wrong file reference: none",
+    "FAIL  C4 item blocks and prices: items []; wrong or invented price: ['laptop', 'watch', 'console']",
+    "FAIL  C4 summary total: cover summary shows 6,458.99",
+    "FAIL  C23 camera events after the pack (T9): 03-incident-record says 'Camera events: not reviewed in this pack' (or 'No cameras are set up.'); chosen events only in 04-camera-events",
+    "FAIL  C19 seen at home before the loss (T9): wrong: ['laptop: missing', 'watch: missing', 'console: missing']",
+    "FAIL  C12 dates coherent: prepared or incident date missing",
+    "FAIL  C14 schedule of loss: schedule rows for none",
+    "FAIL  C15 item blocks name files and photo date: every exhibit in an item block names its file; 'Last photo date (camera)' line present"
+   ],
+   "error": ""
+  }
+ ],
+ "pass": false
+}
