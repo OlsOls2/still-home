@@ -1,0 +1,4 @@
+probe-v300gold-flawed          6/11 FAILS 5
+
+Perfect fixtures: 27/27 all pass (326 checks). Flawed fixtures caught: 42/42. 69 fixtures, 862 checks in all.
+Expected outcome (perfect all pass, flawed each fail at least one): YES

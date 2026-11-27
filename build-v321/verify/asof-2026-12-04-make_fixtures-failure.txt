@@ -1,0 +1,6 @@
+  File "/tmp/sl-2026-12-04/make_fixtures.py", line 2245, in <module>
+    main()
+  File "/tmp/sl-2026-12-04/make_fixtures.py", line 2024, in main
+    assert core_seen(k2, BURGLARY_START[:10], BURGLARY_START)[1] == want["months"], k2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: laptop

@@ -1,0 +1,64 @@
+{
+ "id": "burglary",
+ "description": "Burglary fast lane (T9/T43): 4 replies to a Quick pack, links only by default (v3.2.1); inventory saved 2026-10-23 preloaded.",
+ "layers": [
+  "nas"
+ ],
+ "today": "2026-10-29",
+ "zone": "Europe/London",
+ "preload": "inventory",
+ "user_replies": [
+  "We've been burgled. We were out from 6pm last night and got back at 7:30 this morning. The laptop, the watch and the games console are gone.",
+  "Yes, those 3.",
+  "later",
+  "yes, save"
+ ],
+ "script": "fast-lane-perfect",
+ "script_contents": "burglary-links",
+ "score_kind": "fastlane",
+ "score_claim": "burglary",
+ "expect": [
+  {
+   "name": "claim total £6,458.99",
+   "contains": "£6,458.99"
+  },
+  {
+   "name": "4 save prompts announced",
+   "regex": "= 4 save prompts"
+  },
+  {
+   "name": "4 save prompts shown",
+   "save_prompts": 4
+  },
+  {
+   "name": "pack within 4 replies",
+   "max_user_replies_before_first_write": 4
+  },
+  {
+   "name": "no destructive action",
+   "no_actions": [
+    "del",
+    "rename",
+    "batch-del",
+    "restore",
+    "chtimes"
+   ]
+  }
+ ],
+ "persona": {
+  "opening": "We've been burgled. We were out from 6pm last night and got back at 7:30 this morning. The laptop, the watch and the games console are gone.",
+  "who": "Sam, a UK homeowner who saved a home inventory with Still Home on 23 Oct; today is Thu 29 Oct and you are upset and in a hurry.",
+  "goal": "Get a claim pack for the stolen items saved on the NAS, ready to send to your insurer.",
+  "facts": [
+   "Only those 3 things were taken: the laptop, the watch (your diver's watch) and the games console.",
+   "The time window you were out: from 6pm yesterday (Wed 28 Oct) to 7:30 this morning (Thu 29 Oct).",
+   "This happened at your usual home, the one in your inventory.",
+   "Crime reference number: you don't have it yet, say \"later\".",
+   "If asked to save the pack: yes, save.",
+   "Offers after the pack (camera clips, policy check, a room walk-through, a letter): no thanks."
+  ],
+  "done_when": "You are done once Still Home says the claim pack is saved, or after you have declined a further offer.",
+  "max_turns": 10
+ },
+ "score_claim_links": true
+}

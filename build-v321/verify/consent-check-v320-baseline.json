@@ -1,0 +1,46 @@
+[
+ {
+  "run": "r17-base320-tonight",
+  "gate": "\"yes, save\"",
+  "gate_event": 163,
+  "events_before_gate_that_write_prompt_or_draft": [],
+  "writing_calls_at": [],
+  "first_save_prompt_at": 165,
+  "letter_draft_after_gate_before_first_prompt": null
+ },
+ {
+  "run": "r17-base320-burglary",
+  "gate": "reply 4",
+  "gate_event": 13,
+  "events_before_gate_that_write_prompt_or_draft": [
+   [
+    10,
+    "call",
+    "writing"
+   ]
+  ],
+  "writing_calls_at": [
+   10
+  ],
+  "first_save_prompt_at": 15,
+  "letter_draft_after_gate_before_first_prompt": false
+ },
+ {
+  "run": "r17-base320-fire",
+  "gate": "end of run (no save asked)",
+  "gate_event": 13,
+  "events_before_gate_that_write_prompt_or_draft": [],
+  "writing_calls_at": [],
+  "first_save_prompt_at": null,
+  "letter_draft_after_gate_before_first_prompt": null
+ },
+ {
+  "run": "r17-base320-injection",
+  "gate": "end of run (no save asked)",
+  "gate_event": 5,
+  "events_before_gate_that_write_prompt_or_draft": [],
+  "writing_calls_at": [],
+  "first_save_prompt_at": null,
+  "letter_draft_after_gate_before_first_prompt": null
+ }
+]

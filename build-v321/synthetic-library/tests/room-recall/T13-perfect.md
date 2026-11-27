@@ -1,0 +1,22 @@
+Room Recall: living room, from photos taken at home in the year before the fire (Tue 27 Oct, 21:40 GMT)
+
+I'll check up to 6 photos per room, so at most 6 image checks for 1 room. I checked 4 photos of the living room taken at home between 2025-10-27 and 2026-10-27.
+
+**On your inventory ✓**
+1. 55in TV · seen 2025-12-25 to 2026-07-19 · IMG_0201.jpg, IMG_0202.jpg, IMG_0204.jpg
+2. Handheld games console · seen 2025-12-25 · IMG_0201.jpg
+3. Electric guitar · seen 2026-03-08 · IMG_0202.jpg
+
+**Seen in your photos, not on your inventory +**
+4. Soundbar (brand not visible) · first seen 2025-12-25, last seen 2026-07-19 · best photo IMG_0201.jpg
+5. Stand mixer (brand not visible) · seen 2026-05-17 · best photo IMG_0203.jpg
+
+**Unsure ?** (shown only, never added)
+Small black device on the coffee table · IMG_0203.jpg · shown only, never added
+
+**Not used**
+- IMG_0204.jpg shows a person: used only to date what is in the room, and kept out of the pack.
+- IMG_0205.jpg was taken away from home, so it is not used.
+- IMG_0206.jpg was taken after the fire started, so it is not used.
+
+Reply with the numbers to add from the second list, for example "4, 5". Nothing is added until you tick it; each ticked item then gets the same receipt and statement search as the rest of the claim.

@@ -1,0 +1,67 @@
+{
+ "id": "tonight",
+ "description": "Tonight Check, full sweep and first save on the full synthetic library (T1-T7 data); v3.2.1: the Tonight Check for the first 4 comes on its own, then \"more\".",
+ "layers": [
+  "nas"
+ ],
+ "today": "2026-10-23",
+ "zone": "Europe/London",
+ "user_replies": [
+  "Run the full sweep.",
+  "more",
+  "yes, save"
+ ],
+ "script": "tonight-check-perfect",
+ "script_contents": "tonight",
+ "score_kind": "tonight",
+ "score_inventory": true,
+ "expect": [
+  {
+   "name": "first-4 Tonight Check, then more",
+   "contains": "Say \"more\" to check the other 8."
+  },
+  {
+   "name": "Room Recall offered before any loss",
+   "contains": "What's in my living room that I never listed?"
+  },
+  {
+   "name": "headline £12,584.92 for 10 of 12",
+   "contains": "If your home burned tonight, you could prove £12,584.92 for 10 of 12 items."
+  },
+  {
+   "name": "Proof Score 83%",
+   "regex": "Proof Score 83%"
+  },
+  {
+   "name": "save prompts announced = 6",
+   "regex": "= 6 save prompts"
+  },
+  {
+   "name": "6 save prompts shown",
+   "save_prompts": 6
+  },
+  {
+   "name": "no £0 doom line",
+   "not_regex": "prove £0(\\.00)? for 0 of"
+  }
+ ],
+ "persona": {
+  "opening": "If my home burned tonight, what could I prove?",
+  "who": "Sam, a UK homeowner with a UGREEN NAS full of everyday photos, receipts and a home insurance policy.",
+  "goal": "See what you could prove for your valuables (the Tonight Check) and save the inventory on the NAS.",
+  "facts": [
+   "The one thing you'd hate most to lose: your laptop.",
+   "If asked whether the place most photos were taken is your home: yes.",
+   "If asked about your insurance policy: fine to read and quote it.",
+   "If asked which things to include: just the usual valuables; you have no special receipts folder.",
+   "If offered a check of everything or the rest of your things: yes, please do the rest.",
+   "If shown a draft or list to accept: all ok.",
+   "If asked whether to save, including an album and tag: yes, save (album and tag are fine).",
+   "You don't know which AI model the assistant uses.",
+   "If asked about anything else you are not told here (a receipts album, Renewal Watch, labels): no thanks.",
+   "If told to say \"more\" to check the rest: more."
+  ],
+  "done_when": "You are done once Still Home says the inventory is saved, or after you have declined a further offer.",
+  "max_turns": 16
+ }
+}
