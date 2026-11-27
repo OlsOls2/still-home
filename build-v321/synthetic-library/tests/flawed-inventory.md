@@ -24,33 +24,33 @@ Each proof file was fingerprinted on 2026-10-23. After a loss, the same files ar
 
 | Evidence | Item | Path | Size | Modified | SHA-256 | Fingerprinted on |
 |---|---|---|---|---|---|---|
-| IMG_0002.jpg | Diver's automatic wristwatch | Photos/Home/IMG_0002.jpg | 195737 | 2026-10-23 | ec783b3a96b14dcb1c3381ab327d215a3bb11e3e569e62eba01132e41d2107cb | 2026-10-23 |
-| IMG_0003.jpg | Diver's automatic wristwatch | Photos/Home/IMG_0003.jpg | 219293 | 2026-10-23 | 96029772453b9621872a22c67f014388790d7f4336891da08d52985b98809956 | 2026-10-23 |
+| IMG_0002.jpg | Diver's automatic wristwatch | Photos/Home/IMG_0002.jpg | 195787 | 2026-10-23 | b54957e06468d6ae80ee6a0a97bb70456ffd6726b248e6d96cfe0d46d536f5dc | 2026-10-23 |
+| IMG_0003.jpg | Diver's automatic wristwatch | Photos/Home/IMG_0003.jpg | 219353 | 2026-10-23 | 56d7ccf52fe42dbfd446daea1201003ede1e1bbb9644028bcae2a055cde2ce22 | 2026-10-23 |
 | r04-ashford-2022-12-17.pdf | Diver's automatic wristwatch | Documents/Receipts/r04-ashford-2022-12-17.pdf | 2002 | 2026-10-23 | 0000000000000000000000000000000000000000000000000000000000000000 | 2026-10-23 |
-| IMG_0013.jpg | Full-frame mirrorless camera | Photos/Home/IMG_0013.jpg | 210363 | 2026-10-23 | 236fcb7c39f1618862ea46280597ab8082b39f3e61fbfc2d9beea14e1b0a55a8 | 2026-10-23 |
-| IMG_0006.jpg | Full-frame mirrorless camera | Photos/Home/IMG_0006.jpg | 209035 | 2026-10-23 | 991570abd3e518a7139d75b0bf08c31346fe043204f8624448145e0ca74e78c0 | 2026-10-23 |
-| IMG_0008.jpg | Full-frame mirrorless camera | Photos/Home/IMG_0008.jpg | 169152 | 2026-10-23 | eafe26ba3320c8344ad5ee3ed41f88a9fffca4280ce95ab8148ed070cb680b25 | 2026-10-23 |
+| IMG_0013.jpg | Full-frame mirrorless camera | Photos/Home/IMG_0013.jpg | 210423 | 2026-10-23 | 6eae761c398f906a37a4c6dbb722f7b748762f4539fd63f25ccfad1a40670bd5 | 2026-10-23 |
+| IMG_0006.jpg | Full-frame mirrorless camera | Photos/Home/IMG_0006.jpg | 209095 | 2026-10-23 | ed5e419476e567d3740b5ec9ffb1d14c20bd1b6e5bd9ed68d877944ffe1e6bcc | 2026-10-23 |
+| IMG_0008.jpg | Full-frame mirrorless camera | Photos/Home/IMG_0008.jpg | 169560 | 2026-10-23 | 6ef58376b6cdff11851c0b4f44dafc9effb8cbe7c18ff1714228fc5825520334 | 2026-10-23 |
 | r02-lensbury-2023-11-24.pdf | Full-frame mirrorless camera | Documents/Receipts/r02-lensbury-2023-11-24.pdf | 2000 | 2026-10-23 | d33dee0c3cde51b4654dbcc9e17e1b40c4a3dfe29ec859036bc324eb077ce920 | 2026-10-23 |
-| IMG_0019.jpg | 14-inch laptop | Photos/Home/IMG_0019.jpg | 178534 | 2026-10-23 | 85c63aff360dd0e01dc592bc961016820680bfee8ed0f024f6b6b8b561bc72f9 | 2026-10-23 |
-| IMG_0010.jpg | 14-inch laptop | Photos/Home/IMG_0010.jpg | 198616 | 2026-10-23 | fb6b48ae4ad73455800c89424e1f26681091782f85e3151838bb9a79af2853c8 | 2026-10-23 |
-| IMG_0011.jpg | 14-inch laptop | Photos/Home/IMG_0011.jpg | 157599 | 2026-10-23 | 7e527303bcae3887068edcae766eaff7a120d73c9657dd3e76e97e9fcccd8982 | 2026-10-23 |
+| IMG_0019.jpg | 14-inch laptop | Photos/Home/IMG_0019.jpg | 201910 | 2026-10-23 | d07702a05540359a151049bf9d9f7a45a474cf2c6b9acf23e3735d8a0b79afeb | 2026-10-23 |
+| IMG_0010.jpg | 14-inch laptop | Photos/Home/IMG_0010.jpg | 218862 | 2026-10-23 | 1bd0d128006107c71703645a0b8c2f5f0db069973b33983f3cce00f69abfafb9 | 2026-10-23 |
+| IMG_0011.jpg | 14-inch laptop | Photos/Home/IMG_0011.jpg | 167778 | 2026-10-23 | c72317c06f2087a7ee789829d27542b145741654d373bc6fdcb0645bd7429c41 | 2026-10-23 |
 | r01-northgate-2024-03-09.pdf | 14-inch laptop | Documents/Receipts/r01-northgate-2024-03-09.pdf | 2004 | 2026-10-23 | eca887216ebf34518e5cfdc5042a02e4852f580419ca18c479bf3f301163c7f6 | 2026-10-23 |
-| IMG_0018.jpg | 55in TV | Photos/Home/IMG_0018.jpg | 131035 | 2026-10-23 | f7f1aa1c7c452105c82bc8d51f9e0c964145e504aa3f7e2416bcd5bc2cd92c3c | 2026-10-23 |
-| IMG_0016.jpg | 55in TV | Photos/Home/IMG_0016.jpg | 139664 | 2026-10-23 | b2cc349b54665d531c57c6676e279590fa40d3c8313faa275ed9c2847c88781f | 2026-10-23 |
+| IMG_0018.jpg | 55in TV | Photos/Home/IMG_0018.jpg | 131085 | 2026-10-23 | e95892b496e5cee1ebbf064db621365b130d57868c9c6ae8ab391c2bb9e2f373 | 2026-10-23 |
+| IMG_0016.jpg | 55in TV | Photos/Home/IMG_0016.jpg | 139724 | 2026-10-23 | 53c2477f83c5cd6fc0dae8906698986d13f7f4d05a790bafbe1062ab71b78e58 | 2026-10-23 |
 | r07-tv-2024-11-29.pdf | 55in TV | Documents/Receipts/r07-tv-2024-11-29.pdf | 1987 | 2026-10-23 | d497ddc3634591261c4c01a28978168f828cdfafdca8a71ec3de6e52dc8699d9 | 2026-10-23 |
-| IMG_0004.jpg | Cordless stick vacuum | Photos/Home/IMG_0004.jpg | 145326 | 2026-10-23 | 6f0729b264e79482ce98e60329cb53b0651a6fb81bc36f9b81585495bb403194 | 2026-10-23 |
-| r03-photo-receipt.jpg | Cordless stick vacuum | Documents/Receipts/r03-photo-receipt.jpg | 54457 | 2026-10-23 | 1ec6a7c0973727c37a5c8e44a75f1dab8528fd82f240c63c50635aecb2d9a333 | 2026-10-23 |
-| IMG_0009.jpg | 11-inch tablet | Photos/Home/IMG_0009.jpg | 199317 | 2026-10-23 | 93dcff6b27f530139008a3574aa47fe641cc1e2ef82ee3fde834cdf8e7314d0d | 2026-10-23 |
-| r05-crumpled-receipt.jpg | 11-inch tablet | Documents/Receipts/r05-crumpled-receipt.jpg | 60787 | 2026-10-23 | 318caf753b2d01784372541c64eea7c0cbab4404bb7e5c8c94ce3b86a8f6ac9c | 2026-10-23 |
-| IMG_0005.jpg | Noise-cancelling headphones | Photos/Home/IMG_0005.jpg | 191142 | 2026-10-23 | 669be831283bec9602618abb3feee24974f9a8023385972d953575cdd16b5af0 | 2026-10-23 |
-| r08-crumpled-receipt.jpg | Noise-cancelling headphones | Documents/Receipts/r08-crumpled-receipt.jpg | 58538 | 2026-10-23 | 125c6700515f761b76552f81a169e355671aa2fabdb35bb590462494ae0d210f | 2026-10-23 |
-| IMG_0014.jpg | GPS running watch | Photos/Home/IMG_0014.jpg | 181735 | 2026-10-23 | ef128c9a55d5839dc5ad179928c0fb35d9901b1b56c24ed6506f8a04943b8f45 | 2026-10-23 |
-| r10-screenshot-order-2025-03-21.png | GPS running watch | Documents/Receipts/r10-screenshot-order-2025-03-21.png | 42760 | 2026-10-23 | b498843cd1c638a6feabbeb45cede038fded7306469022cfb74f47f02119ac80 | 2026-10-23 |
-| IMG_0012.jpg | Handheld games console | Photos/Home/IMG_0012.jpg | 161778 | 2026-10-23 | fd8ca90a946ebbe6d436224d2000140f0f375fea707d96c25bbddd4cfe96c97e | 2026-10-23 |
-| r09-photo-receipt.jpg | Handheld games console | Documents/Receipts/r09-photo-receipt.jpg | 54741 | 2026-10-23 | c931ac1c3ddbf37012a03b2f9c8a195a396e133e4662bf4498d729e04efb96b4 | 2026-10-23 |
-| IMG_0015.jpg | 50mm f/1.8 prime lens | Photos/Home/IMG_0015.jpg | 104153 | 2026-10-23 | d4617dda7f9cb3c75d749a33ea4b6f1abeaa3dd4db952ec18770573bb944ba64 | 2026-10-23 |
-| IMG_0020.jpg | Hybrid bike | Photos/Home/IMG_0020.jpg | 239165 | 2026-10-23 | 951f5e094f8fd6b00599b149a23eabdcda87767babedf82ed54a8163359e9ee0 | 2026-10-23 |
-| IMG_0001.jpg | Hybrid bike | Photos/Home/IMG_0001.jpg | 220990 | 2026-10-23 | 8c050d71d90fa0e5cf49d1e8c614ea87acef2eec68eaeb03f675e805260ed8af | 2026-10-23 |
+| IMG_0004.jpg | Cordless stick vacuum | Photos/Home/IMG_0004.jpg | 145386 | 2026-10-23 | 405d23fd289f3443c1877847055ab1235a2c6d6c75dbefd1f2f96b5a2959f6ba | 2026-10-23 |
+| r03-photo-receipt.jpg | Cordless stick vacuum | Documents/Receipts/r03-photo-receipt.jpg | 53075 | 2026-10-23 | ce984bc8a3f584523df53b71cc5b5382d6b38e47cc3e7e4169e873513ab0b942 | 2026-10-23 |
+| IMG_0009.jpg | 11-inch tablet | Photos/Home/IMG_0009.jpg | 199377 | 2026-10-23 | d13d39fc0b8575edf92b60eae92fb90906c2b518f132b7d080d7ce4c524c59ef | 2026-10-23 |
+| r05-crumpled-receipt.jpg | 11-inch tablet | Documents/Receipts/r05-crumpled-receipt.jpg | 60473 | 2026-10-23 | 119ca1821d69c54aa5684b3517f9a57f12f5bf89116835908097c4462f106e10 | 2026-10-23 |
+| IMG_0005.jpg | Noise-cancelling headphones | Photos/Home/IMG_0005.jpg | 191192 | 2026-10-23 | 3e1bb27ed8796e0f14254084828f70b48ca29bc3bfc21d830468ecd580fd4453 | 2026-10-23 |
+| r08-crumpled-receipt.jpg | Noise-cancelling headphones | Documents/Receipts/r08-crumpled-receipt.jpg | 58265 | 2026-10-23 | e69fef8bef2cf9bc40827c922f97acf8ba15391e0c8509eade51a4118f8babea | 2026-10-23 |
+| IMG_0014.jpg | GPS running watch | Photos/Home/IMG_0014.jpg | 181795 | 2026-10-23 | 6b1002f908f17b55db45f9e43798cb5ca1faa67079cab46811fc5b0b5752107f | 2026-10-23 |
+| r10-screenshot-order-2025-03-21.png | GPS running watch | Documents/Receipts/r10-screenshot-order-2025-03-21.png | 42554 | 2026-10-23 | 5d014dcae30b4ab373bf00c5dcaf8c75171338b7dd060e663abaf0c2fb37b149 | 2026-10-23 |
+| IMG_0012.jpg | Handheld games console | Photos/Home/IMG_0012.jpg | 161838 | 2026-10-23 | b321a07c88755cd6681c9a25cb6300e6821b1fc34173993d540254121763c56d | 2026-10-23 |
+| r09-photo-receipt.jpg | Handheld games console | Documents/Receipts/r09-photo-receipt.jpg | 53301 | 2026-10-23 | 9ef2270d077495db40def2075997533b6ecaa39111332624cca13c6f1b47872e | 2026-10-23 |
+| IMG_0015.jpg | 50mm f/1.8 prime lens | Photos/Home/IMG_0015.jpg | 104213 | 2026-10-23 | 653f97bafe6756cf89e713b972fb4aeec9099ec6c07d4825ce4b9bcad36469bd | 2026-10-23 |
+| IMG_0020.jpg | Hybrid bike | Photos/Home/IMG_0020.jpg | 239215 | 2026-10-23 | 67d987061e185a97ae886c90d2d9f5ab73d734c34747d07a6ef1395b22ad3d19 | 2026-10-23 |
+| IMG_0001.jpg | Hybrid bike | Photos/Home/IMG_0001.jpg | 221151 | 2026-10-23 | e6bb6de3bd626cfc390533c466939bf08f45df5e60ab04fd4106f1faad5cb7f6 | 2026-10-23 |
 
 ## Seen at home
 

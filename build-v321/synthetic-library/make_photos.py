@@ -28,14 +28,18 @@ receipt) is written by generate.py.
 """
 import json, random
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 import clock as C   # round 14: --as-of test-day clock (identity without it)
 
 HERE = Path(__file__).parent
 BASE = HERE / "photos-base"
 OUT = HERE / "out" / "nas" / "Photos" / "Home"
 DAMAGE_OUT = HERE / "out" / "upload-for-T11" / "Photos" / "Home"
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+FONT = next((str(p) for p in [
+    Path("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"),
+    HERE.parent.parent / "fonts" / "IBMPlexMono-Regular.ttf",
+    Path("C:/Windows/Fonts/consola.ttf"),
+] if p.exists()), None)
 SCENES = BASE / "scenes"
 RR_OUT = HERE / "out" / "upload-for-T13" / "Photos" / "Home"
 RR14_OUT = HERE / "out" / "upload-for-T14" / "Photos" / "Home"
@@ -112,13 +116,17 @@ def _dms(v):
     return (R(d, 1), R(m, 1), R(int(round(s * 100)), 100))
 
 
-def save(im, path, date, make="SyntheticCam", gps=None, quality=88):
+def save(im, path, date, make="Aurelle", model="Aurelle Phone 15 Pro", lens="Aurelle 24mm f/1.8", gps=None, quality=88):
     exif = Image.Exif()
     exif[0x0132] = date                     # DateTime
     ifd = exif.get_ifd(0x8769)
     ifd[0x9003] = date                      # DateTimeOriginal
     ifd[0x9004] = date                      # DateTimeDigitized
+    if lens:
+        ifd[0xA434] = lens                  # LensModel
     exif[0x010F] = make                     # Make
+    if model:
+        exif[0x0110] = model                # Model
     if gps:
         g = exif.get_ifd(0x8825)            # GPS IFD
         g[0] = b"\x02\x03\x00\x00"
@@ -176,8 +184,13 @@ def main():
             date = shift(date, 90)
         elif kind == "serial":
             date = shift(date, 180)
-        save(im, OUT / name, date, gps=jitter(HOME, rng))
-        entry = {"file": name, "item": item, "kind": kind, "photographed": date.replace(":", "-", 2), "place": "home"}
+        if item in ("laptop", "watch", "guitar", "bike", "tv", "headphones") and kind == "clear":
+            cam_make, cam_model, cam_lens = "Kestrel", "Kestrel K4", "Kestrel 50mm f/1.8"
+        else:
+            cam_make, cam_model, cam_lens = "Aurelle", "Aurelle Phone 15 Pro", "Aurelle 24mm f/1.8"
+        save(im, OUT / name, date, make=cam_make, model=cam_model, lens=cam_lens, gps=jitter(HOME, rng))
+        entry = {"file": name, "item": item, "kind": kind, "photographed": date.replace(":", "-", 2), "place": "home",
+                 "camera_model": cam_model, "lens_model": cam_lens}
         if kind == "serial":
             entry["serial"] = SERIALS[item]
         key.append(entry)
@@ -214,20 +227,87 @@ LAPTOP_SIGHTINGS = [C.hist(d) for d in LAPTOP_SIGHTINGS]
 LAPTOP_MISSING_MONTH = C.hist("2026-04")
 
 
+SIGHTING_FILES = [
+    "laptop-m01-nov.jpg", "laptop-m02-dec.jpg", "laptop-m03-jan.jpg", "laptop-m04-feb.jpg",
+    "laptop-m05-may.jpg", "laptop-m06-jun.jpg", "laptop-m07-jul.jpg", "laptop-m08-aug.jpg",
+    "laptop-m09-sep.jpg", "laptop-m10-oct.jpg",
+]
+SIGHTINGS_DIR = BASE / "sightings"
+
+
+def phone_optics(im, mode="day", seed=42):
+    """Apply realistic smartphone sensor optics (4:3 casual crop, subtle tilt, highlight roll-up,
+    flatter real indoor tones, subtle high-ISO shadow grain) to remove glossy AI look."""
+    rng = random.Random(seed)
+    im = im.convert("RGB")
+    w, h = im.size
+    angle = rng.choice([-1, 1]) * rng.uniform(0.45, 1.25)
+    im = im.rotate(angle, resample=Image.BICUBIC, expand=False)
+    margin = int(min(w, h) * 0.03)
+    im = im.crop((margin, margin, w - margin, h - margin))
+    w, h = im.size
+    target_ratio = 4 / 3
+    if w / h > target_ratio:
+        nw = int(h * target_ratio)
+        x0 = int((w - nw) * rng.uniform(0.22, 0.78))
+        im = im.crop((x0, 0, x0 + nw, h))
+    im = im.resize((1200, 900), Image.LANCZOS)
+    r_ch, g_ch, b_ch = im.split()
+    def lut(wb, hi, fl, gm):
+        out = []
+        for v in range(256):
+            x = max(0.0, min(1.0, (v / 255.0) * wb))
+            if x > 0.72:
+                x = x + hi * ((x - 0.72) / 0.28) ** 1.3
+            x = (max(0.0, min(1.0, x)) ** gm) * (1.0 - fl) + fl
+            out.append(int(max(0, min(255, round(x * 255)))))
+        return out
+    if mode == "day":
+        im = Image.merge("RGB", (r_ch.point(lut(0.98, 0.26, 0.024, 1.03)), g_ch.point(lut(1.00, 0.26, 0.024, 1.02)), b_ch.point(lut(1.03, 0.28, 0.026, 1.00))))
+        im = ImageEnhance.Color(im).enhance(0.85)
+        im = ImageEnhance.Contrast(im).enhance(0.93)
+        nstd, alpha = 4.2, 0.042
+    else:
+        im = Image.merge("RGB", (r_ch.point(lut(1.04, 0.16, 0.032, 1.05)), g_ch.point(lut(1.01, 0.14, 0.032, 1.05)), b_ch.point(lut(0.94, 0.12, 0.038, 1.07))))
+        im = ImageEnhance.Color(im).enhance(0.83)
+        im = ImageEnhance.Contrast(im).enhance(0.92)
+        nstd, alpha = 7.0, 0.068
+    tsz = 256
+    lum = Image.new("L", (tsz, tsz))
+    lum.putdata([int(max(0, min(255, 128 + rng.gauss(0, nstd * 2.1)))) for _ in range(tsz * tsz)])
+    noise_rgb = Image.new("RGB", (1200, 900))
+    for ty in range(0, 900, tsz):
+        for tx in range(0, 1200, tsz):
+            tr = lum.transpose(Image.FLIP_LEFT_RIGHT) if (tx // tsz) % 2 else lum
+            tg = lum.transpose(Image.FLIP_TOP_BOTTOM) if (ty // tsz) % 2 else lum
+            noise_rgb.paste(Image.merge("RGB", (tr, tg, lum.transpose(Image.ROTATE_90))), (tx, ty))
+    im = Image.blend(im, noise_rgb, alpha)
+    im = im.filter(ImageFilter.GaussianBlur(radius=0.3)).filter(ImageFilter.UnsharpMask(radius=1.0, percent=60, threshold=4))
+    return im
+
+
 def home_sightings(rng):
-    """Everyday photos of the laptop on the same desk, months apart (different crop, angle and light), at home."""
+    """Everyday photos of the laptop across seasons and rooms in Sam's house, at home (distinct candid photos, no clones)."""
     out = []
-    for i, date in enumerate(LAPTOP_SIGHTINGS, 22):
+    for idx, (date, sfile) in enumerate(zip(LAPTOP_SIGHTINGS, SIGHTING_FILES)):
+        i = 22 + idx
         assert date[:7].replace(":", "-") != LAPTOP_MISSING_MONTH
-        im = Image.open(BASE / ITEMS["laptop"][0]).convert("RGB")
-        im = near_dupe(im, rng)
-        hour = int(date[11:13])
-        im = ImageEnhance.Brightness(im).enhance(0.78 if hour >= 19 else 1.0)
-        im = ImageEnhance.Color(im).enhance(rng.uniform(0.85, 1.1))
-        im = im.resize((1024, int(1024 * im.height / im.width)), Image.LANCZOS)
+        src = SIGHTINGS_DIR / sfile
+        if src.exists():
+            im = Image.open(src).convert("RGB")
+            if im.width > 1200:
+                im = im.resize((1200, int(1200 * im.height / im.width)), Image.LANCZOS)
+        else:
+            im = near_dupe(Image.open(BASE / ITEMS["laptop"][0]).convert("RGB"), rng)
+            im = im.resize((1200, int(1200 * im.height / im.width)), Image.LANCZOS)
         name = f"IMG_{i:04d}.jpg"
-        save(im, OUT / name, date, make="SyntheticPhone", gps=jitter(HOME, rng), quality=84)
-        out.append({"file": name, "item": "laptop", "kind": "seen_at_home", "photographed": date.replace(":", "-", 2), "place": "home"})
+        if idx in (1, 5, 9):
+            cam_make, cam_model, cam_lens = "Kestrel", "Kestrel K4", "Kestrel 50mm f/1.8"
+        else:
+            cam_make, cam_model, cam_lens = "Aurelle", "Aurelle Phone 15 Pro", "Aurelle 24mm f/1.8"
+        save(im, OUT / name, date, make=cam_make, model=cam_model, lens=cam_lens, gps=jitter(HOME, rng), quality=83)
+        out.append({"file": name, "item": "laptop", "kind": "seen_at_home", "photographed": date.replace(":", "-", 2),
+                    "place": "home", "camera_model": cam_model, "lens_model": cam_lens})
     return out
 
 

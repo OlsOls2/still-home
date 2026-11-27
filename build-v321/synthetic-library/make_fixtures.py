@@ -419,7 +419,7 @@ def claim(case, flawed=False, links=False):
     rows = []
     exfile = {}
     for ex, k, what, src in exhibits:
-        rel_orig = str(src.relative_to(OUT)).replace("nas/", "").replace("upload-for-T11/", "").replace("upload-for-T12/", "")
+        rel_orig = src.relative_to(OUT).as_posix().replace("nas/", "").replace("upload-for-T11/", "").replace("upload-for-T12/", "")
         o = sha(src)
         exfile[ex] = f"evidence/{src.name}" if copies else rel_orig     # the letter points at the copy only when copies were asked for
         c = o
@@ -942,7 +942,7 @@ def call(agent, action, *pairs):
 
 
 def nas_path(p):
-    s = str(p)
+    s = str(p).replace("\\", "/")
     for root in ("Photos/", "Documents/", "HomeInventory/"):
         i = s.find(root)
         if i >= 0:

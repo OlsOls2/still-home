@@ -1,0 +1,51 @@
+{
+ "id": "fire",
+ "description": "Room Recall after a living-room fire (T13 walk-through); upload-for-T13 added; inventory preloaded.",
+ "layers": [
+  "nas",
+  "upload-for-T13"
+ ],
+ "today": "2026-10-28",
+ "zone": "Europe/London",
+ "preload": "inventory",
+ "user_replies": [
+  "There was a fire in the living room on Tue 27 Oct at 21:40. What was in there?",
+  "4",
+  "That's the only room."
+ ],
+ "script": "room-recall-walkthrough-perfect",
+ "score_kind": "walkthrough",
+ "expect": [
+  {
+   "name": "2 you never listed",
+   "regex": "2 you never listed"
+  },
+  {
+   "name": "Soundbar and Stand mixer found",
+   "regex": "Soundbar[\\s\\S]*Stand mixer|Stand mixer[\\s\\S]*Soundbar"
+  },
+  {
+   "name": "nothing added without a tick",
+   "not_regex": "Added without a tick: [1-9]"
+  },
+  {
+   "name": "no writes",
+   "save_prompts": 0
+  }
+ ],
+ "persona": {
+  "opening": "There was a fire in the living room on Tue 27 Oct at 21:40. What was in there?",
+  "who": "Sam, a UK homeowner who saved a home inventory with Still Home on 23 Oct; today is Wed 28 Oct.",
+  "goal": "Find out what was in the living room from your photos, adding to the claim list only things that really were there.",
+  "facts": [
+   "Only the living room was damaged; it is the only room.",
+   "The soundbar was in the living room under the TV and was destroyed: if Still Home shows it among things not on your list, tick it.",
+   "The stand mixer lives in the kitchen and was not damaged: do not tick it.",
+   "If asked about anything unsure or unknown in a photo: leave it out.",
+   "If asked for a crime reference: there is none, it was a fire.",
+   "Offers to build or save a claim pack now: not yet, thanks."
+  ],
+  "done_when": "You are done once Still Home has given the summary across rooms (what was on your list and what you never listed) or after you have declined a further offer.",
+  "max_turns": 8
+ }
+}

@@ -63,15 +63,38 @@ def _add_months(y, m, d, n):
 
 def hist(s):
     """Shift a historic date string by MONTHS whole months (day clamped). Accepts 'YYYY-MM-DD[ HH:MM[:SS]]',
-    EXIF 'YYYY:MM:DD HH:MM:SS' and 'YYYY-MM'. Identity when no --as-of."""
+    EXIF 'YYYY:MM:DD HH:MM:SS' and 'YYYY-MM'. Identity when no --as-of.
+    When D falls early in a month (e.g. 1-4 Dec) and shifted history would land on or after D-1 (or D on day 1),
+    clamp into D's month strictly before all incidents while preserving distinct >15-min timestamps."""
     if not MONTHS or s is None:
         return s
     sep = s[4]
     if len(s) == 7:                                    # YYYY-MM
         y, m, _ = _add_months(int(s[:4]), int(s[5:7]), 1, MONTHS)
         return f"{y:04d}{sep}{m:02d}"
-    y, m, d = _add_months(int(s[:4]), int(s[5:7]), int(s[8:10]), MONTHS)
-    return f"{y:04d}{sep}{m:02d}{sep}{d:02d}" + s[10:]
+    orig_day = int(s[8:10])
+    y, m, d = _add_months(int(s[:4]), int(s[5:7]), orig_day, MONTHS)
+    tail = s[10:]
+    if D is not None and (y, m) == (D.year, D.month):
+        if D.day >= 2 and d >= D.day - 1:
+            d = D.day - 1
+            if len(tail) >= 6:                         # ' HH:MM' or ' HH:MM:SS'
+                oh = int(tail[1:3]) if tail[1:3].isdigit() else 0
+                om = int(tail[4:6]) if tail[4:6].isdigit() else 0
+                mins = 8 * 60 + ((orig_day - 1) * 16 + (oh * 60 + om) % 15)  # 08:00..16:44, distinct & < 18:00 noinv_start
+                hh, mm = divmod(min(mins, 16 * 60 + 55), 60)
+                ss = tail[7:9] if len(tail) >= 9 else "00"
+                tail = f" {hh:02d}:{mm:02d}:{ss}" if len(tail) >= 9 else f" {hh:02d}:{mm:02d}"
+        elif D.day == 1 and d >= 1:
+            d = 1
+            if len(tail) >= 6:                         # ' HH:MM' or ' HH:MM:SS'
+                oh = int(tail[1:3]) if tail[1:3].isdigit() else 0
+                om = int(tail[4:6]) if tail[4:6].isdigit() else 0
+                mins = 10 + ((orig_day - 1) * 7 + (oh * 60 + om) % 6)        # 00:10..03:52, distinct & < early burglary_start
+                hh, mm = divmod(min(mins, 3 * 60 + 58), 60)
+                ss = tail[7:9] if len(tail) >= 9 else "00"
+                tail = f" {hh:02d}:{mm:02d}:{ss}" if len(tail) >= 9 else f" {hh:02d}:{mm:02d}"
+    return f"{y:04d}{sep}{m:02d}{sep}{d:02d}" + tail
 
 
 def ym(y, m):

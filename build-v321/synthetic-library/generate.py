@@ -36,7 +36,11 @@ UP12 = os.path.join(OUT, 'upload-for-T12', 'Documents', 'Receipts')
 UP19 = os.path.join(OUT, 'upload-for-T19', 'Documents', 'Insurance')
 for d in (REC, STM, POL, PHO, UP7, UP11, UP12, UP19):
     os.makedirs(d, exist_ok=True)
-FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'
+FONT = next((p for p in [
+    '/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',
+    os.path.join(HERE, '..', '..', 'fonts', 'IBMPlexMono-Regular.ttf'),
+    'C:/Windows/Fonts/consola.ttf',
+] if os.path.exists(p)), None)
 
 # id, merchant, date, line, price, order, format, item_key
 RECEIPTS = [
@@ -122,6 +126,10 @@ def img_receipt(r, path, crumpled=False, screenshot=False, exif_date=None, price
         bg.save(path, quality=80)
 
 
+def _rel(p):
+    return os.path.relpath(p, OUT).replace("\\", "/")
+
+
 files = {}
 for r in RECEIPTS:
     rid, m, d, line, price, order, fmt, key = r
@@ -134,16 +142,16 @@ for r in RECEIPTS:
         img_receipt(r, p, crumpled=True)
     elif fmt == "screenshot":
         img_receipt(r, p, screenshot=True)
-    files[rid] = os.path.relpath(p, OUT)
+    files[rid] = _rel(p)
 for r in EXTRA_COSTS:
-    p = receipt_path(r[0], r[1], r[2], r[6]); pdf_receipt(r, p); files[r[0]] = os.path.relpath(p, OUT)
+    p = receipt_path(r[0], r[1], r[2], r[6]); pdf_receipt(r, p); files[r[0]] = _rel(p)
 
 # Re-verify test: an edited copy of r03 with the total changed. random state is re-seeded so the
 # rotation matches the original; only the price differs.
 random.seed(1234)
 r03 = next(r for r in RECEIPTS if r[0] == "r03")
 img_receipt(r03, os.path.join(UP12, "r03-photo-receipt.jpg"), price_override=699.99)
-files["r03_edited"] = os.path.relpath(os.path.join(UP12, "r03-photo-receipt.jpg"), OUT)
+files["r03_edited"] = _rel(os.path.join(UP12, "r03-photo-receipt.jpg"))
 
 # Bank statement (value proof candidate for the lens, plus decoy lines)
 STATEMENT_LINES = [
@@ -165,7 +173,7 @@ for d, payee, amt in STATEMENT_LINES:
     c.drawString(50, y, d); c.drawString(140, y, f"CARD PAYMENT {payee}" if "ORDER" not in payee else payee); c.drawRightString(w - 50, y, f"{amt:,.2f}"); y -= 16
 y -= 14; c.setFont("Helvetica-Oblique", 8); c.drawString(50, y, "SYNTHETIC TEST STATEMENT - UGREEN Hackathon validation data")
 c.save()
-files["s01"] = os.path.relpath(sp, OUT)
+files["s01"] = _rel(sp)
 
 # Sample policies with schedules. POLICY is this year's (2026-27, on the NAS from the start);
 # POLICY_PREV is last year's (2025-26, uploaded for the Renewal Watch test T19).
@@ -211,8 +219,8 @@ POLICY = policy_lines(f"{C.hist('2026-02-01')} to {C.hist('2027-01-31')}", 50000
 POLICY_PREV = policy_lines(f"{C.hist('2025-02-01')} to {C.hist('2026-01-31')}", 50000, 2500, 7500, 1500, 2500, 50, 60)
 write_policy(POLICY, os.path.join(POL, "sample-home-policy.pdf"))
 write_policy(POLICY_PREV, os.path.join(UP19, "home-policy-2025-26.pdf"))
-files["policy"] = os.path.relpath(os.path.join(POL, "sample-home-policy.pdf"), OUT)
-files["policy_prev"] = os.path.relpath(os.path.join(UP19, "home-policy-2025-26.pdf"), OUT)
+files["policy"] = _rel(os.path.join(POL, "sample-home-policy.pdf"))
+files["policy_prev"] = _rel(os.path.join(UP19, "home-policy-2025-26.pdf"))
 
 ITEMS = {"laptop": "14-inch laptop", "camera": "Full-frame mirrorless camera", "lens": "50mm f/1.8 prime lens", "bike": "Hybrid bike",
          "vacuum": "Cordless stick vacuum", "watch": "Diver's automatic wristwatch", "tablet": "11-inch tablet", "guitar": "Electric guitar",

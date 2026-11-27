@@ -6,6 +6,8 @@
       "kind": "serial",
       "photographed": "2026-05-30 09:33:51",
       "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8",
       "serial": "RW308C1942K"
     },
     {
@@ -13,42 +15,54 @@
       "item": "watch",
       "kind": "clear",
       "photographed": "2023-01-03 21:15:02",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Kestrel K4",
+      "lens_model": "Kestrel 50mm f/1.8"
     },
     {
       "file": "IMG_0003.jpg",
       "item": "watch",
       "kind": "near_duplicate",
       "photographed": "2023-01-03 21:16:32",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0004.jpg",
       "item": "vacuum",
       "kind": "clear",
       "photographed": "2026-06-21 16:01:44",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0005.jpg",
       "item": "headphones",
       "kind": "clear",
       "photographed": "2026-09-06 10:33:27",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Kestrel K4",
+      "lens_model": "Kestrel 50mm f/1.8"
     },
     {
       "file": "IMG_0006.jpg",
       "item": "camera",
       "kind": "near_duplicate",
       "photographed": "2026-02-07 11:07:03",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0007.jpg",
       "item": "guitar",
       "kind": "near_duplicate",
       "photographed": "2026-07-12 19:24:10",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0008.jpg",
@@ -56,6 +70,8 @@
       "kind": "serial",
       "photographed": "2026-02-07 11:08:33",
       "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8",
       "serial": "4718263"
     },
     {
@@ -63,14 +79,18 @@
       "item": "tablet",
       "kind": "clear",
       "photographed": "2026-01-25 13:48:19",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0010.jpg",
       "item": "laptop",
       "kind": "near_duplicate",
       "photographed": "2026-03-14 18:43:40",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0011.jpg",
@@ -78,6 +98,8 @@
       "kind": "serial",
       "photographed": "2026-03-14 18:45:10",
       "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8",
       "serial": "NG4ZX7HKQ6L4"
     },
     {
@@ -85,63 +107,81 @@
       "item": "console",
       "kind": "clear",
       "photographed": "2026-09-27 20:04:11",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0013.jpg",
       "item": "camera",
       "kind": "clear",
       "photographed": "2026-02-07 11:05:33",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0014.jpg",
       "item": "runwatch",
       "kind": "clear",
       "photographed": "2026-10-11 08:17:56",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0015.jpg",
       "item": "lens",
       "kind": "clear",
       "photographed": "2026-04-18 14:12:08",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0016.jpg",
       "item": "tv",
       "kind": "near_duplicate",
       "photographed": "2026-08-09 15:11:35",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0017.jpg",
       "item": "guitar",
       "kind": "clear",
       "photographed": "2026-07-12 19:22:40",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Kestrel K4",
+      "lens_model": "Kestrel 50mm f/1.8"
     },
     {
       "file": "IMG_0018.jpg",
       "item": "tv",
       "kind": "clear",
       "photographed": "2026-08-09 15:10:05",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Kestrel K4",
+      "lens_model": "Kestrel 50mm f/1.8"
     },
     {
       "file": "IMG_0019.jpg",
       "item": "laptop",
       "kind": "clear",
       "photographed": "2026-03-14 18:42:10",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Kestrel K4",
+      "lens_model": "Kestrel 50mm f/1.8"
     },
     {
       "file": "IMG_0020.jpg",
       "item": "bike",
       "kind": "clear",
       "photographed": "2026-05-30 09:30:51",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Kestrel K4",
+      "lens_model": "Kestrel 50mm f/1.8"
     }
   ],
   "serials": {
@@ -186,70 +226,90 @@
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2025-11-16 20:14:33",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0023.jpg",
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2025-12-21 10:32:07",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Kestrel K4",
+      "lens_model": "Kestrel 50mm f/1.8"
     },
     {
       "file": "IMG_0024.jpg",
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2026-01-11 19:05:48",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0025.jpg",
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2026-02-22 14:47:12",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0026.jpg",
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2026-05-10 09:58:26",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0027.jpg",
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2026-06-14 21:20:39",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Kestrel K4",
+      "lens_model": "Kestrel 50mm f/1.8"
     },
     {
       "file": "IMG_0028.jpg",
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2026-07-26 17:36:04",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0029.jpg",
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2026-08-23 11:02:51",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0030.jpg",
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2026-09-20 18:44:15",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Aurelle Phone 15 Pro",
+      "lens_model": "Aurelle 24mm f/1.8"
     },
     {
       "file": "IMG_0031.jpg",
       "item": "laptop",
       "kind": "seen_at_home",
       "photographed": "2026-10-18 20:09:42",
-      "place": "home"
+      "place": "home",
+      "camera_model": "Kestrel K4",
+      "lens_model": "Kestrel 50mm f/1.8"
     }
   ],
   "room_recall": [

@@ -1,0 +1,3 @@
+# Keep raw live-LLM run logs out of git; commit only summary reports if needed.
+*
+!.gitignore

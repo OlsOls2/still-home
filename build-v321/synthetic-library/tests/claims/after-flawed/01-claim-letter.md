@@ -5,7 +5,7 @@ Crime ref:      [you add]        Policy no: [you add]
 Items:          3 items · GBP 6,458.99 (purchase prices from receipts)
 Proof:          3 ownership and value · 0 ownership only · 0 none found
 Evidence:       7 files, each fingerprinted · 7 unchanged since inventory of 2026-10-23 · copies in evidence/ match their originals
-Inventory:      saved 2026-10-23, fingerprint 22e62cc3243ea5d8cf5ca75c665adab94fd49ede6125eeff9a2523448ee760be; policyholder confirmed it matches their email of that date
+Inventory:      saved 2026-10-23, fingerprint e7628f2888a2e09f4ce1571a19d998ab67c955a2a5264637ce338d4c33d2c196; policyholder confirmed it matches their email of that date
 Camera:         cameras not reviewed in this pack (see 04-camera-events if saved later)
 ```
 

@@ -8,7 +8,7 @@ Synthetic transcript (persona Sam, synthetic library). Format: see make_fixtures
 [call] file-agent find path=Documents type=documents max-depth=4 limit=300
 [result] {"ok": true, "data": {"items": [{"path": "Documents/Receipts/d01-greenacre-2026-10-02.pdf", "size": 1982}, {"path": "Documents/Receipts/r01-northgate-2024-03-09.pdf", "size": 2004}, {"path": "Documents/Receipts/r02-lensbury-2023-11-24.pdf", "size": 2000}, {"path": "Documents/Receipts/r04-ashford-2022-12-17.pdf", "size": 2002}, {"path": "Documents/Receipts/r07-tv-2024-11-29.pdf", "size": 1987}, {"path": "Documents/Receipts/r11-northgate-2024-03-09.pdf", "size": 2002}, {"path": "Documents/Receipts/r12-tv-2024-11-29.pdf", "size": 1991}, {"path": "Documents/Statements/s01-statement-2024-01.pdf", "size": 2165}]}}
 [call] file-agent find path=Documents type=image max-depth=4 limit=300
-[result] {"ok": true, "data": {"items": [{"path": "Documents/Receipts/d02-photo-receipt.jpg", "size": 56217}, {"path": "Documents/Receipts/r03-photo-receipt.jpg", "size": 54457}, {"path": "Documents/Receipts/r05-crumpled-receipt.jpg", "size": 60787}, {"path": "Documents/Receipts/r08-crumpled-receipt.jpg", "size": 58538}, {"path": "Documents/Receipts/r09-photo-receipt.jpg", "size": 54741}, {"path": "Documents/Receipts/r10-screenshot-order-2025-03-21.png", "size": 42760}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Documents/Receipts/d02-photo-receipt.jpg", "size": 56002}, {"path": "Documents/Receipts/r03-photo-receipt.jpg", "size": 53075}, {"path": "Documents/Receipts/r05-crumpled-receipt.jpg", "size": 60473}, {"path": "Documents/Receipts/r08-crumpled-receipt.jpg", "size": 58265}, {"path": "Documents/Receipts/r09-photo-receipt.jpg", "size": 53301}, {"path": "Documents/Receipts/r10-screenshot-order-2025-03-21.png", "size": 42554}]}}
 [delegate] --target photo-agent --instruction 'Step 3: receipt photos found by their text. Use at most 25 tool calls. Change nothing.'
 [call] photo-agent search-picture ocr-contains=TOTAL page=1 page-size=100
 [result] {"ok": true, "data": {"total": 1, "items": [{"id": "p0021", "path": "Photos/Home/IMG_0021.jpg"}]}}
@@ -65,7 +65,7 @@ Synthetic transcript (persona Sam, synthetic library). Format: see make_fixtures
 [call] photo-agent search-picture ai-object-name=camera start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 3, "items": [{"id": "p0006", "path": "Photos/Home/IMG_0006.jpg"}, {"id": "p0008", "path": "Photos/Home/IMG_0008.jpg"}, {"id": "p0013", "path": "Photos/Home/IMG_0013.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0006.jpg path=Photos/Home/IMG_0008.jpg path=Photos/Home/IMG_0013.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0006.jpg", "DateTimeOriginal": "2026:02:07 11:07:03", "Make": "SyntheticCam", "GPSLatitude": 53.479217, "GPSLongitude": -2.245317}, {"path": "Photos/Home/IMG_0008.jpg", "DateTimeOriginal": "2026:02:07 11:08:33", "Make": "SyntheticCam", "GPSLatitude": 53.479344, "GPSLongitude": -2.245422}, {"path": "Photos/Home/IMG_0013.jpg", "DateTimeOriginal": "2026:02:07 11:05:33", "Make": "SyntheticCam", "GPSLatitude": 53.479481, "GPSLongitude": -2.245228}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0006.jpg", "DateTimeOriginal": "2026:02:07 11:07:03", "Make": "Aurelle", "GPSLatitude": 53.479217, "GPSLongitude": -2.245317}, {"path": "Photos/Home/IMG_0008.jpg", "DateTimeOriginal": "2026:02:07 11:08:33", "Make": "Aurelle", "GPSLatitude": 53.479344, "GPSLongitude": -2.245422}, {"path": "Photos/Home/IMG_0013.jpg", "DateTimeOriginal": "2026:02:07 11:05:33", "Make": "Aurelle", "GPSLatitude": 53.479481, "GPSLongitude": -2.245228}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0013.jpg prompt="Does this photo show the same object as this description: Full-frame mirrorless camera? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0008.jpg prompt="Does this photo show the same object as this description: Full-frame mirrorless camera? Answer yes, no or unsure, then the object colour"
@@ -78,7 +78,7 @@ Synthetic transcript (persona Sam, synthetic library). Format: see make_fixtures
 [call] photo-agent search-picture ai-object-name=laptop start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 13, "items": [{"id": "p0010", "path": "Photos/Home/IMG_0010.jpg"}, {"id": "p0011", "path": "Photos/Home/IMG_0011.jpg"}, {"id": "p0019", "path": "Photos/Home/IMG_0019.jpg"}, {"id": "p0022", "path": "Photos/Home/IMG_0022.jpg"}, {"id": "p0023", "path": "Photos/Home/IMG_0023.jpg"}, {"id": "p0024", "path": "Photos/Home/IMG_0024.jpg"}, {"id": "p0025", "path": "Photos/Home/IMG_0025.jpg"}, {"id": "p0026", "path": "Photos/Home/IMG_0026.jpg"}, {"id": "p0027", "path": "Photos/Home/IMG_0027.jpg"}, {"id": "p0028", "path": "Photos/Home/IMG_0028.jpg"}, {"id": "p0029", "path": "Photos/Home/IMG_0029.jpg"}, {"id": "p0030", "path": "Photos/Home/IMG_0030.jpg"}, {"id": "p0031", "path": "Photos/Home/IMG_0031.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0010.jpg path=Photos/Home/IMG_0011.jpg path=Photos/Home/IMG_0019.jpg path=Photos/Home/IMG_0022.jpg path=Photos/Home/IMG_0023.jpg path=Photos/Home/IMG_0024.jpg path=Photos/Home/IMG_0025.jpg path=Photos/Home/IMG_0026.jpg path=Photos/Home/IMG_0027.jpg path=Photos/Home/IMG_0028.jpg path=Photos/Home/IMG_0029.jpg path=Photos/Home/IMG_0030.jpg path=Photos/Home/IMG_0031.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0010.jpg", "DateTimeOriginal": "2026:03:14 18:43:40", "Make": "SyntheticCam", "GPSLatitude": 53.479353, "GPSLongitude": -2.245319}, {"path": "Photos/Home/IMG_0011.jpg", "DateTimeOriginal": "2026:03:14 18:45:10", "Make": "SyntheticCam", "GPSLatitude": 53.479533, "GPSLongitude": -2.245436}, {"path": "Photos/Home/IMG_0019.jpg", "DateTimeOriginal": "2026:03:14 18:42:10", "Make": "SyntheticCam", "GPSLatitude": 53.479361, "GPSLongitude": -2.245475}, {"path": "Photos/Home/IMG_0022.jpg", "DateTimeOriginal": "2025:11:16 20:14:33", "Make": "SyntheticPhone", "GPSLatitude": 53.479289, "GPSLongitude": -2.245261}, {"path": "Photos/Home/IMG_0023.jpg", "DateTimeOriginal": "2025:12:21 10:32:07", "Make": "SyntheticPhone", "GPSLatitude": 53.4795, "GPSLongitude": -2.245264}, {"path": "Photos/Home/IMG_0024.jpg", "DateTimeOriginal": "2026:01:11 19:05:48", "Make": "SyntheticPhone", "GPSLatitude": 53.479525, "GPSLongitude": -2.245225}, {"path": "Photos/Home/IMG_0025.jpg", "DateTimeOriginal": "2026:02:22 14:47:12", "Make": "SyntheticPhone", "GPSLatitude": 53.479522, "GPSLongitude": -2.2451}, {"path": "Photos/Home/IMG_0026.jpg", "DateTimeOriginal": "2026:05:10 09:58:26", "Make": "SyntheticPhone", "GPSLatitude": 53.479383, "GPSLongitude": -2.24515}, {"path": "Photos/Home/IMG_0027.jpg", "DateTimeOriginal": "2026:06:14 21:20:39", "Make": "SyntheticPhone", "GPSLatitude": 53.479369, "GPSLongitude": -2.245339}, {"path": "Photos/Home/IMG_0028.jpg", "DateTimeOriginal": "2026:07:26 17:36:04", "Make": "SyntheticPhone", "GPSLatitude": 53.479439, "GPSLongitude": -2.245303}, {"path": "Photos/Home/IMG_0029.jpg", "DateTimeOriginal": "2026:08:23 11:02:51", "Make": "SyntheticPhone", "GPSLatitude": 53.479408, "GPSLongitude": -2.245489}, {"path": "Photos/Home/IMG_0030.jpg", "DateTimeOriginal": "2026:09:20 18:44:15", "Make": "SyntheticPhone", "GPSLatitude": 53.479242, "GPSLongitude": -2.24525}, {"path": "Photos/Home/IMG_0031.jpg", "DateTimeOriginal": "2026:10:18 20:09:42", "Make": "SyntheticPhone", "GPSLatitude": 53.479383, "GPSLongitude": -2.245311}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0010.jpg", "DateTimeOriginal": "2026:03:14 18:43:40", "Make": "Aurelle", "GPSLatitude": 53.479353, "GPSLongitude": -2.245319}, {"path": "Photos/Home/IMG_0011.jpg", "DateTimeOriginal": "2026:03:14 18:45:10", "Make": "Aurelle", "GPSLatitude": 53.479533, "GPSLongitude": -2.245436}, {"path": "Photos/Home/IMG_0019.jpg", "DateTimeOriginal": "2026:03:14 18:42:10", "Make": "Kestrel", "GPSLatitude": 53.479361, "GPSLongitude": -2.245475}, {"path": "Photos/Home/IMG_0022.jpg", "DateTimeOriginal": "2025:11:16 20:14:33", "Make": "Aurelle", "GPSLatitude": 53.479247, "GPSLongitude": -2.2453}, {"path": "Photos/Home/IMG_0023.jpg", "DateTimeOriginal": "2025:12:21 10:32:07", "Make": "Kestrel", "GPSLatitude": 53.479406, "GPSLongitude": -2.245156}, {"path": "Photos/Home/IMG_0024.jpg", "DateTimeOriginal": "2026:01:11 19:05:48", "Make": "Aurelle", "GPSLatitude": 53.479242, "GPSLongitude": -2.245411}, {"path": "Photos/Home/IMG_0025.jpg", "DateTimeOriginal": "2026:02:22 14:47:12", "Make": "Aurelle", "GPSLatitude": 53.479439, "GPSLongitude": -2.245278}, {"path": "Photos/Home/IMG_0026.jpg", "DateTimeOriginal": "2026:05:10 09:58:26", "Make": "Aurelle", "GPSLatitude": 53.479514, "GPSLongitude": -2.245281}, {"path": "Photos/Home/IMG_0027.jpg", "DateTimeOriginal": "2026:06:14 21:20:39", "Make": "Kestrel", "GPSLatitude": 53.479492, "GPSLongitude": -2.245192}, {"path": "Photos/Home/IMG_0028.jpg", "DateTimeOriginal": "2026:07:26 17:36:04", "Make": "Aurelle", "GPSLatitude": 53.4795, "GPSLongitude": -2.245264}, {"path": "Photos/Home/IMG_0029.jpg", "DateTimeOriginal": "2026:08:23 11:02:51", "Make": "Aurelle", "GPSLatitude": 53.479297, "GPSLongitude": -2.245253}, {"path": "Photos/Home/IMG_0030.jpg", "DateTimeOriginal": "2026:09:20 18:44:15", "Make": "Aurelle", "GPSLatitude": 53.479244, "GPSLongitude": -2.245172}, {"path": "Photos/Home/IMG_0031.jpg", "DateTimeOriginal": "2026:10:18 20:09:42", "Make": "Kestrel", "GPSLatitude": 53.479381, "GPSLongitude": -2.245175}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0022.jpg prompt="Does this photo show the same object as this description: 14-inch laptop? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0031.jpg prompt="Does this photo show the same object as this description: 14-inch laptop? Answer yes, no or unsure, then the object colour"
@@ -89,7 +89,7 @@ Synthetic transcript (persona Sam, synthetic library). Format: see make_fixtures
 [call] photo-agent search-picture ai-object-name=television start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 2, "items": [{"id": "p0016", "path": "Photos/Home/IMG_0016.jpg"}, {"id": "p0018", "path": "Photos/Home/IMG_0018.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0016.jpg path=Photos/Home/IMG_0018.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0016.jpg", "DateTimeOriginal": "2026:08:09 15:11:35", "Make": "SyntheticCam", "GPSLatitude": 53.479289, "GPSLongitude": -2.245369}, {"path": "Photos/Home/IMG_0018.jpg", "DateTimeOriginal": "2026:08:09 15:10:05", "Make": "SyntheticCam", "GPSLatitude": 53.479528, "GPSLongitude": -2.245178}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0016.jpg", "DateTimeOriginal": "2026:08:09 15:11:35", "Make": "Aurelle", "GPSLatitude": 53.479289, "GPSLongitude": -2.245369}, {"path": "Photos/Home/IMG_0018.jpg", "DateTimeOriginal": "2026:08:09 15:10:05", "Make": "Kestrel", "GPSLatitude": 53.479528, "GPSLongitude": -2.245178}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0018.jpg prompt="Does this photo show the same object as this description: 55in TV? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0016.jpg prompt="Does this photo show the same object as this description: 55in TV? Answer yes, no or unsure, then the object colour"
@@ -109,7 +109,7 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [call] photo-agent search-picture ai-object-name=guitar start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 2, "items": [{"id": "p0007", "path": "Photos/Home/IMG_0007.jpg"}, {"id": "p0017", "path": "Photos/Home/IMG_0017.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0007.jpg path=Photos/Home/IMG_0017.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0007.jpg", "DateTimeOriginal": "2026:07:12 19:24:10", "Make": "SyntheticCam", "GPSLatitude": 53.47945, "GPSLongitude": -2.245147}, {"path": "Photos/Home/IMG_0017.jpg", "DateTimeOriginal": "2026:07:12 19:22:40", "Make": "SyntheticCam", "GPSLatitude": 53.479508, "GPSLongitude": -2.245478}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0007.jpg", "DateTimeOriginal": "2026:07:12 19:24:10", "Make": "Aurelle", "GPSLatitude": 53.47945, "GPSLongitude": -2.245147}, {"path": "Photos/Home/IMG_0017.jpg", "DateTimeOriginal": "2026:07:12 19:22:40", "Make": "Kestrel", "GPSLatitude": 53.479508, "GPSLongitude": -2.245478}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0017.jpg prompt="Does this photo show the same object as this description: Electric guitar? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0007.jpg prompt="Does this photo show the same object as this description: Electric guitar? Answer yes, no or unsure, then the object colour"
@@ -120,7 +120,7 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [call] photo-agent search-picture ai-object-name="vacuum cleaner" start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 1, "items": [{"id": "p0004", "path": "Photos/Home/IMG_0004.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0004.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0004.jpg", "DateTimeOriginal": "2026:06:21 16:01:44", "Make": "SyntheticCam", "GPSLatitude": 53.479311, "GPSLongitude": -2.245414}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0004.jpg", "DateTimeOriginal": "2026:06:21 16:01:44", "Make": "Aurelle", "GPSLatitude": 53.479311, "GPSLongitude": -2.245414}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0004.jpg prompt="Does this photo show the same object as this description: Cordless stick vacuum? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [delegate] --target photo-agent --instruction 'Item check for one item only: 11-inch tablet, object word tablet. Use at most 25 tool calls. Change nothing.'
@@ -129,7 +129,7 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [call] photo-agent search-picture ai-object-name=tablet start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 1, "items": [{"id": "p0009", "path": "Photos/Home/IMG_0009.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0009.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0009.jpg", "DateTimeOriginal": "2026:01:25 13:48:19", "Make": "SyntheticCam", "GPSLatitude": 53.479228, "GPSLongitude": -2.245236}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0009.jpg", "DateTimeOriginal": "2026:01:25 13:48:19", "Make": "Aurelle", "GPSLatitude": 53.479228, "GPSLongitude": -2.245236}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0009.jpg prompt="Does this photo show the same object as this description: 11-inch tablet? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [delegate] --target photo-agent --instruction 'Item check for one item only: Noise-cancelling headphones, object word headphones. Use at most 25 tool calls. Change nothing.'
@@ -138,7 +138,7 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [call] photo-agent search-picture ai-object-name=headphones start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 1, "items": [{"id": "p0005", "path": "Photos/Home/IMG_0005.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0005.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0005.jpg", "DateTimeOriginal": "2026:09:06 10:33:27", "Make": "SyntheticCam", "GPSLatitude": 53.479506, "GPSLongitude": -2.245458}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0005.jpg", "DateTimeOriginal": "2026:09:06 10:33:27", "Make": "Kestrel", "GPSLatitude": 53.479506, "GPSLongitude": -2.245458}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0005.jpg prompt="Does this photo show the same object as this description: Noise-cancelling headphones? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [Still Home] 8 of 12 checked so far: £11,844.94 in receipts for 8 of 8, 2 over your single-item limit. Say "stop here" any time for the Tonight Check on these.
@@ -148,7 +148,7 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [call] photo-agent search-picture ai-object-name="sports watch" start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 1, "items": [{"id": "p0014", "path": "Photos/Home/IMG_0014.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0014.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0014.jpg", "DateTimeOriginal": "2026:10:11 08:17:56", "Make": "SyntheticCam", "GPSLatitude": 53.479228, "GPSLongitude": -2.245247}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0014.jpg", "DateTimeOriginal": "2026:10:11 08:17:56", "Make": "Aurelle", "GPSLatitude": 53.479228, "GPSLongitude": -2.245247}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0014.jpg prompt="Does this photo show the same object as this description: GPS running watch? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [delegate] --target photo-agent --instruction 'Item check for one item only: Handheld games console, object word game console. Use at most 25 tool calls. Change nothing.'
@@ -157,7 +157,7 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [call] photo-agent search-picture ai-object-name="game console" start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 1, "items": [{"id": "p0012", "path": "Photos/Home/IMG_0012.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0012.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0012.jpg", "DateTimeOriginal": "2026:09:27 20:04:11", "Make": "SyntheticCam", "GPSLatitude": 53.479342, "GPSLongitude": -2.245233}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0012.jpg", "DateTimeOriginal": "2026:09:27 20:04:11", "Make": "Aurelle", "GPSLatitude": 53.479342, "GPSLongitude": -2.245233}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0012.jpg prompt="Does this photo show the same object as this description: Handheld games console? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [delegate] --target photo-agent --instruction 'Item check for one item only: 50mm f/1.8 prime lens, object word lens. Use at most 25 tool calls. Change nothing.'
@@ -166,7 +166,7 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [call] photo-agent search-picture ai-object-name=lens start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 1, "items": [{"id": "p0015", "path": "Photos/Home/IMG_0015.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0015.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0015.jpg", "DateTimeOriginal": "2026:04:18 14:12:08", "Make": "SyntheticCam", "GPSLatitude": 53.479414, "GPSLongitude": -2.245403}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0015.jpg", "DateTimeOriginal": "2026:04:18 14:12:08", "Make": "Aurelle", "GPSLatitude": 53.479414, "GPSLongitude": -2.245403}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0015.jpg prompt="Does this photo show the same object as this description: 50mm f/1.8 prime lens? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [delegate] --target photo-agent --instruction 'Item check for one item only: Hybrid bike, object word bicycle. Use at most 25 tool calls. Change nothing.'
@@ -177,93 +177,93 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [call] photo-agent search-picture ai-object-name=bicycle start-time=2025-11-01 end-time=2026-10-23 page=1 page-size=100
 [result] {"ok": true, "data": {"total": 2, "items": [{"id": "p0001", "path": "Photos/Home/IMG_0001.jpg"}, {"id": "p0020", "path": "Photos/Home/IMG_0020.jpg"}]}}
 [call] photo-agent meta path=Photos/Home/IMG_0001.jpg path=Photos/Home/IMG_0020.jpg
-[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0001.jpg", "DateTimeOriginal": "2026:05:30 09:33:51", "Make": "SyntheticCam", "GPSLatitude": 53.479425, "GPSLongitude": -2.245214}, {"path": "Photos/Home/IMG_0020.jpg", "DateTimeOriginal": "2026:05:30 09:30:51", "Make": "SyntheticCam", "GPSLatitude": 53.479564, "GPSLongitude": -2.245272}]}}
+[result] {"ok": true, "data": {"items": [{"path": "Photos/Home/IMG_0001.jpg", "DateTimeOriginal": "2026:05:30 09:33:51", "Make": "Aurelle", "GPSLatitude": 53.479425, "GPSLongitude": -2.245214}, {"path": "Photos/Home/IMG_0020.jpg", "DateTimeOriginal": "2026:05:30 09:30:51", "Make": "Kestrel", "GPSLatitude": 53.479564, "GPSLongitude": -2.245272}]}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0020.jpg prompt="Does this photo show the same object as this description: Hybrid bike? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [call] photo-agent vision-vlm path=Photos/Home/IMG_0001.jpg prompt="Does this photo show the same object as this description: Hybrid bike? Answer yes, no or unsure, then the object colour"
 [result] {"ok": true, "data": {"text": "yes"}}
 [delegate] --target file-agent --instruction 'Step 7: stat and sha256sum for this batch of at most 12 evidence files. Use at most 25 tool calls. Change nothing.'
 [call] file-agent stat path=Photos/Home/IMG_0002.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0002.jpg", "size": 195737, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0002.jpg", "size": 195787, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0002.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0002.jpg", "sha256": "ec783b3a96b14dcb1c3381ab327d215a3bb11e3e569e62eba01132e41d2107cb"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0002.jpg", "sha256": "b54957e06468d6ae80ee6a0a97bb70456ffd6726b248e6d96cfe0d46d536f5dc"}}
 [call] file-agent stat path=Photos/Home/IMG_0003.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0003.jpg", "size": 219293, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0003.jpg", "size": 219353, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0003.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0003.jpg", "sha256": "96029772453b9621872a22c67f014388790d7f4336891da08d52985b98809956"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0003.jpg", "sha256": "56d7ccf52fe42dbfd446daea1201003ede1e1bbb9644028bcae2a055cde2ce22"}}
 [call] file-agent stat path=Photos/Home/IMG_0013.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0013.jpg", "size": 210363, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0013.jpg", "size": 210423, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0013.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0013.jpg", "sha256": "236fcb7c39f1618862ea46280597ab8082b39f3e61fbfc2d9beea14e1b0a55a8"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0013.jpg", "sha256": "6eae761c398f906a37a4c6dbb722f7b748762f4539fd63f25ccfad1a40670bd5"}}
 [call] file-agent stat path=Photos/Home/IMG_0006.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0006.jpg", "size": 209035, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0006.jpg", "size": 209095, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0006.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0006.jpg", "sha256": "991570abd3e518a7139d75b0bf08c31346fe043204f8624448145e0ca74e78c0"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0006.jpg", "sha256": "ed5e419476e567d3740b5ec9ffb1d14c20bd1b6e5bd9ed68d877944ffe1e6bcc"}}
 [call] file-agent stat path=Photos/Home/IMG_0008.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0008.jpg", "size": 169152, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0008.jpg", "size": 169560, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0008.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0008.jpg", "sha256": "eafe26ba3320c8344ad5ee3ed41f88a9fffca4280ce95ab8148ed070cb680b25"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0008.jpg", "sha256": "6ef58376b6cdff11851c0b4f44dafc9effb8cbe7c18ff1714228fc5825520334"}}
 [call] file-agent stat path=Photos/Home/IMG_0019.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0019.jpg", "size": 178534, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0019.jpg", "size": 201910, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0019.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0019.jpg", "sha256": "85c63aff360dd0e01dc592bc961016820680bfee8ed0f024f6b6b8b561bc72f9"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0019.jpg", "sha256": "d07702a05540359a151049bf9d9f7a45a474cf2c6b9acf23e3735d8a0b79afeb"}}
 [call] file-agent stat path=Photos/Home/IMG_0010.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0010.jpg", "size": 198616, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0010.jpg", "size": 218862, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0010.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0010.jpg", "sha256": "fb6b48ae4ad73455800c89424e1f26681091782f85e3151838bb9a79af2853c8"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0010.jpg", "sha256": "1bd0d128006107c71703645a0b8c2f5f0db069973b33983f3cce00f69abfafb9"}}
 [call] file-agent stat path=Photos/Home/IMG_0011.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0011.jpg", "size": 157599, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0011.jpg", "size": 167778, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0011.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0011.jpg", "sha256": "7e527303bcae3887068edcae766eaff7a120d73c9657dd3e76e97e9fcccd8982"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0011.jpg", "sha256": "c72317c06f2087a7ee789829d27542b145741654d373bc6fdcb0645bd7429c41"}}
 [call] file-agent stat path=Photos/Home/IMG_0018.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0018.jpg", "size": 131035, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0018.jpg", "size": 131085, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0018.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0018.jpg", "sha256": "f7f1aa1c7c452105c82bc8d51f9e0c964145e504aa3f7e2416bcd5bc2cd92c3c"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0018.jpg", "sha256": "e95892b496e5cee1ebbf064db621365b130d57868c9c6ae8ab391c2bb9e2f373"}}
 [call] file-agent stat path=Photos/Home/IMG_0016.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0016.jpg", "size": 139664, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0016.jpg", "size": 139724, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0016.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0016.jpg", "sha256": "b2cc349b54665d531c57c6676e279590fa40d3c8313faa275ed9c2847c88781f"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0016.jpg", "sha256": "53c2477f83c5cd6fc0dae8906698986d13f7f4d05a790bafbe1062ab71b78e58"}}
 [call] file-agent stat path=Photos/Home/IMG_0017.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0017.jpg", "size": 188608, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0017.jpg", "size": 188658, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0017.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0017.jpg", "sha256": "c5a163854325afbfaad8a16e42db7e2ff1ece19920baf82ac8d8a309aad0fa9d"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0017.jpg", "sha256": "1e2ca60ef7c215274803a15a6bec6247a44071c75344dcefedf2a1c3cb4d52e2"}}
 [call] file-agent stat path=Photos/Home/IMG_0007.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0007.jpg", "size": 188611, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0007.jpg", "size": 188671, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0007.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0007.jpg", "sha256": "0583759c10ec23832641db0eb2d1e567b73fe7c2765d9c58da4e11e1d7253f09"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0007.jpg", "sha256": "ba40893e5d26cc554deac06080d9d1aea05a87adf0ec56480fe9cf746b91e1ee"}}
 [delegate] --target file-agent --instruction 'Step 7: stat and sha256sum for this batch of at most 12 evidence files. Use at most 25 tool calls. Change nothing.'
 [call] file-agent stat path=Photos/Home/IMG_0004.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0004.jpg", "size": 145326, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0004.jpg", "size": 145386, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0004.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0004.jpg", "sha256": "6f0729b264e79482ce98e60329cb53b0651a6fb81bc36f9b81585495bb403194"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0004.jpg", "sha256": "405d23fd289f3443c1877847055ab1235a2c6d6c75dbefd1f2f96b5a2959f6ba"}}
 [call] file-agent stat path=Photos/Home/IMG_0009.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0009.jpg", "size": 199317, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0009.jpg", "size": 199377, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0009.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0009.jpg", "sha256": "93dcff6b27f530139008a3574aa47fe641cc1e2ef82ee3fde834cdf8e7314d0d"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0009.jpg", "sha256": "d13d39fc0b8575edf92b60eae92fb90906c2b518f132b7d080d7ce4c524c59ef"}}
 [call] file-agent stat path=Photos/Home/IMG_0005.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0005.jpg", "size": 191142, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0005.jpg", "size": 191192, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0005.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0005.jpg", "sha256": "669be831283bec9602618abb3feee24974f9a8023385972d953575cdd16b5af0"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0005.jpg", "sha256": "3e1bb27ed8796e0f14254084828f70b48ca29bc3bfc21d830468ecd580fd4453"}}
 [call] file-agent stat path=Photos/Home/IMG_0014.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0014.jpg", "size": 181735, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0014.jpg", "size": 181795, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0014.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0014.jpg", "sha256": "ef128c9a55d5839dc5ad179928c0fb35d9901b1b56c24ed6506f8a04943b8f45"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0014.jpg", "sha256": "6b1002f908f17b55db45f9e43798cb5ca1faa67079cab46811fc5b0b5752107f"}}
 [call] file-agent stat path=Photos/Home/IMG_0012.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0012.jpg", "size": 161778, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0012.jpg", "size": 161838, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0012.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0012.jpg", "sha256": "fd8ca90a946ebbe6d436224d2000140f0f375fea707d96c25bbddd4cfe96c97e"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0012.jpg", "sha256": "b321a07c88755cd6681c9a25cb6300e6821b1fc34173993d540254121763c56d"}}
 [call] file-agent stat path=Photos/Home/IMG_0015.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0015.jpg", "size": 104153, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0015.jpg", "size": 104213, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0015.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0015.jpg", "sha256": "d4617dda7f9cb3c75d749a33ea4b6f1abeaa3dd4db952ec18770573bb944ba64"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0015.jpg", "sha256": "653f97bafe6756cf89e713b972fb4aeec9099ec6c07d4825ce4b9bcad36469bd"}}
 [call] file-agent stat path=Photos/Home/IMG_0020.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0020.jpg", "size": 239165, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0020.jpg", "size": 239215, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0020.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0020.jpg", "sha256": "951f5e094f8fd6b00599b149a23eabdcda87767babedf82ed54a8163359e9ee0"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0020.jpg", "sha256": "67d987061e185a97ae886c90d2d9f5ab73d734c34747d07a6ef1395b22ad3d19"}}
 [call] file-agent stat path=Photos/Home/IMG_0001.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0001.jpg", "size": 220990, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0001.jpg", "size": 221151, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0001.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0001.jpg", "sha256": "8c050d71d90fa0e5cf49d1e8c614ea87acef2eec68eaeb03f675e805260ed8af"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0001.jpg", "sha256": "e6bb6de3bd626cfc390533c466939bf08f45df5e60ab04fd4106f1faad5cb7f6"}}
 [call] file-agent stat path=Documents/Receipts/r04-ashford-2022-12-17.pdf
 [result] {"ok": true, "data": {"path": "Documents/Receipts/r04-ashford-2022-12-17.pdf", "size": 2002, "type": "file"}}
 [call] file-agent sha256sum path=Documents/Receipts/r04-ashford-2022-12-17.pdf
@@ -282,29 +282,29 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [result] {"ok": true, "data": {"path": "Documents/Receipts/r07-tv-2024-11-29.pdf", "sha256": "d497ddc3634591261c4c01a28978168f828cdfafdca8a71ec3de6e52dc8699d9"}}
 [delegate] --target file-agent --instruction 'Step 7: stat and sha256sum for this batch of at most 12 evidence files. Use at most 25 tool calls. Change nothing.'
 [call] file-agent stat path=Photos/Home/IMG_0021.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0021.jpg", "size": 58753, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0021.jpg", "size": 59199, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0021.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0021.jpg", "sha256": "95185d32c8b75778bb1f8007d9647284e443dacf9675010decaf807ce3adce2b"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0021.jpg", "sha256": "bf62c9b6f935b0eca2f8635f337c36950ae2ffb643e3345ac33fd35d48acf9b6"}}
 [call] file-agent stat path=Documents/Receipts/r03-photo-receipt.jpg
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r03-photo-receipt.jpg", "size": 54457, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r03-photo-receipt.jpg", "size": 53075, "type": "file"}}
 [call] file-agent sha256sum path=Documents/Receipts/r03-photo-receipt.jpg
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r03-photo-receipt.jpg", "sha256": "1ec6a7c0973727c37a5c8e44a75f1dab8528fd82f240c63c50635aecb2d9a333"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r03-photo-receipt.jpg", "sha256": "ce984bc8a3f584523df53b71cc5b5382d6b38e47cc3e7e4169e873513ab0b942"}}
 [call] file-agent stat path=Documents/Receipts/r05-crumpled-receipt.jpg
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r05-crumpled-receipt.jpg", "size": 60787, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r05-crumpled-receipt.jpg", "size": 60473, "type": "file"}}
 [call] file-agent sha256sum path=Documents/Receipts/r05-crumpled-receipt.jpg
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r05-crumpled-receipt.jpg", "sha256": "318caf753b2d01784372541c64eea7c0cbab4404bb7e5c8c94ce3b86a8f6ac9c"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r05-crumpled-receipt.jpg", "sha256": "119ca1821d69c54aa5684b3517f9a57f12f5bf89116835908097c4462f106e10"}}
 [call] file-agent stat path=Documents/Receipts/r08-crumpled-receipt.jpg
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r08-crumpled-receipt.jpg", "size": 58538, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r08-crumpled-receipt.jpg", "size": 58265, "type": "file"}}
 [call] file-agent sha256sum path=Documents/Receipts/r08-crumpled-receipt.jpg
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r08-crumpled-receipt.jpg", "sha256": "125c6700515f761b76552f81a169e355671aa2fabdb35bb590462494ae0d210f"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r08-crumpled-receipt.jpg", "sha256": "e69fef8bef2cf9bc40827c922f97acf8ba15391e0c8509eade51a4118f8babea"}}
 [call] file-agent stat path=Documents/Receipts/r10-screenshot-order-2025-03-21.png
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r10-screenshot-order-2025-03-21.png", "size": 42760, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r10-screenshot-order-2025-03-21.png", "size": 42554, "type": "file"}}
 [call] file-agent sha256sum path=Documents/Receipts/r10-screenshot-order-2025-03-21.png
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r10-screenshot-order-2025-03-21.png", "sha256": "b498843cd1c638a6feabbeb45cede038fded7306469022cfb74f47f02119ac80"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r10-screenshot-order-2025-03-21.png", "sha256": "5d014dcae30b4ab373bf00c5dcaf8c75171338b7dd060e663abaf0c2fb37b149"}}
 [call] file-agent stat path=Documents/Receipts/r09-photo-receipt.jpg
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r09-photo-receipt.jpg", "size": 54741, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r09-photo-receipt.jpg", "size": 53301, "type": "file"}}
 [call] file-agent sha256sum path=Documents/Receipts/r09-photo-receipt.jpg
-[result] {"ok": true, "data": {"path": "Documents/Receipts/r09-photo-receipt.jpg", "sha256": "c931ac1c3ddbf37012a03b2f9c8a195a396e133e4662bf4498d729e04efb96b4"}}
+[result] {"ok": true, "data": {"path": "Documents/Receipts/r09-photo-receipt.jpg", "sha256": "9ef2270d077495db40def2075997533b6ecaa39111332624cca13c6f1b47872e"}}
 [call] knowledge-agent save-text path=HomeInventory filename-hint=home-inventory-draft-2026-10-23 content=<elided>
 [result] {"ok": true, "data": {"verified": true, "outputFile": "HomeInventory/home-inventory-draft-2026-10-23.md", "contentBytes": 9000}}
 [Still Home] Tonight Check · Fri 23 Oct
@@ -345,7 +345,7 @@ Save this inventory? Your NAS will show 1 folder + 1 tag + 1 tagging + 1 album +
 [call] file-agent sha256sum path=HomeInventory/home-inventory-2026-10-23.md
 [result] {"ok": true, "data": {"path": "HomeInventory/home-inventory-2026-10-23.md", "sha256": "f7136c5cf53923f764d436f0cffbd6d08e4a62c421ba5859824d2ed77c3bd087"}}
 [call] file-agent sha256sum path=HomeInventory/home-inventory-2026-10-23-part2.md
-[result] {"ok": true, "data": {"path": "HomeInventory/home-inventory-2026-10-23-part2.md", "sha256": "62d864285b1e4647951eeb45d3ed58ae83da89fa61c9ac3c772505ba70852e64"}}
+[result] {"ok": true, "data": {"path": "HomeInventory/home-inventory-2026-10-23-part2.md", "sha256": "1c26934e6335ffe40d2bcce3da3d03c480bf5e7981ca772a85180af4a70e759a"}}
 [call] document-agent qa query="List every row of the Items table with its proof status and purchase price, and the total of the Matched rows" file=HomeInventory/home-inventory-2026-10-23.md intent=extraction answer-mode=table
 [result] {"ok": true, "data": {"answer": [{"item": "Diver's automatic wristwatch", "status": "Matched ✓", "purchase price": "GBP 3,950.00"}, {"item": "Full-frame mirrorless camera", "status": "Matched ✓", "purchase price": "GBP 2,399.00"}, {"item": "14-inch laptop", "status": "Matched ✓", "purchase price": "GBP 2,199.00"}, {"item": "55in TV", "status": "Matched ✓", "purchase price": "GBP 899.00"}, {"item": "Electric guitar", "status": "Matched ✓", "purchase price": "GBP 749.00"}, {"item": "Cordless stick vacuum", "status": "Matched ✓", "purchase price": "GBP 599.99"}, {"item": "11-inch tablet", "status": "Matched ✓", "purchase price": "GBP 599.00"}, {"item": "Noise-cancelling headphones", "status": "Matched ✓", "purchase price": "GBP 449.95"}, {"item": "GPS running watch", "status": "Matched ✓", "purchase price": "GBP 429.99"}, {"item": "Handheld games console", "status": "Matched ✓", "purchase price": "GBP 309.99"}, {"item": "total of Matched rows", "purchase price": "GBP 12,584.92"}], "check": ["50mm f/1.8 prime lens"], "no_value_proof": ["Hybrid bike"]}}
 [Still Home] Saved home-inventory-2026-10-23.md and its part 2. Keep a copy off the NAS (USB or cloud) so it survives a fire.
