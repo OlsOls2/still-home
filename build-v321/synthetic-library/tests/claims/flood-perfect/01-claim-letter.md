@@ -5,7 +5,7 @@ Policy no:      [you add]
 Items:          2 items · GBP 1,648.00 (purchase prices from receipts)
 Proof:          2 ownership and value · 0 ownership only · 0 none found
 Evidence:       9 files, each fingerprinted · 4 unchanged since inventory of 2026-10-23 · no copies made (more than 8 files), originals tagged claim-2026-10-26
-Inventory:      saved 2026-10-23, fingerprint e7628f2888a2e09f4ce1571a19d998ab67c955a2a5264637ce338d4c33d2c196; policyholder confirmed it matches their email of that date
+Inventory:      saved 2026-10-23, fingerprint f40de6c7326f0b6ddde8602d451bd046d7c443b59f465d9e0fa817c935afcc75; policyholder confirmed it matches their email of that date
 Extra costs:    GBP 265.00
 ```
 

@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:11,904
+After a fire or burglary, your insurer asks for a list of everything you lost, and proof you owned it. You won't remember half the room. Your photos already do.
+
+2
+00:00:12,404 --> 00:00:29,516
+This is Still Home, an Uliya Skill running on a real UGREEN iDX6011 Pro. Using an open synthetic household of everyday photos, receipts, and a home policy — zero walk-throughs, zero setup.
+
+3
+00:00:30,016 --> 00:00:53,272
+Ask one question — no spreadsheet, no photo walk. Still Home finds your laptop across eleven of the last twelve months at home, matches its receipt, flags it is over your fifteen-hundred-pound single-item limit, and even proves the phone that never appeared in a single photo, straight from the original camera details of the pictures it took.
+
+4
+00:00:53,772 --> 00:01:19,236
+Check the rest of the house, and Still Home gives you the truth before anything goes wrong: twelve thousand five hundred and eighty-four pounds provable, and four thousand five hundred and ninety-eight pounds at risk tonight because your laptop and camera aren't specified on the schedule. Three likely insurer questions, three weekend fixes, and one tap drafts the email to fix it.
+
+5
+00:01:19,736 --> 00:01:36,200
+Nothing changes without your say-so. Saving takes just two save prompts. Your original photos and receipts are never touched — only fingerprinted with SHA-256 so you can prove later they were never edited.
+
+6
+00:01:36,700 --> 00:02:01,300
+Now suppose the worst happens. Four replies — that's it. Still Home skips the chit-chat, gives you the first-hours checklist, checks your cameras read-only, re-verifies every exhibit against its pre-loss fingerprint, and writes a ready-to-check claim letter, schedule of loss, evidence index, and police serial list straight into File Manager.
+
+7
+00:02:01,800 --> 00:02:16,968
+Or after a fire, when you can't remember what was in the room: Room Recall filters out holiday shots and post-fire photos, spots the soundbar and stand mixer hiding in the background, and adds nothing without your tick.
+
+8
+00:02:17,468 --> 00:02:32,828
+Every number on screen was measured on this iDX6011 Pro: zero static warnings, tampered receipts caught, prompt injection blocked, and all test data open to reproduce.
+
+9
+00:02:33,328 --> 00:02:38,776
+Still Home: know what you could prove tonight — right on your own NAS.

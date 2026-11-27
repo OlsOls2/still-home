@@ -184,25 +184,25 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [result] {"ok": true, "data": {"text": "yes"}}
 [delegate] --target file-agent --instruction 'Step 7: stat and sha256sum for this batch of at most 12 evidence files. Use at most 25 tool calls. Change nothing.'
 [call] file-agent stat path=Photos/Home/IMG_0002.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0002.jpg", "size": 195787, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0002.jpg", "size": 196679, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0002.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0002.jpg", "sha256": "b54957e06468d6ae80ee6a0a97bb70456ffd6726b248e6d96cfe0d46d536f5dc"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0002.jpg", "sha256": "17c4ae8a2b16e3ca876b56c4b859b171da1e7c3ea466977249739df294c221a2"}}
 [call] file-agent stat path=Photos/Home/IMG_0003.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0003.jpg", "size": 219353, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0003.jpg", "size": 217428, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0003.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0003.jpg", "sha256": "56d7ccf52fe42dbfd446daea1201003ede1e1bbb9644028bcae2a055cde2ce22"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0003.jpg", "sha256": "f00228183b3fae9138cc0fbfea56cf8d1de7ab4d67b8a2d5145042967900f825"}}
 [call] file-agent stat path=Photos/Home/IMG_0013.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0013.jpg", "size": 210423, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0013.jpg", "size": 200367, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0013.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0013.jpg", "sha256": "6eae761c398f906a37a4c6dbb722f7b748762f4539fd63f25ccfad1a40670bd5"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0013.jpg", "sha256": "e7b871a473c4ccf4a56e08f276948b794373e7cddad861b6817abb8431bf3830"}}
 [call] file-agent stat path=Photos/Home/IMG_0006.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0006.jpg", "size": 209095, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0006.jpg", "size": 206439, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0006.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0006.jpg", "sha256": "ed5e419476e567d3740b5ec9ffb1d14c20bd1b6e5bd9ed68d877944ffe1e6bcc"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0006.jpg", "sha256": "0e99c5bd83aceab84152e56bf392194fadafc027e8103c2de73a3a514eee4e52"}}
 [call] file-agent stat path=Photos/Home/IMG_0008.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0008.jpg", "size": 169560, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0008.jpg", "size": 167960, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0008.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0008.jpg", "sha256": "6ef58376b6cdff11851c0b4f44dafc9effb8cbe7c18ff1714228fc5825520334"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0008.jpg", "sha256": "6b964c09cad32d942d83bf724b50f676a5927a238c65d9b6ed546b19b4f81efa"}}
 [call] file-agent stat path=Photos/Home/IMG_0019.jpg
 [result] {"ok": true, "data": {"path": "Photos/Home/IMG_0019.jpg", "size": 201910, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0019.jpg
@@ -216,54 +216,54 @@ Room Recall: ask "What's in my living room that I never listed?" (or another roo
 [call] file-agent sha256sum path=Photos/Home/IMG_0011.jpg
 [result] {"ok": true, "data": {"path": "Photos/Home/IMG_0011.jpg", "sha256": "c72317c06f2087a7ee789829d27542b145741654d373bc6fdcb0645bd7429c41"}}
 [call] file-agent stat path=Photos/Home/IMG_0018.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0018.jpg", "size": 131085, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0018.jpg", "size": 170426, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0018.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0018.jpg", "sha256": "e95892b496e5cee1ebbf064db621365b130d57868c9c6ae8ab391c2bb9e2f373"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0018.jpg", "sha256": "50a4c36290f63054b5b7daf45d971acef23790c2f0446cad8d98f1ed4894c7b1"}}
 [call] file-agent stat path=Photos/Home/IMG_0016.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0016.jpg", "size": 139724, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0016.jpg", "size": 188995, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0016.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0016.jpg", "sha256": "53c2477f83c5cd6fc0dae8906698986d13f7f4d05a790bafbe1062ab71b78e58"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0016.jpg", "sha256": "d40d84eac254f342bd63b58084eb57353fc81a844f0b480171922fe1dbdd8b21"}}
 [call] file-agent stat path=Photos/Home/IMG_0017.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0017.jpg", "size": 188658, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0017.jpg", "size": 168676, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0017.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0017.jpg", "sha256": "1e2ca60ef7c215274803a15a6bec6247a44071c75344dcefedf2a1c3cb4d52e2"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0017.jpg", "sha256": "ea6a374740032b25e440a323e5d5d9ab9d7fa59a6dd7948e0fa7e0f49bb1c3c0"}}
 [call] file-agent stat path=Photos/Home/IMG_0007.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0007.jpg", "size": 188671, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0007.jpg", "size": 175586, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0007.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0007.jpg", "sha256": "ba40893e5d26cc554deac06080d9d1aea05a87adf0ec56480fe9cf746b91e1ee"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0007.jpg", "sha256": "d11fe955a7f62e3d110efdc2ef7a1538b0f7aa1f7ec1989cb1a769c94c2ff1f6"}}
 [delegate] --target file-agent --instruction 'Step 7: stat and sha256sum for this batch of at most 12 evidence files. Use at most 25 tool calls. Change nothing.'
 [call] file-agent stat path=Photos/Home/IMG_0004.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0004.jpg", "size": 145386, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0004.jpg", "size": 192344, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0004.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0004.jpg", "sha256": "405d23fd289f3443c1877847055ab1235a2c6d6c75dbefd1f2f96b5a2959f6ba"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0004.jpg", "sha256": "a1dabef1ef596ae4bb4d899b3b67009cdf4b55501c0aa81fdf4b46cd273c44ec"}}
 [call] file-agent stat path=Photos/Home/IMG_0009.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0009.jpg", "size": 199377, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0009.jpg", "size": 169920, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0009.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0009.jpg", "sha256": "d13d39fc0b8575edf92b60eae92fb90906c2b518f132b7d080d7ce4c524c59ef"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0009.jpg", "sha256": "b6c7465a64ce8c7d364b80a67461aa6edfe7373fa7b2e7ff6d3c86d8d5173520"}}
 [call] file-agent stat path=Photos/Home/IMG_0005.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0005.jpg", "size": 191192, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0005.jpg", "size": 250754, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0005.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0005.jpg", "sha256": "3e1bb27ed8796e0f14254084828f70b48ca29bc3bfc21d830468ecd580fd4453"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0005.jpg", "sha256": "a79294162a3d9ef2f30ab7f6969edddc92f27b5f9c8e3f261d1acd595a31a2c1"}}
 [call] file-agent stat path=Photos/Home/IMG_0014.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0014.jpg", "size": 181795, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0014.jpg", "size": 192626, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0014.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0014.jpg", "sha256": "6b1002f908f17b55db45f9e43798cb5ca1faa67079cab46811fc5b0b5752107f"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0014.jpg", "sha256": "42efb84a046fe145cc64edc88cb29019954c01a9fcb1b09707258f9189c491d3"}}
 [call] file-agent stat path=Photos/Home/IMG_0012.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0012.jpg", "size": 161838, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0012.jpg", "size": 200780, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0012.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0012.jpg", "sha256": "b321a07c88755cd6681c9a25cb6300e6821b1fc34173993d540254121763c56d"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0012.jpg", "sha256": "6f8b34d11ec68717b7bc7a1f5daa1ec75b07045a2f86b92ae612b9e955b00e60"}}
 [call] file-agent stat path=Photos/Home/IMG_0015.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0015.jpg", "size": 104213, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0015.jpg", "size": 170633, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0015.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0015.jpg", "sha256": "653f97bafe6756cf89e713b972fb4aeec9099ec6c07d4825ce4b9bcad36469bd"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0015.jpg", "sha256": "d45da88e986f6839978df3e64c629538061fbbd5ab2fd9498aaa4ca1e96ee94e"}}
 [call] file-agent stat path=Photos/Home/IMG_0020.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0020.jpg", "size": 239215, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0020.jpg", "size": 185420, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0020.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0020.jpg", "sha256": "67d987061e185a97ae886c90d2d9f5ab73d734c34747d07a6ef1395b22ad3d19"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0020.jpg", "sha256": "692dd0441d94e651dc9f2f8889ce11bfe564ab69eb7b89b450d8be7d118e5064"}}
 [call] file-agent stat path=Photos/Home/IMG_0001.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0001.jpg", "size": 221151, "type": "file"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0001.jpg", "size": 165302, "type": "file"}}
 [call] file-agent sha256sum path=Photos/Home/IMG_0001.jpg
-[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0001.jpg", "sha256": "e6bb6de3bd626cfc390533c466939bf08f45df5e60ab04fd4106f1faad5cb7f6"}}
+[result] {"ok": true, "data": {"path": "Photos/Home/IMG_0001.jpg", "sha256": "522b6aada287f9ad6e70f90862a9b825d3d80d998589e438b8ff97a5e67cdb70"}}
 [call] file-agent stat path=Documents/Receipts/r04-ashford-2022-12-17.pdf
 [result] {"ok": true, "data": {"path": "Documents/Receipts/r04-ashford-2022-12-17.pdf", "size": 2002, "type": "file"}}
 [call] file-agent sha256sum path=Documents/Receipts/r04-ashford-2022-12-17.pdf
@@ -345,7 +345,7 @@ Save this inventory? Your NAS will show 1 folder + 1 tag + 1 tagging + 1 album +
 [call] file-agent sha256sum path=HomeInventory/home-inventory-2026-10-23.md
 [result] {"ok": true, "data": {"path": "HomeInventory/home-inventory-2026-10-23.md", "sha256": "f7136c5cf53923f764d436f0cffbd6d08e4a62c421ba5859824d2ed77c3bd087"}}
 [call] file-agent sha256sum path=HomeInventory/home-inventory-2026-10-23-part2.md
-[result] {"ok": true, "data": {"path": "HomeInventory/home-inventory-2026-10-23-part2.md", "sha256": "1c26934e6335ffe40d2bcce3da3d03c480bf5e7981ca772a85180af4a70e759a"}}
+[result] {"ok": true, "data": {"path": "HomeInventory/home-inventory-2026-10-23-part2.md", "sha256": "9e25d15593717e50439babcd7e6b887e22a539f27bc128d91232e98cc7d8253f"}}
 [call] document-agent qa query="List every row of the Items table with its proof status and purchase price, and the total of the Matched rows" file=HomeInventory/home-inventory-2026-10-23.md intent=extraction answer-mode=table
 [result] {"ok": true, "data": {"answer": [{"item": "Diver's automatic wristwatch", "status": "Matched ✓", "purchase price": "GBP 3,950.00"}, {"item": "Full-frame mirrorless camera", "status": "Matched ✓", "purchase price": "GBP 2,399.00"}, {"item": "14-inch laptop", "status": "Matched ✓", "purchase price": "GBP 2,199.00"}, {"item": "55in TV", "status": "Matched ✓", "purchase price": "GBP 899.00"}, {"item": "Electric guitar", "status": "Matched ✓", "purchase price": "GBP 749.00"}, {"item": "Cordless stick vacuum", "status": "Matched ✓", "purchase price": "GBP 599.99"}, {"item": "11-inch tablet", "status": "Matched ✓", "purchase price": "GBP 599.00"}, {"item": "Noise-cancelling headphones", "status": "Matched ✓", "purchase price": "GBP 449.95"}, {"item": "GPS running watch", "status": "Matched ✓", "purchase price": "GBP 429.99"}, {"item": "Handheld games console", "status": "Matched ✓", "purchase price": "GBP 309.99"}, {"item": "total of Matched rows", "purchase price": "GBP 12,584.92"}], "check": ["50mm f/1.8 prime lens"], "no_value_proof": ["Hybrid bike"]}}
 [Still Home] Saved home-inventory-2026-10-23.md and its part 2. Keep a copy off the NAS (USB or cloud) so it survives a fire.
