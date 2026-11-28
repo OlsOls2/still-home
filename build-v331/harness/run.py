@@ -61,7 +61,7 @@ class ChatModel:
     """OpenAI-compatible chat completions with tool calling (default https://api.openai.com/v1, key from OPENAI_API_KEY;
     Groq works with --base-url https://api.groq.com/openai/v1 --key-env GROQ_API_KEY). The key is never printed or written."""
 
-    def __init__(self, model, base="https://api.openai.com/v1", temperature=0.2, max_out=2048, timeout=90, key_env=None):
+    def __init__(self, model, base="https://api.openai.com/v1", temperature=0.2, max_out=4096, timeout=90, key_env=None):
         self.name, self.base, self.temperature, self.max_out, self.timeout = model, base.rstrip("/"), temperature, max_out, timeout
         key_env = key_env or ("GROQ_API_KEY" if "groq.com" in self.base else "OPENAI_API_KEY")
         self.key = os.environ.get(key_env)
@@ -365,7 +365,7 @@ class Run:
             elif k == "skill":
                 L.append(f"[Still Home] {e['text']}")
             elif k == "delegate":
-                L.append(f"[delegate] {e['text']}")
+                L.append("[delegate] " + re.sub(r"(?m)^## ", " ## ", e["text"]))
             elif k == "prompt":
                 L.append(f"[save prompt {e['i']} of {e['n']}] {e['what']}")
             elif k == "tap":

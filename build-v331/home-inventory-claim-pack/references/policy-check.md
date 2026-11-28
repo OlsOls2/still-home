@@ -43,7 +43,7 @@ Use confirmed purchase prices. Compare only in the same currency.
 | Peril covered or excluded (17) | quoted | Incident mode: "Cover for [flood]: [quote] (clause [c])." in the decisions and the pack-ready message. "not stated" is shown as not stated, with "ask your insurer"; the Skill never says whether a loss is covered. A US flood is often excluded from a standard homeowners policy, so this line is never skipped. |
 | Proof of loss deadline (18) | quoted | Incident mode: a date in chat, counted from the incident start when the clause gives a number of days, like the notification date |
 
-The Policy flag cell holds the single-item, specified and bicycle lines for that row. Everything else goes in the summary. Amounts above a limit may be shown as arithmetic ("[price] is [difference] above the quoted limit"). Never say what the insurer will pay. Outbuilding and away-from-home limits are never applied to an item unless the user said where it was.
+The Policy flag cell holds the single-item, specified and bicycle lines for that row. Everything else goes in the summary. Amounts above a limit may be shown as arithmetic ("[price] is [difference] above the quoted limit"). Never say what the insurer will pay. Outbuilding and away-from-home limits are never applied to an item unless the user said where it was; in pre-loss checks, if an item's newest photo was taken elsewhere, phrase it only as a question ("last photographed away from home — if kept away from home, note clause [a] ([limit])") without asserting storage location.
 
 ## Underinsurance wording
 

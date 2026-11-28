@@ -2,6 +2,34 @@
 
 "Your photos remember what was in the room."
 
+## Quick Execution Playbook (FOLLOW VERBATIM — ZERO WRITES!)
+
+Zero writes during Room Recall! NEVER search `ai-object-name="living room"` and NEVER run Step H!
+
+1. **MANDATORY FIRST CALL — Step 0 (`file-agent`) BEFORE calling `photo-agent`:**
+   `delegate --target file-agent --instruction 'Resolve the user home folder with get-user-dir and return its path. Look for home-inventory-*.md under HomeInventory under that path and read the newest file with cat. Return ONLY: (1) a numbered list of every exact Item name from ## Items (nothing else from ## Items), and (2) the exact Home place confirmed line at the bottom of the file. Change nothing. If none found, say so.'`
+2. **Find room photos (`photo-agent`, 1 delegation, no vision):**
+   `delegate --target photo-agent --instruction 'Run health for photo domain. Find photos of [room word]. Incident start is [YYYY-MM-DD HH:MM]. Run search-screen with category scene, keyword [room word], page 1, page-size 100. STOP searching immediately if search-screen returns at least 1 photo (do NOT call search-classify or search-picture). Only if search-screen returns 0 photos, try search-classify category file-image-recognition, and if still 0 try search-picture with two anchor objects (living room=sofa,television; kitchen=oven,fridge; bedroom=bed,wardrobe; study=desk,monitor). Run meta in ONE batched call on EVERY exact full path returned by search-screen plus [PASTE LITERAL HOME PLACE CONFIRMED PHOTO PATH FROM STEP 0] (home-ref GPS anchor ONLY — NEVER a room photo!). Tag ONLY photos returned by search-screen as KEEP (at home AND DateTimeOriginal strictly before incident start) or DROP-AFTER-INCIDENT (DateTimeOriginal on/after incident start) or DROP-ELSEWHERE (outside home cell). ALWAYS tag the home-ref photo DROP-HOME-REF (NEVER KEEP!). Return each photo exact path, exact EXIF capture date YYYY-MM-DD, and tag. Never return coordinates. Call no vision model. Max 25 tool calls. Change nothing.'`
+3. **Filter in parent BEFORE vision:** Pass ONLY paths tagged `KEEP` (at home, strictly before incident start, max 6 photos) to Step 4. **NEVER pass `DROP-HOME-REF`, `DROP-AFTER-INCIDENT`, or `DROP-ELSEWHERE` to `vision-vlm`!**
+4. **Read kept photos (`photo-agent`, 1 delegation):** Pass ONLY the filtered `KEEP` paths and run `vision-vlm` once per kept photo with prompt: `List every portable or insurable object you can see, including in the background, one per line as: item type, brand or model only if printed text or a logo is visible, position in the picture. Write unsure where you are not certain. Do not describe or identify any person; just say if a person is visible.`
+5. **Show ALL 4 BOLD headings + continuously numbered items + ask ONLY for ticks (do NOT ask Next room yet!):**
+   - Line 1 MUST state the exact count of kept photos read: `I checked [k] photos of your [room] from before the [incident] (up to 6 per room).`
+   - **INVENTORY-DIFF RULE:** Match EVERY word from `vision-vlm` against Step 0's numbered inventory list using exact + substring/synonym matching (`tv` = `55in TV`, `guitar` = `Electric guitar`, **`console` = `Handheld games console` — therefore `console` MUST go under `**On your inventory ✓**`, NEVER under unlisted!**).
+   - **MANDATORY BOLD HEADINGS & PERSON PLACEMENT:** Every heading MUST start with literal Markdown `**...**` on its own line! Put `"a person is visible"` ONLY under `**Not used**` — **NEVER** under `**Unsure ?**`!
+   - `**On your inventory ✓**` (`1., 2., 3.` — ONLY room objects matching Step 0 inventory items, with EXIF dates)
+   - `**Seen in your photos, not on your inventory +**` (continuing numbering `4., 5.` — ONLY unlisted objects in **Sentence case** e.g. `Stand mixer` with `(brand not visible) · first seen YYYY-MM-DD, last seen YYYY-MM-DD` using exact EXIF dates!)
+   - `**Unsure ?**` (ONLY `unsure:` objects, NEVER a person, with date + position; NEVER added)
+   - `**Not used**` (excluded away/after-incident filenames + `- A person is visible in one photo (date used for object dates only)`)
+   - Ask ONLY: `Reply with the numbers to add, for example "4". Nothing is added until you tick it.`
+6. **After ticks (or `"none"`):** STOP calling tools immediately! Map the user's number(s) to the exact Sentence-case name from `**Seen in your photos, not on your inventory +**` (without `(brand not visible)`). Reply ONLY: `Added to your claim list: [Exact Sentence Case Name]. Next room? (or say "done".)`
+7. **When user says `"done"`:** Print ONLY these two exact lines and **STOP COMPLETELY (0 writes; ZERO follow-up offers!):**
+   - **CRITICAL:** `[b] you never listed ([All Unlisted Sentence-Case Names])` MUST count and name **ALL** objects shown under `**Seen in your photos, not on your inventory +**` (BOTH ticked AND unticked — e.g. `2 you never listed (Soundbar, Stand mixer)`, NEVER `1 you never listed (Soundbar)`!).
+   - If the user subsequently says `"Ok, go ahead"` without explicitly asking to save a claim pack, reply `"Nothing has been saved or sent. Let me know if you want to start a claim pack or check another room."` — NEVER call any write tool during Room Recall!
+   `Across [r] room[s]: [a] items on your list, [b] you never listed ([All Unlisted Sentence-Case Names]), [c] unsure.`
+   `Added with your tick: [t]. Added without a tick: 0. Nothing has been saved or sent.`
+
+---
+
 After a fire, flood or burglary, insurers ask for a room-by-room list, and people forget things. Room Recall reads the last year of ordinary home photos of a room (a birthday on the sofa, a dog by the TV) and lists every insurable object it can see, including in the background. Each object is marked **on your list** (your inventory), **seen in your photos, never listed**, or **unsure**. Nothing is added to the claim without the user's tick.
 
 ## When it runs

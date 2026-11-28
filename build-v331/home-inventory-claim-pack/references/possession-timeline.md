@@ -15,14 +15,15 @@ Every photo is then labelled:
 | Label | When |
 | --- | --- |
 | at home | its rounded position is the confirmed home cell or a neighbouring cell |
+| at home (session-anchored) | it has no GPS position, but its EXIF timestamp falls within 15 minutes of a confirmed home-cell photo (camera-clock heuristic, zero coordinates leave photo-agent; degrades to place not recorded if none) |
 | elsewhere | it has a position outside those cells |
-| place not recorded | it has no readable position, no home reference photo was confirmed, or the user chose not to use places |
+| place not recorded | it has no readable position (and no 15-minute home session anchor), no home reference photo was confirmed, or the user chose not to use places |
 
 ## The month strip
 
 - Window: the 12 calendar months ending with the current month (in Incident mode, ending with the month of the incident start).
-- Step 2 item-check searches the item's object word over the window (`search-picture` with `ai-object-name`, `start-time`, `end-time`, `page-size` 100, at most 3 pages). It reads `meta` on at most 5 photos per calendar month, newest first (at most 60 per item), and returns **counts per month** (at home, elsewhere, place not recorded) plus the newest photo at home and the newest photo overall, each with date and label. Photos count only when their EXIF capture date falls in the window, because the catalog does not say whether the time filters use capture or upload date. `total-judge` is not used.
-- One mark per month: **■** at least one photo at home; **○** photos only elsewhere; **?** photos only with place not recorded; **–** no photo.
+- Step 2 item-check searches the item's object word over the window (`search-picture` with `ai-object-name`, `start-time`, `end-time`, `page-size` 100, at most 3 pages). It reads `meta` on at most 5 photos per calendar month, newest first (at most 60 per item), and returns **counts per month** (at home, at home session-anchored, elsewhere, place not recorded) plus the newest photo at home and the newest photo overall, each with date and label. Photos count only when their EXIF capture date falls in the window, because the catalog does not say whether the time filters use capture or upload date. `total-judge` is not used.
+- One mark per month: **■** at least one photo at home (including `at home (session-anchored)`, kept explicit in text); **○** photos only elsewhere; **?** photos only with place not recorded; **–** no photo.
 - "Seen at home (last 12 months)" is the number of ■ months, written "k of 12". A ? month never counts as at home.
 - Below the table, each item gets one line: the facts in words first ("seen at home in [k] of the last 12 months · first seen [YYYY-MM-DD] · last at home [YYYY-MM-DD]"), with "not seen in [month YYYY]" when 1 to 3 months are missing, then the strip. In chat the words come alone, with human dates ("Seen at home in [k] of 12 months; not seen in [month]; last at home [Sun 18 Oct]"); the strip is shown only when the user asks for it.
 - `ug-photo timeline` is not used: the catalog marks it as a state change that needs workflow approval. The child returns month counts; the parent only reads them.
@@ -44,7 +45,7 @@ Object search works on item types, so a search for "watch" can return any watch.
 | Field | Rule |
 | --- | --- |
 | Last photo date (camera) | the newest EXIF capture date among the item's photos, YYYY-MM-DD; blank if no photo has an EXIF date, never the file date unless labelled "file date" |
-| Place | "at home", "elsewhere" or "place not recorded" for that newest photo. If it is not at home, add "; last at home [date]" and, when one exists, "; last photo elsewhere [date]" |
+| Place | "at home", "at home (session-anchored)", "elsewhere" or "place not recorded" for that newest photo. If it is not at home, add "; last at home [date]" and, when one exists, "; last photo elsewhere [date]" |
 | Seen at home (last 12 months) | "k of 12" |
 
 The claim letter's item block and schedule of loss use "Last photo date (camera): [date] · [place]". Nothing in the pack says "photographed at home" unless the place label is "at home".

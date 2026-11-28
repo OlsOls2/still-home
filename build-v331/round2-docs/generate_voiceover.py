@@ -22,24 +22,23 @@ INSTRUCTIONS = (
     "No hype, no exclamation-mark sales energy, clean crisp articulation on currency numbers and product terms, natural brief pauses between clauses."
 )
 
-# 9 exact beats synced to demo-video-script-v330.md (with clean 0.6s breathing gaps between beats)
+# 9 tightened beats synced to demo-video-script-v330.md (real iDX6011 Pro lands by 0:08; ~2:18 total runtime)
 BEATS = [
     ("01-hook",
-     "After a fire or burglary, your insurer asks for a list of everything you lost, and proof you owned it. "
-     "You won't remember half the room. Your photos already do."),
+     "After a fire or burglary, your insurer asks for a list of everything you lost — and proof you owned it. "
+     "You won't remember the room. Your photos already do."),
     ("02-hardware",
-     "This is Still Home, an Uliya Skill running on a real UGREEN iDX6011 Pro. "
-     "Using an open synthetic household of everyday photos, receipts, and a home policy — zero walk-throughs, zero setup."),
+     "This is Still Home, an Uliya Skill on a real UGREEN iDX6011 Pro — running on an open synthetic household of photos, receipts, and a policy. Zero setup."),
     ("03-first-proof",
      "Ask one question — no spreadsheet, no photo walk. "
-     "Still Home finds your laptop across eleven of the last twelve months at home, matches its receipt, flags it is over your fifteen-hundred-pound single-item limit, "
-     "and even proves the phone that never appeared in a single photo, straight from the original camera details of the pictures it took."),
+     "Still Home finds your laptop across eleven of twelve months at home, matches its receipt, flags it is over your fifteen-hundred-pound limit, "
+     "and even proves an unphotographed phone solely from the raw camera EXIF of the photos it took."),
     ("04-tonight-check",
      "Check the rest of the house, and Still Home gives you the truth before anything goes wrong: "
-     "twelve thousand five hundred and eighty-four pounds provable, and four thousand five hundred and ninety-eight pounds at risk tonight because your laptop and camera aren't specified on the schedule. "
-     "Three likely insurer questions, three weekend fixes, and one tap drafts the email to fix it."),
+     "twelve and a half thousand pounds provable, and four thousand six hundred pounds exposed tonight because your laptop and camera aren't specified. "
+     "Pre-loss PDF forensics, three weekend fixes, and one tap drafts the insurer email."),
     ("05-quick-save",
-     "Nothing changes without your say-so. Saving takes just two save prompts. "
+     "Nothing changes without your say-so. Saving takes just two to three save prompts. "
      "Your original photos and receipts are never touched — only fingerprinted with SHA-256 so you can prove later they were never edited."),
     ("06-burglary",
      "Now suppose the worst happens. Four replies — that's it. "
@@ -47,9 +46,9 @@ BEATS = [
      "re-verifies every exhibit against its pre-loss fingerprint, and writes a ready-to-check claim letter, schedule of loss, evidence index, and police serial list straight into File Manager."),
     ("07-room-recall",
      "Or after a fire, when you can't remember what was in the room: "
-     "Room Recall filters out holiday shots and post-fire photos, spots the soundbar and stand mixer hiding in the background, and adds nothing without your tick."),
+     "Room Recall filters out holiday and post-fire photos before vision, spots the soundbar and stand mixer in the background, and adds nothing without your tick."),
     ("08-scorecard",
-     "Every number on screen was measured on this iDX6011 Pro: zero static warnings, tampered receipts caught, prompt injection blocked, and all test data open to reproduce."),
+     "Every number on screen was measured on this iDX6011 Pro: zero static warnings, five of five experts, tampered receipts caught, and prompt injection blocked."),
     ("09-close",
      "Still Home: know what you could prove tonight — right on your own NAS."),
 ]

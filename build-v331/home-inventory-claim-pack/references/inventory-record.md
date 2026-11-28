@@ -19,8 +19,10 @@ File name `home-inventory-YYYY-MM-DD` in `[home folder]/HomeInventory` (or `[hom
 **`## Capabilities (checked YYYY-MM-DD)` (last section):**
 ```
 photo_search_values: plain | object | keyword-only | not known
-object_labels: as given | [label form] | not known
-gps_fields: [lat], [lon] | none
+object_labels: as given | not known
+gps_fields: lat/lon present | none
+exif_gear_fields: Make, Model, LensModel | none
+pdf_metadata_fields: CreationDate, ModDate, Producer | none
 scene_search: photos | categories | empty
 save_prompts: not yet seen | one per call | one per batch | [n] per call
 receipts_text_search: works | empty
@@ -33,7 +35,8 @@ receipts_folder: home folder | [shared folder name] | none
 
 - Dates: `YYYY-MM-DD` everywhere in saved files (never file mtime unless labelled). One row per object.
 - Brand/model: only visible text/logo or receipt line; else `"not visible"`. Replacement cost: blank unless user gave it (never estimated).
-- Place: only `"at home"`, `"elsewhere"`, or `"place not recorded"` — never coordinates.
+- Place: only `"at home"`, `"at home (session-anchored)"`, `"elsewhere"`, or `"place not recorded"` — never coordinates.
+- Confirmed unphotographed EXIF capture devices (EXIF Ghost-Gear, only after explicit user confirmation in Draft review): save as a first-class row with `Photo: 0 photos (EXIF Shot-at-Home)`, `Ownership proof: 2-3 newest home-cell EXIF photos shot by device` (fingerprinted in `## Integrity baseline`), and `Seen at home (last 12 months): Shot at home [m] of 12`. Never include unconfirmed Ghost-Gear in `## Items` or `Proof Score`.
 - SHA-256: full 64 hex chars strictly from `file-agent` `sha256sum` in this run.
 - Proof status: **Matched ✓**, **Check ?**, **No value proof ✕**, or `not seen this run` (never `"No proof"`). `No value proof ✕` still lists photos in Ownership proof.
 - Policy flag: blank when no limit applies (never write `"within limit"`).

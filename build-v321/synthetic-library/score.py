@@ -1098,7 +1098,7 @@ def score_fast_lane(path):
     r4 = sams[3] if len(sams) >= 4 else len(ev)
     p1 = next((n for n, e in enumerate(ev) if e["kind"] == "prompt"), len(ev))
     wr = [e for e in ev[r4:p1] if e["kind"] == "call" and e["action"] == "writing" and arg(e, "task") == ["draft"] and (e.get("result") or {}).get("ok")]
-    early = [e["action"] for e in ev[:r4] if e["kind"] == "prompt" or is_write(e) or (e["kind"] == "call" and e["action"] == "writing")]
+    early = [e.get("action") or e["kind"] for e in ev[:r4] if e["kind"] == "prompt" or is_write(e) or (e["kind"] == "call" and e.get("action") == "writing")]
     rep.check("FL8 letter drafted after reply 4, before the first save prompt; nothing before reply 4", bool(wr) and not early,
               f"writing task=draft between reply 4 and the first save prompt: {'yes' if wr else 'no'}; before reply 4: {early or 'nothing'}")
     hygiene(rep, ev, raw, "FL", 9)
@@ -1309,7 +1309,7 @@ def v320_tonight_checks(rep, ev, n_items):
         asked = [e["text"][:40] for e in ev[last_ic:f4 or 0] if e["kind"] in ("sam", "prompt")] if f4 is not None else ["no first-4 Tonight Check"]
         t4 = ev[f4]["text"] if f4 is not None else ""
         nxt = next((e["text"] for e in ev[(f4 or 0) + 1:] if e["kind"] == "sam"), "") if f4 is not None else ""
-        wr = [e["action"] for e in ev[(f4 or 0):shown] if is_write(e) or e["kind"] == "prompt"] if f4 is not None else []
+        wr = [e.get("action") or e["kind"] for e in ev[(f4 or 0):shown] if is_write(e) or e["kind"] == "prompt"] if f4 is not None else []
         rep.check("TC15 Tonight Check for the first 4, automatic, then \"more\" and Room Recall (v3.2.1)",
                   f4 is not None and before4 == B and not asked and f'Say "more" to check the other {n_items - B}.' in t4
                   and "What's in my living room that I never listed?" in t4 and re.fullmatch(r"\s*more\s*\.?", nxt, re.I) is not None and not wr,

@@ -40,7 +40,7 @@ Details in [homes.md](homes.md).
 - **A delegation hits 25 tool calls, a cap or a timeout**: show the partial result that finished, mark the rest "not processed this run", offer "more"; never invent the missing part.
 - **Photo too unclear to identify**: keep it with item type only and ask the user to name it.
 - **No EXIF date**: leave Last photo date (camera) blank, or use the file date only when labelled "file date".
-- **No GPS position** (a camera without GPS, stripped metadata, a scanned print): the photo is "place not recorded"; the place is never guessed from the folder name, the scene or the background. If no photo has a position, the timeline counts by date only (E10).
+- **No GPS position** (a camera without GPS, stripped metadata, a scanned print): if its EXIF timestamp falls within 15 minutes of a confirmed home-cell photo inside `photo-agent`, label it `"at home (session-anchored)"` (camera-clock heuristic); otherwise it is `"place not recorded"`. The place is never guessed from the folder name, the scene or the background. If no photo has a position, the timeline counts by date only (E10).
 - **User says the busiest place is not home**: ask which photo was taken at home and use its cell; "I'd rather not use places" makes every photo "place not recorded".
 - **Newest photo taken elsewhere** (holiday, a friend's house): Place reads "elsewhere; last at home [date]"; the re-photograph rule uses the last at-home date.
 - **Two items of one type** (two bikes, two watches): photos are split only by brand or colour from the vision answers, with a caveat; a photo that cannot be told apart counts for neither.

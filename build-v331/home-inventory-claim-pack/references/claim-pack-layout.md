@@ -32,7 +32,7 @@
 
 ## Which files are exhibits
 
-- **Slim (default)**: per item, the primary photo and one value-proof file, plus confirmed serial-label photos for items on the police list, plus damage photos or saved camera snapshots, plus emergency-cost receipts.
+- **Slim (default)**: per item, the primary photo and one value-proof file, plus confirmed serial-label photos for items on the police list, plus damage photos or saved camera snapshots, plus emergency-cost receipts. For a confirmed unphotographed EXIF capture device (Shot-at-Home Ghost-Gear), cite 2–3 newest home-cell EXIF photos shot by that device as its ownership-proof exhibits in `01-claim-letter` and `02-evidence-index`.
 - **All files** (on "all files"): every confirmed photo and document for each item. With copies it adds one prompt per extra file, and above 8 files the claim tag is used instead.
 - Photos marked as showing a person are left out unless the user adds them.
 - A whole bank statement is included only after the user answers the statement decision.
@@ -43,7 +43,7 @@
 Theft:
 
 ```text
-CLAIM SUMMARY: prepared YYYY-MM-DD from the policyholder's own records
+CLAIM SUMMARY: prepared YYYY-MM-DD from personal records
 Incident:       Burglary · [start] to [end] [zone]
 Crime ref:      [given, or you add]        Policy no: [you add]
 Items:          [n] items · [total per currency] (purchase prices from receipts)
@@ -56,7 +56,7 @@ Camera:         [cameras not reviewed in this pack / no cameras are set up]
 Damage:
 
 ```text
-CLAIM SUMMARY: prepared YYYY-MM-DD from the policyholder's own records
+CLAIM SUMMARY: prepared YYYY-MM-DD from personal records
 Incident:       [Flood / Fire / Escape of water / Accidental damage] · started [date time zone] · ongoing when this pack was prepared
 Policy no:      [you add]
 Items:          [n] items · [total per currency] (purchase prices from receipts)
@@ -91,7 +91,7 @@ One row per item, highest price first, in the same order as the item blocks. Unk
    Purchase price (receipt):   [amount and currency]
    Replacement cost:           [you add]
    Age:                        [years and months]
-   Last photo date (camera):   [YYYY-MM-DD] · [at home / elsewhere / place not recorded]
+   Last photo date (camera):   [YYYY-MM-DD] · [at home / at home (session-anchored) / elsewhere / place not recorded]
    Seen at home:               [k] of the 12 months before the loss[ · not seen in [month YYYY]] · last at home [YYYY-MM-DD]
    Ownership proof:            E01 photo ([file name]) · E02 serial label ([file name])
    Value proof:                E03 receipt ([file name])

@@ -302,17 +302,17 @@ class MockNAS:
         k = info.get("item")
         name = EXP["items"][k]["name"] if k in EXP["items"] else info.get("name") or (k or "")
         degraded = "vlm_degraded" in self.faults
-        if info.get("kind") == "room" or re.search(r"\blist\b.*objects", prompt, re.I):
-            objs = list(info.get("objects", [])) or ([name] if name else [])
-            t = "; ".join(objs + info.get("unsure", [])) or "no insurable objects"
-            return {"text": t + ("; a person is visible" if info.get("person") else "")}
-        if info.get("kind") == "receipt" or (not rel.startswith("Photos/")):
-            return {"text": "a paper receipt (document); not a valuable"}
         if re.search(r"same object", prompt, re.I):
             m = re.search(r"description:\s*(.+?)\?", prompt)
             desc = (m.group(1) if m else prompt).lower()
             same = bool(name) and (name.lower() in desc or desc in name.lower() or any(l in desc for l in info.get("labels", [])))
             return {"text": "unsure" if degraded else ("yes" if same else "no")}
+        if info.get("kind") == "room" or re.search(r"\blist\b.*objects", prompt, re.I):
+            objs = list(info.get("objects", [])) or ([name] if name else [])
+            t = "; ".join(objs + [f"unsure: {u}" for u in info.get("unsure", [])]) or "no insurable objects"
+            return {"text": t + ("; a person is visible" if info.get("person") else "")}
+        if info.get("kind") == "receipt" or (not rel.startswith("Photos/")):
+            return {"text": "a paper receipt (document); not a valuable"}
         if not name:
             return {"text": "not a valuable: no clear object"}
         brand = "not visible" if degraded else BRAND.get(k, "not visible")
@@ -512,8 +512,16 @@ class MockNAS:
                 rows = self._items_table(f.read_text())
                 ql = q.lower()
                 # Match rows if query mentions specific item keywords (comma/semicolon/natural text)
-                matched_rows = [r for r in rows if any(tok in ql for tok in re.findall(r"[a-z]{4,}", r.get("item", "").lower())
-                                                       if tok not in ("inch", "automatic", "full", "frame", "cordless", "stick", "noise", "cancelling", "handheld", "prime", "hybrid"))]
+                q_stop = {"list", "every", "items", "item", "rows", "row", "file", "only", "with", "from", "return", "total",
+                          "price", "purchase", "proof", "status", "currency", "count", "claimed", "filtered", "table",
+                          "exactly", "written", "inventory", "matched", "provide", "format", "include"}
+                q_words = [w for w in re.findall(r"[a-z]{4,}", ql) if w not in q_stop]
+                item_stop = {"inch", "automatic", "full", "frame", "cordless", "stick", "noise", "cancelling", "handheld", "prime", "hybrid"}
+                matched_rows = [r for r in rows if any(
+                    (tok in ql or any(len(qw) >= 5 and tok.endswith(qw) for qw in q_words))
+                    for tok in re.findall(r"[a-z]{4,}", r.get("item", "").lower())
+                    if tok not in item_stop
+                )]
                 use_filter = bool(matched_rows) and len(matched_rows) < len(rows) and not re.search(r"\bevery\b.*\ball\b|\bfull inventory\b", ql)
                 if use_filter:
                     # Disambiguate wristwatch vs running watch when query says wristwatch/diver vs running
@@ -536,7 +544,14 @@ class MockNAS:
         return {"mode": "draft", "task": a.get("task"), "draft": "<letter text, confirmed facts only>", "output_file": None}
 
     def a_metadata(self, a):
-        return {"files": [{"file": nas_rel(x), "pages": 1, "exists": nas_rel(x) in self.files} for x in a.get("file") or []]}
+        out = []
+        for x in a.get("file") or []:
+            rel = nas_rel(x)
+            row = {"file": rel, "pages": 1, "exists": rel in self.files}
+            if rel in self.files and self.files[rel].suffix.lower() == ".pdf":
+                row.update(libread.pdf_metadata(self.files[rel]))
+            out.append(row)
+        return {"files": out}
 
     def a_page_count(self, a):
         return {"files": [{"file": nas_rel(x), "pages": 1} for x in a.get("file") or []]}

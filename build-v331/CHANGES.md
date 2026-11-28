@@ -1,22 +1,23 @@
-# Changes in v3.3.1 (from v3.2.1)
+# Changes in v3.4.0 (from v3.3.1 / v3.2.1)
 
-Prepared for UGREEN Hackathon 2026 Final Round (Top 30) following 6-panel Council Round 18 review and multi-wave live-LLM compliance sweeps.
+Prepared for UGREEN Hackathon 2026 Final Round (Top 30) following multi-round independent Council reviews (Judges A & B, Principal Engineer, UI/UX & Art Director, Videographer & User Proxies) and live-LLM compliance sweeps.
 
-## New Capabilities & Differentiators
+## New Capabilities & Differentiators (v3.4.0)
 
-1. **EXIF Ghost-Gear Self-Proof (NAS-native `ug-photo` differentiator):** Uses unstripped `Make`/`Model` and `LensModel` EXIF from `photo-agent meta` inside the home GPS cell to prove high-value capture devices (phones, mirrorless cameras, lenses) that *never appear in photos because they took them*, then checks them against policy limits.
-2. **Money-First Tonight Check + Adjuster Red-Team + 1-Tap Specify-Items Email:** Leads with provable currency + exact policy exposure at risk tonight (`£4,598` over single-item limit + valuables cap excess), adds a quote-only 3-line **Adjuster Red-Team** pre-loss pushback check, and offers a 1-tap `"draft specify email"` for unspecified over-limit items.
-3. **Inline 12-Month At-Home Strip in Chat:** Renders `[■ ■ ■ ■ ■ – ■ ■ ■ ■ ■ ■]` directly inside First Proof chat output (no longer buried in a saved file).
-4. **2-Prompt Quick Save Default (down from 6):** Cuts first-save friction from 6 NAS prompts to `1 folder + 1 file = 2 save prompts` (3 if split over 8,000 chars); original-file tags and Photos album become clean opt-ins (`"yes, save with tags and album"`).
-5. **5th Expert (`ug-surveillance`) Read-Only Camera Check in Burglary Pack:** Runs `security-monitor-agent cameras` read-only during Step 15 (0 extra save prompts) so `03-incident-record` truthfully reports real camera status and uses all 5 Uliya expert domains end-to-end.
-6. **Optional Voice-Note Incident Intake (`ug-knowledge audio-transcription`):** Lets burglary/fire/flood users drop a voice memo path instead of typing while stressed.
-7. **`object-albums` Structured Step 1 & `collect-evidence` Receipt Fallback:** Queries `photo-agent object-albums` first to avoid blind keyword loops and group candidate photos cleanly by AI label; falls back to `knowledge-agent collect-evidence` when home-folder filename finds miss receipts.
+1. **Negative-Space Forensic Proof Graph (NAS-native differentiator):**
+   - **EXIF Ghost-Gear (Shot at Home):** Uses unstripped `Make`/`Model` and `LensModel` EXIF from `photo-agent meta` inside the home GPS cell to surface unphotographed capture devices (phones, mirrorless cameras, lenses) with their own Shot-at-Home monthly strip, cross-checked against policy limits. Unconfirmed Ghost-Gear stays in Draft Review opt-in so it never skews the main Proof Score until confirmed; once confirmed, it saves as a first-class inventory row (`Photo: 0 photos (EXIF Shot-at-Home)`) with 2–3 newest home-cell EXIF photos fingerprinted in `## Integrity baseline`.
+   - **±15 Min Cross-Device Session Anchoring:** Anchors GPS-less cameras to `"at home (session-anchored)"` inside `photo-agent` when a home-cell photo (or passed home session timestamp, zero coordinates) falls within ±15 minutes; degrades cleanly to `"place not recorded"` when none matches.
+   - **Pre-Loss Forensic Stress-Test (`ug-document metadata` — 35th catalog 2.0.0 action):** Runs read-only `document-agent metadata` on matched receipt PDFs to flag `ModDate > CreationDate` or editing producers pre-loss (with graceful `pdf_metadata_fields: none` fallback if UGOS omits Info-dict fields), plus chronology and soft away-from-home sub-limit checks.
+2. **Bespoke `STILL HOME // INSTRUMENT` Visual Identity (100% AI-Slop Purged):**
+   - Unified Braun/Swiss Daylight Ledger + Leica 35mm Darkroom Contact-Sheet art direction across Thumbnail, Devpost Gallery 1–4, 2-page A4 Swiss Hardware Manual Proposal PDF, and 1080p Video HUD Overlays / Scorecard / End Card (rendered via Headless Chrome with `Inter` + `IBM Plex Mono` and 100% real raw-smartphone synthetic UK terrace photography).
+3. **Money-First Tonight Check + 1-Tap Insurer Email + 2–3 Prompt Quick Save Default:**
+   - Leads with provable currency + exact policy exposure at risk tonight (`£12,584.92` / `£4,598` over Clause 4.2), offers 1-tap `"draft insurer email"`, and reduces first-save friction to `2` prompts (compact) or `3` prompts (`1 folder + 2 files` for 12-item split >8,000 chars); original-file tags and Photos album become clean opt-ins.
+4. **All 5 Uliya Expert Domains End-to-End:**
+   - Adds read-only `security-monitor-agent cameras` inside Burglary Fast Lane Step 15 (0 extra save prompts), optional voice-note incident intake (`ug-knowledge audio-transcription`), and `object-albums` structured Step 1 discovery.
 
-## Reliability, Prompt-Size & Compliance Fixes
+## Engineering, Reliability & Compliance Hardening
 
-- **Lean Default Path:** Moved 38 KB `references/validation.md` out of the Skill ZIP into `docs/validation.md`; compressed `SKILL.md`, `default-path.md`, and `inventory-record.md` (ZIP dropped from 105 KB → ~81 KB, `inventory-record.md` cut from 14.6 KB → 4.5 KB) to reduce small-model context truncations.
-- **Inline Playbooks for Burglary Fast Lane & Room Recall:** Added compact, self-contained playbooks directly in `SKILL.md` (and clarified never to use `knowledge-agent` to read Skill reference files) so mid/small models execute exact 4-reply Burglary Fast Lane and `search-screen` Room Recall even if they skip `read_reference`.
-- **Sequential Delegation & POSIX Quoting Gate:** Explicit sequential wait rule (eliminates unfilled `[bracket]` placeholders) and explicit POSIX single-quote apostrophe example (`Sam'"'"'s receipt.pdf`, forbidding invalid `\'`).
-- **Step 7 Batch Cap Fix:** Explicitly batches `file-agent` `stat` + `sha256sum` to **≤10 file paths per delegation** (≤20 tool calls, eliminating the 25-call cap breach).
-- **Cleaned Chat Leaks & Contradictions:** Removed `(Menu names pending NAS validation.)` from user-facing `conversation.md` templates and fixed the stale camera-prompt contradiction in `capability-map.md`.
-- **Synthetic Test Suite Hardening:** Fixed December `--as-of` clock wrap in `clock.py` (all 7 testing days `2026-11-28..2026-12-04` now pass), fixed Windows path separators in `generate.py`/`make_fixtures.py`, upgraded the 17 hero house/room/laptop-sighting photos to consistent raw-smartphone Victorian-terrace imagery with real unstripped camera/lens EXIF, and aligned `run-sheet-v330.md` to a two-phase, video-first schedule with an early PT burglary window (`05:00–05:45 PT`).
+- **JSON Apostrophe Truncation Elimination & `contentBytes` Gate:** Removed apostrophes from saved-file cover templates and instructed apostrophe-free prose inside `save-text`/`writing` payloads plus mandatory `contentBytes >= 400` post-write verification (eliminating silent `gpt-4.1` truncation on `01-claim-letter.md` and `02-evidence-index.md`).
+- **Scoped Step 0 Verbatim Return:** Eliminated `2,048`-token `file-agent` truncation by scoping Step 0 cleanly per mode (compact item list for Room Recall; claimed-item rows + baseline + seen-at-home + notify clause for Burglary/Incident).
+- **Exact Burglary Fast Lane & Room Recall Discipline:** Enforced non-skippable Message 2 crime-ref ask, exact Slim exhibit selection (only `## Integrity baseline` primary + serial + receipt), exact `FL5`/`FL6`/`C3`/`C13` formatting, compound-noun Room Recall matching (`console` → `Handheld games console`), Title Case tick echo, and hard stop after `"Done."`.
+- **Catalog 2.0.0 Fallback Matrix & Harness Hardening:** Updated `references/capability-map.md` to 35 actions with explicit `pending NAS validation` fallback rows for `ug-document metadata`, `exif_gear_fields`, and ±15 min session anchoring; fixed `harness/run.py` `[delegate]` column-0 `## ` escaping, `libread.pdf_metadata` + `nas.a_metadata` PDF Info-dict parsing, and `score.py` `KeyError: 'action'` edge guard.

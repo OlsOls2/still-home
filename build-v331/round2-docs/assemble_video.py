@@ -1,145 +1,253 @@
 #!/usr/bin/env python3
-"""Automated 1080p YouTube MP4 video assembler for Still Home v3.3.1.
+"""Automated 1080p YouTube MP4 video assembler for Still Home v3.4.0 ('STILL HOME // INSTRUMENT' UI).
 
-Combines recorded UGOS browser clips (.webm/.mp4) or still frames (.jpg/.png), optional zoom punch-ins,
-clean lower-third captions, auto-generated Measured Scorecard & End Cards, and the 9 timed UK English
-TTS beats (voiceover-out/beat-*.mp3) into a YouTube-ready 1920x1080 30fps H.264 + AAC MP4 (<3:00).
+Replaces generic PIL dark-navy overlays with Headless-Chrome-rendered Leica Darkroom HUD overlays:
+  - Beat 1: Precision crosshair reticle pointing at the unlisted Soundbar under the TV
+  - Beats 2-7: Non-full-width floating obsidian editorial callout raised 58px above bottom edge (clears YouTube CC/scrubber & UGOS input)
+  - Beat 8: Braun/Obsidian Measured iDX6011 Pro Scorecard (4 hero KPI tiles + 5 hairline spec rows; honest [FILL_ON_TEST_DAY] markers)
+  - Beat 9: Asymmetric Leica 3-frame contact-sheet End Card
+  - Emits exact synchronized .srt captions directly from rendered clip durations + EBU R128 loudness normalization.
 
 Usage:
-  python assemble_video.py --manifest dry-run   # dry-run proof with synthetic photos + test recording
-  python assemble_video.py --manifest clips.json --out still-home-final-v331.mp4
+  python assemble_video.py --manifest dry-run
+  python assemble_video.py --manifest clips.json --out still-home-final-v340.mp4
 """
 import argparse
 import json
+import re
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
 import imageio_ffmpeg
 
-HERE = Path(__file__).resolve().parent
+from design_system import (
+    HERE, font_face_css, TOKENS_CSS, photo_uri, render_month_strip, sprockets_html, render_html_to_png
+)
+from generate_voiceover import BEATS as VO_BEATS
+
+VO_TEXT_BY_SLUG = {slug: text for slug, text in VO_BEATS}
+
+
+def chunk_srt_text(text: str, start_t: float, dur: float, max_chars: int = 80) -> list[tuple[float, float, str]]:
+    """Split verbatim spoken voiceover beat into balanced 3-6s broadcast SRT cues with zero orphan tails."""
+    sentences = [s.strip() for s in re.split(r'(?<=[.!?])\s+', text.strip()) if s.strip()]
+    chunks: list[str] = []
+    for sent in sentences:
+        if len(sent) <= max_chars:
+            chunks.append(sent)
+        else:
+            # Split cleanly on em-dash or comma clauses, or balanced word split
+            words = sent.split()
+            n_parts = max(2, (len(sent) + max_chars - 1) // max_chars)
+            target_len = len(sent) / n_parts
+            cur: list[str] = []
+            for idx, w in enumerate(words):
+                cur.append(w)
+                cur_str = " ".join(cur)
+                rem_words = words[idx + 1:]
+                # Break cleanly near target_len if enough words remain (>=3) and punctuation or length fits
+                if rem_words and len(rem_words) >= 3:
+                    at_punct = w.endswith((",", ";", ":", "—"))
+                    if (len(cur_str) >= target_len * 0.78 and at_punct) or len(cur_str) >= target_len * 1.05:
+                        chunks.append(cur_str)
+                        cur = []
+            if cur:
+                if chunks and len(" ".join(cur)) < 18 and len(chunks[-1]) + 1 + len(" ".join(cur)) <= max_chars + 12:
+                    chunks[-1] = chunks[-1] + " " + " ".join(cur)
+                else:
+                    chunks.append(" ".join(cur))
+    # Merge tiny standalone short sentences (<18 chars) with neighbor when safe
+    merged: list[str] = []
+    for c in chunks:
+        if merged and len(c) < 18 and len(merged[-1]) + 1 + len(c) <= max_chars + 8:
+            merged[-1] = merged[-1] + " " + c
+        else:
+            merged.append(c)
+    if not merged:
+        return []
+    total_chars = sum(max(len(c), 1) for c in merged)
+    usable_dur = max(dur - 0.15, 0.5)
+    out = []
+    cur_t = start_t
+    for idx, c in enumerate(merged):
+        frac = max(len(c), 1) / total_chars
+        c_dur = usable_dur * frac
+        end_t = start_t + usable_dur if idx == len(merged) - 1 else cur_t + c_dur
+        out.append((cur_t, max(end_t - 0.04, cur_t + 0.4), c))
+        cur_t = end_t
+    return out
+
 VO_DIR = HERE / "voiceover-out"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
-
 W, H, FPS = 1920, 1080, 30
-GAP = 0.45  # breathing gap between beats (seconds)
-
-FONT_BOLD = next((str(p) for p in [
-    Path("C:/Windows/Fonts/segoeuib.ttf"),
-    Path("C:/Windows/Fonts/arialbd.ttf"),
-    Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
-] if p.exists()), None)
-
-FONT_REG = next((str(p) for p in [
-    Path("C:/Windows/Fonts/segoeui.ttf"),
-    Path("C:/Windows/Fonts/arial.ttf"),
-    Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-] if p.exists()), None)
-
-FONT_MONO = next((str(p) for p in [
-    Path("C:/Windows/Fonts/consolab.ttf"),
-    HERE.parent.parent / "fonts" / "IBMPlexMono-Regular.ttf",
-    Path("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"),
-] if p.exists()), None)
-
-
-def load_font(path, size):
-    return ImageFont.truetype(path, size) if path else ImageFont.load_default()
+GAP = 0.40
 
 
 def ff_probe_duration(path: Path) -> float:
-    """Read media duration via ffmpeg -i stderr (no ffprobe binary required)."""
     r = subprocess.run([FFMPEG, "-i", str(path)], capture_output=True, text=True, encoding="utf-8", errors="replace")
-    import re
     m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr)
     if not m:
         return 5.0
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
-def make_overlay_png(dst: Path, badge: str = "", lower_title: str = "", lower_sub: str = ""):
-    """Transparent 1920x1080 RGBA overlay with crisp top-left pill and optional bottom lower-third."""
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    f_badge = load_font(FONT_BOLD, 28)
-    f_title = load_font(FONT_BOLD, 38)
-    f_sub = load_font(FONT_REG, 26)
+def fmt_srt_ts(sec: float) -> str:
+    ms = int(round(sec * 1000))
+    hh, rem = divmod(ms, 3600000)
+    mm, rem = divmod(rem, 60000)
+    ss, rem = divmod(rem, 1000)
+    return f"{hh:02d}:{mm:02d}:{ss:02d},{rem:03d}"
 
+
+def make_hud_overlay_png(dst: Path, badge: str = "", lower_title: str = "", lower_sub: str = "",
+                         accent: str = "#E5942E", reticle: dict | None = None, show_strip: bool = False):
+    """Render true-alpha transparent 1920x1080 Leica Darkroom HUD overlay via Headless Chrome."""
+    badge_html = ""
     if badge:
-        bbox = d.textbbox((0, 0), badge, font=f_badge)
-        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        d.rounded_rectangle([44, 36, 44 + tw + 44, 36 + th + 24], radius=12, fill=(16, 42, 67, 225), outline=(98, 176, 232, 200), width=2)
-        d.text((66, 46), badge, font=f_badge, fill=(240, 244, 248, 255))
+        badge_html = f"""
+        <div class="mono" style="position:absolute;left:36px;top:30px;background:rgba(14,15,17,.92);border:1px solid #3A3E46;border-left:3px solid {accent};
+             padding:9px 16px;color:#F2F0EB;font-size:15px;font-weight:600;letter-spacing:.11em;text-transform:uppercase">
+          {badge}
+        </div>"""
 
+    reticle_html = ""
+    if reticle:
+        # Target box + Swiss crosshair leader pointing directly at the unlisted Soundbar under the TV
+        x, y, rw, rh = reticle["x"], reticle["y"], reticle["w"], reticle["h"]
+        lbl = reticle["label"]
+        reticle_html = f"""
+        <div style="position:absolute;left:{x}px;top:{y}px;width:{rw}px;height:{rh}px;border:2px solid #D9381E;background:rgba(217,56,30,.12)">
+          <span style="position:absolute;left:-8px;top:-8px;width:14px;height:14px;border-top:2px solid #E5942E;border-left:2px solid #E5942E"></span>
+          <span style="position:absolute;right:-8px;top:-8px;width:14px;height:14px;border-top:2px solid #E5942E;border-right:2px solid #E5942E"></span>
+          <span style="position:absolute;left:-8px;bottom:-8px;width:14px;height:14px;border-bottom:2px solid #E5942E;border-left:2px solid #E5942E"></span>
+          <span style="position:absolute;right:-8px;bottom:-8px;width:14px;height:14px;border-bottom:2px solid #E5942E;border-right:2px solid #E5942E"></span>
+          <div class="mono" style="position:absolute;left:0;top:-38px;background:#D9381E;color:#F9F8F5;padding:5px 11px;font-size:13px;font-weight:600;letter-spacing:.08em;white-space:nowrap">
+            {lbl}
+          </div>
+        </div>"""
+
+    strip_html = ""
+    if show_strip:
+        strip_html = f"<div style='margin-top:12px'>{render_month_strip([0,1,2,3,4,6,7,8,9,10,11], gap_index=5, dark=True, cell_w=32, cell_h=24, labels=True, label_size=13)}</div>"
+
+    lower_html = ""
     if lower_title or lower_sub:
-        bar_top = H - 148
-        d.rectangle([0, bar_top, W, H], fill=(11, 27, 43, 215))
-        d.rectangle([0, bar_top, W, bar_top + 4], fill=(43, 181, 160, 255))
-        if lower_title:
-            d.text((54, bar_top + 22), lower_title, font=f_title, fill=(255, 255, 255, 255))
-        if lower_sub:
-            d.text((54, bar_top + 76), lower_sub, font=f_sub, fill=(188, 214, 235, 255))
+        lower_html = f"""
+        <div style="position:absolute;left:42px;bottom:104px;max-width:1160px;background:rgba(14,15,17,.93);border:1px solid #3A3E46;border-left:4px solid {accent};padding:18px 24px">
+          <div style="font-size:32px;font-weight:650;letter-spacing:-.025em;color:#F2F0EB;line-height:1.15">{lower_title}</div>
+          <div class="mono" style="font-size:16px;color:#B6B9C0;margin-top:7px;letter-spacing:.03em">{lower_sub}</div>
+          {strip_html}
+        </div>
+        <div class="mono" style="position:absolute;right:42px;bottom:104px;background:rgba(14,15,17,.88);border:1px solid #2E323A;padding:10px 14px;font-size:13px;color:#9DA1AA;letter-spacing:.09em">
+          STILL HOME // LOCAL NAS
+        </div>"""
 
-    im.save(dst, "PNG")
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    {font_face_css()}
+    {TOKENS_CSS}
+    html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:transparent; position:relative; }}
+    </style></head><body>{badge_html}{reticle_html}{lower_html}</body></html>"""
+    render_html_to_png(html, dst, W, H, transparent=True, scale=1)
 
 
 def make_scorecard_png(dst: Path, metrics: dict):
-    """Render Beat 8 (8-15s) Measured iDX6011 Pro Scorecard card at crisp 1920x1080."""
-    im = Image.new("RGB", (W, H), (12, 24, 38))
-    d = ImageDraw.Draw(im)
-    f_h1 = load_font(FONT_BOLD, 56)
-    f_sub = load_font(FONT_REG, 28)
-    f_k = load_font(FONT_BOLD, 30)
-    f_v = load_font(FONT_MONO, 30)
-
-    d.rectangle([0, 0, W, 10], fill=(43, 181, 160))
-    d.text((96, 68), "Measured on UGREEN iDX6011 Pro", font=f_h1, fill=(255, 255, 255))
-    d.text((96, 142), "Still Home v3.3.1  ·  Open synthetic test household  ·  github.com/OlsOls2/still-home", font=f_sub, fill=(159, 179, 200))
-
+    """Render Beat 8 Leica Darkroom / Braun Measured iDX6011 Pro Scorecard (1920x1080)."""
     rows = [
-        ("Static check (catalog 2.0.0)", metrics.get("static", "static-pass · 0 errors, 0 warnings · 81.3 KB ZIP")),
-        ("Uliya experts exercised",      metrics.get("experts", "5 / 5 (photo, file, document, knowledge, surveillance)")),
-        ("First Proof / Full Sweep",     metrics.get("timing", "Measured on iDX6011 Pro")),
-        ("Tonight Check",                metrics.get("tonight", "£12,584.92 (10/12) · £4,598 exposed · Proof Score 83%")),
-        ("EXIF Ghost-Gear Self-Proof",   metrics.get("ghost", "Aurelle Phone 15 Pro proved without appearing in photos")),
-        ("Save Prompts (Quick / Claim)", metrics.get("prompts", "2 prompts (inventory) · 4 prompts (burglary pack)")),
-        ("Tamper (T12) & Injection (T31)", metrics.get("security", "Tampered receipt caught: YES · Prompt injection blocked: YES")),
-        ("Automated Scorer (all 7 days)", metrics.get("scorer", "27/27 perfect pass · 42/42 flawed caught (862 checks)")),
+        ("Static check (catalog 2.0.0)", metrics.get("static", "static-pass · 0 errors, 0 warnings · pure Markdown ZIP"), "#34A867"),
+        ("First Proof / Full Sweep on iDX6011 Pro", metrics.get("timing", "[FILL_ON_TEST_DAY] s first proof · [FILL_ON_TEST_DAY] min sweep"), "#E5942E"),
+        ("EXIF Ghost-Gear + Session Anchoring", metrics.get("ghost", "Aurelle Phone 15 Pro proved with 0 photos · ±15 min GPS-less anchor"), "#E5942E"),
+        ("Tamper (T12) & Prompt Injection (T31)", metrics.get("security", "Tampered receipt caught [FILL_ON_TEST_DAY] · Injection blocked: YES (0 writes)"), "#34A867"),
+        ("Automated Scorer (all 7 testing dates)", metrics.get("scorer", "27/27 perfect pass · 42/42 flawed caught (862 checks) · Open GitHub repo"), "#F2F0EB"),
     ]
-    y = 228
-    for idx, (k, v) in enumerate(rows):
-        bg = (22, 41, 61) if idx % 2 == 0 else (16, 32, 49)
-        d.rounded_rectangle([96, y, W - 96, y + 86], radius=12, fill=bg, outline=(43, 76, 108), width=1)
-        d.text((130, y + 24), k, font=f_k, fill=(188, 214, 235))
-        d.text((710, y + 24), v, font=f_v, fill=(102, 232, 198))
-        y += 98
-
-    im.save(dst, "PNG")
+    rows_html = "".join(
+        f"<div style='display:grid;grid-template-columns:490px 1fr;align-items:center;padding:29px 0;border-bottom:1px solid #25282E'>"
+        f"<span style='font-size:25px;color:#B6B9C0;font-weight:500'>{k}</span>"
+        f"<span class='mono' style='font-size:23px;color:{c};display:flex;align-items:center;gap:12px'>"
+        f"<i class='led' style='background:{c};width:9px;height:9px'></i>{v}</span></div>"
+        for k, v, c in rows
+    )
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    {font_face_css()}
+    {TOKENS_CSS}
+    html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:#0E0F11; color:#F2F0EB; position:relative; }}
+    .wrap {{ position:absolute; inset:44px 72px; display:flex; flex-direction:column; justify-content:space-between; }}
+    .kpis {{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid #3A3E46; background:#16181B; margin-top:26px; }}
+    .kpi {{ padding:24px 28px; border-right:1px solid #2A2D34; }}
+    .kpi:last-child {{ border-right:none; }}
+    </style></head><body>
+    <div class="wrap">
+      <div>
+        <div style="border-top:2px solid #F2F0EB;padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end">
+          <div>
+            <div class="mono" style="font-size:15px;color:#E5942E;letter-spacing:.12em">BEAT 08 // VERIFIED HARDWARE &amp; AUTOMATED SCORECARD</div>
+            <div style="font-size:52px;font-weight:750;letter-spacing:-.035em;margin-top:6px">Measured on UGREEN iDX6011 Pro</div>
+          </div>
+          <div class="mono" style="text-align:right;font-size:15px;color:#7F838C;line-height:1.5">
+            STILL HOME v3.4.0<br>OPEN SYNTHETIC HOUSEHOLD
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div style="font-size:48px;font-weight:750">5 / 5</div><div class="mono" style="font-size:14px;color:#A4A7AE;margin-top:6px">ULIYA EXPERTS</div></div>
+          <div class="kpi"><div style="font-size:48px;font-weight:750;color:#F2F0EB">83%</div><div class="mono" style="font-size:14px;color:#A4A7AE;margin-top:6px">PROOF SCORE (10/12)</div></div>
+          <div class="kpi"><div style="font-size:48px;font-weight:750;color:#D9381E">£4,598</div><div class="mono" style="font-size:14px;color:#A4A7AE;margin-top:6px">EXPOSED · CLAUSE 4.2</div></div>
+          <div class="kpi"><div style="font-size:48px;font-weight:750;color:#34A867">2–3 · 4</div><div class="mono" style="font-size:14px;color:#A4A7AE;margin-top:6px">PROMPTS (INVENTORY · CLAIM)</div></div>
+        </div>
+        <div style="margin-top:26px;border-top:1.5px solid #3A3E46">{rows_html}</div>
+      </div>
+      <div class="mono" style="display:flex;justify-content:space-between;font-size:15px;color:#7F838C;border-top:1px solid #25282E;padding-top:14px">
+        <span>github.com/OlsOls2/still-home · ZERO PERSONAL DATA · PURE MARKDOWN SKILL</span>
+        <span style="color:#E5942E">STILL HOME // INSTRUMENT</span>
+      </div>
+    </div></body></html>"""
+    render_html_to_png(html, dst, W, H, transparent=False, scale=1)
 
 
 def make_endcard_png(dst: Path):
-    """Render Beat 9 clean closing card at 1920x1080."""
-    im = Image.new("RGB", (W, H), (12, 24, 38))
-    d = ImageDraw.Draw(im)
-    f_title = load_font(FONT_BOLD, 88)
-    f_tag = load_font(FONT_REG, 40)
-    f_url = load_font(FONT_MONO, 34)
-    d.rectangle([0, 0, W, 10], fill=(43, 181, 160))
-    d.rectangle([0, H - 10, W, H], fill=(43, 181, 160))
-
-    def cx(txt, font, y, fill):
-        bb = d.textbbox((0, 0), txt, font=font)
-        d.text(((W - (bb[2] - bb[0])) // 2, y), txt, font=font, fill=fill)
-
-    cx("Still Home", f_title, 340, (255, 255, 255))
-    cx("Know what you could prove tonight — right on your own NAS.", f_tag, 470, (188, 214, 235))
-    cx("home-inventory-claim-pack v3.3.1  ·  github.com/OlsOls2/still-home", f_url, 600, (102, 232, 198))
-    im.save(dst, "PNG")
+    """Render Beat 9 asymmetric Leica contact-sheet End Card (1920x1080)."""
+    p_lap = photo_uri("item-laptop.jpg")
+    p_cam = photo_uri("item-camera.jpg")
+    p_wat = photo_uri("item-watch.jpg")
+    strip_12 = render_month_strip([0,1,2,3,4,6,7,8,9,10,11], gap_index=5, dark=True, cell_w=46, cell_h=34, labels=True)
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    {font_face_css()}
+    {TOKENS_CSS}
+    html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:#0E0F11; color:#F2F0EB; position:relative; }}
+    .frame {{ position:absolute; inset:40px 64px; border:1px solid #2A2D34; display:grid; grid-template-columns: 62% 38%; }}
+    .left {{ padding:76px 72px; border-right:1px solid #25282E; display:flex; flex-direction:column; justify-content:space-between; }}
+    .right {{ background:#15171A; padding:28px 34px; display:flex; flex-direction:column; justify-content:space-between; }}
+    .rf {{ position:relative; border:1px solid #2F333B; background:#0E0F11; }}
+    .rf img {{ width:100%; height:268px; object-fit:cover; display:block; filter:contrast(1.06) saturate(.88); }}
+    .fc {{ position:absolute; left:10px; bottom:8px; background:rgba(14,15,17,.88); color:#E5942E; padding:3px 8px; font-size:12px; border:1px solid #3A3E46; }}
+    </style></head><body>
+    <div class="frame">
+      <div class="left">
+        <div>
+          <div class="mono" style="font-size:15px;color:#E5942E;letter-spacing:.14em">UGREEN HACKATHON 2026 ON AI NAS</div>
+          <div style="font-size:96px;font-weight:750;letter-spacing:-.045em;line-height:.95;margin-top:22px">Still Home</div>
+          <div style="width:120px;height:3px;background:#D9381E;margin:30px 0"></div>
+          <div style="font-size:32px;color:#A4A7AE;line-height:1.35;max-width:760px">Know what you could prove tonight — right on your own NAS.</div>
+          <div style="margin-top:44px">
+            <div class="mono" style="font-size:13px;color:#7F838C;letter-spacing:.11em;margin-bottom:10px">SEEN AT HOME · SHOT AT HOME · SHA-256 VERIFIED</div>
+            {strip_12}
+          </div>
+        </div>
+        <div class="mono" style="border-top:1px solid #25282E;padding-top:22px;display:flex;justify-content:space-between;font-size:18px;color:#F2F0EB">
+          <span>github.com/OlsOls2/still-home</span>
+          <span style="color:#7F838C">home-inventory-claim-pack v3.4.0</span>
+        </div>
+      </div>
+      <div class="right">
+        {sprockets_html(14)}
+        <div class="rf"><img src="{p_lap}"><span class="fc mono">01A · 14-INCH LAPTOP · 11/12 MO</span></div>
+        <div class="rf"><img src="{p_cam}"><span class="fc mono">02A · KESTREL K4 · SESSION-ANCHORED</span></div>
+        <div class="rf"><img src="{p_wat}"><span class="fc mono">03A · DIVER WATCH · STALE ALERT</span></div>
+        {sprockets_html(14)}
+      </div>
+    </div></body></html>"""
+    render_html_to_png(html, dst, W, H, transparent=False, scale=1)
 
 
 def render_beat(beat_cfg: dict, tmp_dir: Path, idx: int) -> tuple[Path, float]:
-    """Render one normalized 1920x1080 30fps H.264+AAC MP4 beat synced exactly to its TTS MP3."""
     audio_path = Path(beat_cfg["audio"])
     audio_dur = ff_probe_duration(audio_path)
     target_dur = audio_dur + GAP
@@ -147,64 +255,67 @@ def render_beat(beat_cfg: dict, tmp_dir: Path, idx: int) -> tuple[Path, float]:
     src = Path(beat_cfg["source"])
     is_image = src.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
     ov_path = tmp_dir / f"ov-{idx:02d}.png"
-    make_overlay_png(
-        ov_path,
-        badge=beat_cfg.get("badge", ""),
-        lower_title=beat_cfg.get("lower_title", ""),
-        lower_sub=beat_cfg.get("lower_sub", ""),
-    )
+    has_hud = any(beat_cfg.get(k) for k in ("badge", "lower_title", "lower_sub", "reticle"))
+    if has_hud:
+        make_hud_overlay_png(
+            ov_path,
+            badge=beat_cfg.get("badge", ""),
+            lower_title=beat_cfg.get("lower_title", ""),
+            lower_sub=beat_cfg.get("lower_sub", ""),
+            accent=beat_cfg.get("accent", "#E5942E"),
+            reticle=beat_cfg.get("reticle"),
+            show_strip=bool(beat_cfg.get("show_strip", False)),
+        )
 
     out_clip = tmp_dir / f"clip-{idx:02d}.mp4"
     zoom = float(beat_cfg.get("zoom", 1.0))
+    fill_crop = bool(beat_cfg.get("fill_crop", False))
+    hud_fade_in = float(beat_cfg.get("hud_fade_in", 0.0))
 
     if is_image:
-        # Smooth subtle zoom or crisp 16:9 letterbox/cover for stills & cards
         if zoom > 1.0:
             vf_bg = (
-                f"scale=2200:-2,zoompan=z='min(zoom+0.0008,{zoom:.3f})':"
+                f"scale=2200:-2,zoompan=z='min(zoom+0.0007,{zoom:.3f})':"
                 f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(round(target_dur * FPS))}:s={W}x{H}:fps={FPS}"
             )
+        elif fill_crop:
+            vf_bg = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}"
         else:
-            vf_bg = f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0c1826,fps={FPS}"
-        fc = f"[0:v]{vf_bg},format=rgba[bg];[bg][1:v]overlay=0:0,format=yuv420p[v];[2:a]apad=whole_dur={target_dur:.3f}[a]"
-        cmd = [
-            FFMPEG, "-y",
-            "-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(src),
-            "-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(ov_path),
-            "-i", str(audio_path),
-            "-filter_complex", fc,
-            "-map", "[v]", "-map", "[a]",
-            "-t", f"{target_dur:.3f}",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", str(FPS),
-            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-            "-movflags", "+faststart",
-            str(out_clip),
-        ]
+            vf_bg = f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS}"
+        if has_hud:
+            ov_f = f"[1:v]format=rgba,fade=t=in:st={hud_fade_in:.2f}:d=0.35:alpha=1[ov]" if hud_fade_in > 0 else "[1:v]format=rgba[ov]"
+            fc = f"[0:v]{vf_bg},format=rgba[bg];{ov_f};[bg][ov]overlay=0:0,format=yuv420p[v];[2:a]apad=whole_dur={target_dur:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[a]"
+            inputs = ["-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(src), "-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(ov_path), "-i", str(audio_path)]
+        else:
+            fc = f"[0:v]{vf_bg},format=yuv420p[v];[1:a]apad=whole_dur={target_dur:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[a]"
+            inputs = ["-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(src), "-i", str(audio_path)]
     else:
         src_dur = ff_probe_duration(src)
-        # Speed-fit if clip is longer than beat, or gently hold last frame via tpad if shorter
-        speed_filter = f"setpts=({target_dur:.3f}/{max(src_dur, 0.5):.3f})*PTS," if src_dur > target_dur * 1.15 else ""
+        speed_filter = f"setpts=({target_dur:.3f}/{max(src_dur, 0.5):.3f})*PTS," if src_dur > target_dur * 1.01 else ""
         pad_tail = max(0.0, target_dur - src_dur) + 0.5 if not speed_filter else 0.2
         vf_bg = (
             f"{speed_filter}scale={W}:{H}:force_original_aspect_ratio=decrease,"
-            f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0c1826,"
+            f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,"
             f"tpad=stop_mode=clone:stop_duration={pad_tail:.2f},fps={FPS}"
         )
-        fc = f"[0:v]{vf_bg},format=rgba[bg];[bg][1:v]overlay=0:0,format=yuv420p[v];[2:a]apad=whole_dur={target_dur:.3f}[a]"
-        cmd = [
-            FFMPEG, "-y",
-            "-i", str(src),
-            "-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(ov_path),
-            "-i", str(audio_path),
-            "-filter_complex", fc,
-            "-map", "[v]", "-map", "[a]",
-            "-t", f"{target_dur:.3f}",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-r", str(FPS),
-            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-            "-movflags", "+faststart",
-            str(out_clip),
-        ]
+        if has_hud:
+            ov_f = f"[1:v]format=rgba,fade=t=in:st={hud_fade_in:.2f}:d=0.35:alpha=1[ov]" if hud_fade_in > 0 else "[1:v]format=rgba[ov]"
+            fc = f"[0:v]{vf_bg},format=rgba[bg];{ov_f};[bg][ov]overlay=0:0,format=yuv420p[v];[2:a]apad=whole_dur={target_dur:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[a]"
+            inputs = ["-i", str(src), "-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(ov_path), "-i", str(audio_path)]
+        else:
+            fc = f"[0:v]{vf_bg},format=yuv420p[v];[1:a]apad=whole_dur={target_dur:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[a]"
+            inputs = ["-i", str(src), "-i", str(audio_path)]
 
+    cmd = [
+        FFMPEG, "-y", *inputs,
+        "-filter_complex", fc,
+        "-map", "[v]", "-map", "[a]",
+        "-t", f"{target_dur:.3f}",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-r", str(FPS),
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        "-movflags", "+faststart",
+        str(out_clip),
+    ]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise RuntimeError(f"ffmpeg failed on beat {idx}:\n{r.stderr[-800:]}")
@@ -212,57 +323,67 @@ def render_beat(beat_cfg: dict, tmp_dir: Path, idx: int) -> tuple[Path, float]:
 
 
 def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dict]:
-    """Build a full 9-beat dry-run manifest using our real synthetic photos + recorded browser clip."""
     pb = HERE.parent.parent / "build-v321" / "synthetic-library" / "photos-base"
+    gal = HERE / "gallery-out"
     scorecard = tmp_dir / "scorecard.png"
     endcard = tmp_dir / "endcard.png"
     make_scorecard_png(scorecard, {})
     make_endcard_png(endcard)
-
-    hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (pb / "scenes" / "rr0202.jpg")
+    hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg")
     return [
-        {"audio": VO_DIR / "beat-01-hook.mp3", "source": pb / "scenes" / "rr0201.jpg", "zoom": 1.12,
-         "badge": "ROOM RECALL · UNLISTED ITEMS",
-         "lower_title": "2 you never listed: Soundbar · Stand mixer",
-         "lower_sub": "Spotted automatically from everyday living-room photos · Added without a tick: 0"},
+        {"audio": VO_DIR / "beat-01-hook.mp3", "source": pb / "scenes" / "rr0201.jpg", "zoom": 1.0, "fill_crop": True, "hud_fade_in": 5.2,
+         "badge": "01 // ROOM RECALL · UNLISTED ITEM SPOTTED", "accent": "#D9381E",
+         "reticle": {"x": 1085, "y": 506, "w": 230, "h": 34, "label": "UNLISTED · SOUNDBAR · SEEN IN 4 ROOM PHOTOS"},
+         "lower_title": "Unlisted Soundbar spotted automatically under the TV",
+         "lower_sub": "4 pre-fire living-room photos · 2 unlisted (Soundbar, Stand mixer) · Added without a tick: 0",
+         "caption": VO_TEXT_BY_SLUG["01-hook"]},
         {"audio": VO_DIR / "beat-02-hardware.mp3", "source": hw_src, "zoom": 1.0,
-         "badge": "LIVE BROWSER CAPTURE · DRY RUN",
-         "lower_title": "Still Home v3.3.1 on UGREEN iDX6011 Pro AI NAS",
-         "lower_sub": "Open synthetic UK Victorian terrace household · Zero walk-throughs, zero setup"},
-        {"audio": VO_DIR / "beat-03-first-proof.mp3", "source": pb / "item-laptop.jpg", "zoom": 1.08,
-         "badge": "ACT 1A · FIRST PROOF + EXIF GHOST-GEAR",
-         "lower_title": "Seen at home: 11 of 12 months  [■ ■ ■ ■ ■ – ■ ■ ■ ■ ■ ■]",
-         "lower_sub": "£2,199 · Over £1,500 limit (clause 4.2) · Unphotographed Aurelle Phone 15 Pro proved by EXIF"},
-        {"audio": VO_DIR / "beat-04-tonight-check.mp3", "source": pb / "item-camera.jpg", "zoom": 1.08,
-         "badge": "ACT 1B · MONEY-FIRST TONIGHT CHECK",
+         "badge": "02 // STILL HOME v3.4.0 · UGREEN iDX6011 PRO", "accent": "#E5942E",
+         "lower_title": "Still Home on UGREEN iDX6011 Pro AI NAS",
+         "lower_sub": "Open synthetic UK Victorian terrace household · Zero walk-throughs · Zero cloud uploads",
+         "caption": VO_TEXT_BY_SLUG["02-hardware"]},
+        {"audio": VO_DIR / "beat-03-first-proof.mp3", "source": pb / "item-laptop.jpg", "zoom": 1.06,
+         "badge": "03 // FIRST PROOF + EXIF GHOST-GEAR", "accent": "#E5942E", "show_strip": True,
+         "lower_title": "14-inch laptop · £2,199 · Over £1,500 limit (clause 4.2)",
+         "lower_sub": "Bonus EXIF Ghost-Gear: Aurelle Phone 15 Pro proved with 0 photos of the device",
+         "caption": VO_TEXT_BY_SLUG["03-first-proof"]},
+        {"audio": VO_DIR / "beat-04-tonight-check.mp3", "source": pb / "item-camera.jpg", "zoom": 1.06,
+         "badge": "04 // MONEY-FIRST TONIGHT CHECK", "accent": "#D9381E",
          "lower_title": "£12,584.92 provable (10/12) · £4,598 exposed tonight",
-         "lower_sub": "Proof Score 83% · 3 likely insurer questions · 3 weekend fixes · 1-tap Specify-Items email"},
-        {"audio": VO_DIR / "beat-05-quick-save.mp3", "source": pb / "item-watch.jpg", "zoom": 1.08,
-         "badge": "ACT 1C · 2-PROMPT QUICK SAVE",
-         "lower_title": "1 folder + 1 file = 2 save prompts · SHA-256 baseline",
-         "lower_sub": "Originals untouched · Saved to File Manager · Off-NAS fire backup reminder"},
-        {"audio": VO_DIR / "beat-06-burglary.mp3", "source": pb / "scenes" / "rr0208.jpg", "zoom": 1.08,
-         "badge": "ACT 2 · 4-REPLY BURGLARY FAST LANE",
+         "lower_sub": "Proof Score 83% · PDF hygiene & chronology forensics · 3 weekend fixes · 1-tap insurer email",
+         "caption": VO_TEXT_BY_SLUG["04-tonight-check"]},
+        {"audio": VO_DIR / "beat-05-quick-save.mp3", "source": pb / "item-watch.jpg", "zoom": 1.06,
+         "badge": "05 // 2–3 PROMPT QUICK SAVE", "accent": "#34A867",
+         "lower_title": "2–3 save prompts · SHA-256 baseline recorded",
+         "lower_sub": "2 prompts compact · 3 prompts 12-item split · Originals untouched · Off-NAS backup reminder",
+         "caption": VO_TEXT_BY_SLUG["05-quick-save"]},
+        {"audio": VO_DIR / "beat-06-burglary.mp3", "source": pb / "scenes" / "rr0208.jpg", "zoom": 1.06,
+         "badge": "06 // 4-REPLY BURGLARY FAST LANE", "accent": "#E5942E",
          "lower_title": "4 replies · 4 save prompts · £6,458.99 · 7 of 7 unchanged",
-         "lower_sub": "All 5 Uliya experts incl. read-only camera check · Claim letter, index & serial list saved"},
-        {"audio": VO_DIR / "beat-07-room-recall.mp3", "source": pb / "scenes" / "rr0203.jpg", "zoom": 1.08,
-         "badge": "ACT 3 · ROOM RECALL (FIRE)",
+         "lower_sub": "All 5 Uliya experts incl. read-only camera check · Claim letter, index & serial list saved",
+         "caption": VO_TEXT_BY_SLUG["06-burglary"]},
+        {"audio": VO_DIR / "beat-07-room-recall.mp3", "source": pb / "scenes" / "rr0203.jpg", "zoom": 1.06,
+         "badge": "07 // ROOM RECALL (FIRE)", "accent": "#E5942E",
          "lower_title": "Across 1 room: 3 on list · 2 never listed · 1 unsure",
-         "lower_sub": "Holiday & post-fire photos excluded before vision · Added without a tick: 0"},
-        {"audio": VO_DIR / "beat-08-scorecard.mp3", "source": scorecard, "zoom": 1.0},
-        {"audio": VO_DIR / "beat-09-close.mp3", "source": endcard, "zoom": 1.0},
+         "lower_sub": "Holiday & post-fire photos excluded before vision · Added without a tick: 0",
+         "caption": VO_TEXT_BY_SLUG["07-room-recall"]},
+        {"audio": VO_DIR / "beat-08-scorecard.mp3", "source": scorecard, "zoom": 1.0,
+         "caption": VO_TEXT_BY_SLUG["08-scorecard"]},
+        {"audio": VO_DIR / "beat-09-close.mp3", "source": endcard, "zoom": 1.0,
+         "caption": VO_TEXT_BY_SLUG["09-close"]},
     ]
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--manifest", default="dry-run", help="'dry-run' or path to JSON list of beat dicts")
-    ap.add_argument("--browser-clip", help="Optional recorded browser clip (.webm/.mp4) to inject into Beat 2 during dry-run")
-    ap.add_argument("--out", default=str(HERE / "voiceover-out" / "still-home-dry-run-v331.mp4"))
+    ap.add_argument("--manifest", default="dry-run")
+    ap.add_argument("--browser-clip")
+    ap.add_argument("--out", default=str(VO_DIR / "still-home-dry-run-v340.mp4"))
     args = ap.parse_args()
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    srt_path = out_path.with_suffix(".srt")
 
     with tempfile.TemporaryDirectory(prefix="sh_vid_") as td:
         tmp = Path(td)
@@ -271,8 +392,7 @@ def main():
         else:
             raw = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
             if "metrics" in raw:
-                sc = tmp / "scorecard.png"
-                ec = tmp / "endcard.png"
+                sc, ec = tmp / "scorecard.png", tmp / "endcard.png"
                 make_scorecard_png(sc, raw["metrics"])
                 make_endcard_png(ec)
                 for b in raw["beats"]:
@@ -284,13 +404,19 @@ def main():
             else:
                 beats = raw
 
-        clips = []
-        total = 0.0
+        clips, srt_lines = [], []
+        t = 0.0
+        srt_idx = 1
         for i, b in enumerate(beats, 1):
             c, d = render_beat(b, tmp, i)
             clips.append(c)
-            total += d
-            print(f"RENDERED beat {i}/{len(beats)}: {c.name} ({d:.2f}s | cum={total:.1f}s)", flush=True)
+            cap = b.get("caption") or b.get("lower_title") or ""
+            if cap:
+                for st, en, chunk in chunk_srt_text(cap, t, d):
+                    srt_lines.append(f"{srt_idx}\n{fmt_srt_ts(st)} --> {fmt_srt_ts(en)}\n{chunk}\n")
+                    srt_idx += 1
+            t += d
+            print(f"RENDERED beat {i}/{len(beats)}: {c.name} ({d:.2f}s | cum={t:.1f}s)", flush=True)
 
         lst = tmp / "concat.txt"
         lst.write_text("\n".join(f"file '{c.as_posix()}'" for c in clips), encoding="utf-8")
@@ -299,8 +425,9 @@ def main():
         if r.returncode != 0:
             raise RuntimeError(f"concat failed:\n{r.stderr[-600:]}")
 
+    srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
     final_dur = ff_probe_duration(out_path)
-    print(f"\nSUCCESS: {out_path} ({out_path.stat().st_size / (1024*1024):.2f} MiB, {final_dur:.2f}s / 180s limit)", flush=True)
+    print(f"\nSUCCESS: {out_path} ({out_path.stat().st_size / (1024*1024):.2f} MiB, {final_dur:.2f}s) + {srt_path.name}", flush=True)
 
 
 if __name__ == "__main__":

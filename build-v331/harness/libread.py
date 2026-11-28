@@ -64,3 +64,14 @@ def pdf_lines(path):
         for t in re.findall(rb"\(((?:\\.|[^\\)])*)\)\s*Tj", s):
             out.append(re.sub(r"\\(.)", r"\1", t.decode("latin1")))
     return out
+
+
+def pdf_metadata(path):
+    """Extract PDF Info-dict metadata (/CreationDate, /ModDate, /Creator, /Producer) from raw PDF bytes."""
+    b = open(path, "rb").read()
+    out = {}
+    for key in ("CreationDate", "ModDate", "Creator", "Producer", "Author"):
+        m = re.search(rf"/{key}\s*\(((?:\\.|[^\\)])*)\)".encode(), b)
+        if m:
+            out[key] = re.sub(r"\\(.)", r"\1", m.group(1).decode("latin1"))
+    return out

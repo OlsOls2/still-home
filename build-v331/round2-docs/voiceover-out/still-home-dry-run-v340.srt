@@ -1,0 +1,123 @@
+1
+00:00:00,000 --> 00:00:04,639
+After a fire or burglary, your insurer asks for a list of
+
+2
+00:00:04,679 --> 00:00:08,333
+everything you lost — and proof you owned it.
+
+3
+00:00:08,373 --> 00:00:10,632
+You won't remember the room.
+
+4
+00:00:10,672 --> 00:00:12,520
+Your photos already do.
+
+5
+00:00:12,710 --> 00:00:19,278
+This is Still Home, an Uliya Skill on a real UGREEN iDX6011 Pro —
+
+6
+00:00:19,318 --> 00:00:27,920
+running on an open synthetic household of photos, receipts, and a policy. Zero setup.
+
+7
+00:00:28,110 --> 00:00:31,896
+Ask one question — no spreadsheet, no photo walk.
+
+8
+00:00:31,936 --> 00:00:37,206
+Still Home finds your laptop across eleven of twelve months at home,
+
+9
+00:00:37,246 --> 00:00:42,750
+matches its receipt, flags it is over your fifteen-hundred-pound limit,
+
+10
+00:00:42,790 --> 00:00:50,090
+and even proves an unphotographed phone solely from the raw camera EXIF of the photos it took.
+
+11
+00:00:50,280 --> 00:00:56,500
+Check the rest of the house, and Still Home gives you the truth before anything goes
+
+12
+00:00:56,540 --> 00:01:02,984
+wrong: twelve and a half thousand pounds provable, and four thousand six hundred pounds
+
+13
+00:01:03,024 --> 00:01:07,753
+exposed tonight because your laptop and camera aren't specified.
+
+14
+00:01:07,793 --> 00:01:11,033
+Pre-loss PDF forensics, three weekend fixes,
+
+15
+00:01:11,073 --> 00:01:13,790
+and one tap drafts the insurer email.
+
+16
+00:01:13,980 --> 00:01:17,045
+Nothing changes without your say-so.
+
+17
+00:01:17,085 --> 00:01:20,840
+Saving takes just two to three save prompts.
+
+18
+00:01:20,880 --> 00:01:25,412
+Your original photos and receipts are never touched —
+
+19
+00:01:25,452 --> 00:01:32,140
+only fingerprinted with SHA-256 so you can prove later they were never edited.
+
+20
+00:01:32,330 --> 00:01:34,487
+Now suppose the worst happens.
+
+21
+00:01:34,527 --> 00:01:36,317
+Four replies — that's it.
+
+22
+00:01:36,357 --> 00:01:41,297
+Still Home skips the chit-chat, gives you the first-hours checklist,
+
+23
+00:01:41,337 --> 00:01:46,935
+checks your cameras read-only, re-verifies every exhibit against its pre-loss
+
+24
+00:01:46,975 --> 00:01:52,207
+fingerprint, and writes a ready-to-check claim letter, schedule of loss,
+
+25
+00:01:52,247 --> 00:01:57,040
+evidence index, and police serial list straight into File Manager.
+
+26
+00:01:57,230 --> 00:02:01,786
+Or after a fire, when you can't remember what was in the room:
+
+27
+00:02:01,826 --> 00:02:06,753
+Room Recall filters out holiday and post-fire photos before vision,
+
+28
+00:02:06,793 --> 00:02:13,350
+spots the soundbar and stand mixer in the background, and adds nothing without your tick.
+
+29
+00:02:13,540 --> 00:02:21,562
+Every number on screen was measured on this iDX6011 Pro: zero static warnings,
+
+30
+00:02:21,602 --> 00:02:29,520
+five of five experts, tampered receipts caught, and prompt injection blocked.
+
+31
+00:02:29,710 --> 00:02:35,220
+Still Home: know what you could prove tonight — right on your own NAS.

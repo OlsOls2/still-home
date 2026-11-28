@@ -1,6 +1,6 @@
 # Capability map
 
-Every action below was checked against the official capability catalog (catalogVersion 2.0.0, `data/capability-catalog.json` in the Uliya Skill kit): CLI, owning agent, action name, parameter names and enum values, effect and approval type. The parent Skill only delegates; child experts choose and run the actions. 34 actions in 7 CLIs. Version 3.2.0 adds one read action, ug-photo search-hint, for the probe's search-word check; versions 3.0.0 and 3.1.0 added none: the Probe, Step H, the first proof, Room Recall, the burglary fast lane with default copies or a claim tag, the totals re-read, the save check and home labels reuse actions already listed. Step names: **P** Probe, **H** home place, **F** first proof, **PC** Proof Check, **SC** save check, **RR** totals re-read; numbers are the SKILL.md steps (12 covers cameras and the damage path).
+Every action below was checked against the official capability catalog (catalogVersion 2.0.0, `data/capability-catalog.json` in the Uliya Skill kit): CLI, owning agent, action name, parameter names and enum values, effect and approval type. The parent Skill only delegates; child experts choose and run the actions. 36 actions in 7 CLIs. Version 3.4.0 adds ug-document metadata for pre-loss PDF metadata hygiene (Step 4b) and documents ug-knowledge collect-evidence for empty-folder fallback discovery; version 3.2.0 added ug-photo search-hint for the probe's search-word check. Step names: **P** Probe, **H** home place, **F** first proof, **PC** Proof Check, **SC** save check, **RR** totals re-read; numbers are the SKILL.md steps (12 covers cameras and the damage path).
 
 ## Actions used
 
@@ -32,10 +32,12 @@ Every action below was checked against the official capability catalog (catalogV
 | | tag-add-file | state-change / conditional | path (repeatable), tag-id | 8, 15 (claim tag) |
 | | tag-filter | read / none | tag-id | 9 |
 | ug-document → document-agent | extract | read / none | query, file, schema receipt, max-files (catalog 1..500; this Skill uses 100, first proof 20) | F, 4, 10, 12, PC |
+| | metadata | read / none | file (PDF creation/modification dates & producer hygiene check, v3.4.0) | 4b |
 | | reconcile | read / none | query, file (repeatable), max-files (catalog 1..200) | 4, 5b |
 | | qa | read / none | query, file, intent extraction, answer-mode list or table | F (single-item limit and specified items, on a yes), 4, 5, 5b (fallback), RR (8, 9, PC) |
 | | writing | mixed / gateway | task draft, style formal, query or content | 14 |
 | ug-knowledge → knowledge-agent | save-text | state-change / workflow | path, content, filename-hint; returns verified, outputFile, contentBytes | 8, 15, after-pack offers (04-camera-events, 05-copy-record, 06-additional-items) |
+| | collect-evidence | read / none | query (fallback discovery only when home-folder document find returns zero files) | F (empty-docs fallback) |
 | | audio-transcription | read / none | path | optional voice note |
 | ug-surveillance → security-monitor-agent | cameras | read / none | status 0..3, include-deleted true | 12 (after the pack, on a yes) |
 | | event-timeline | read / none | start-time, end-time, timezone, camera-id (repeatable), limit | 12 |
@@ -81,6 +83,9 @@ Used only in the way the catalog documents. Where behaviour is not documented, t
 | Same claim built twice (3.1.0) | mkdir parents true succeeds on an existing folder; save-text on an existing name is not documented | Step 0 lists the Claims folder; a second pack for the same start date goes in Claim-[date]-2 (then -3), so nothing lands beside an earlier pack. |
 | Which model reads the files (3.1.0) | no catalog action reports the assistant's model or provider; vision-vlm only accepts a model input | The Skill never infers it. "Nothing leaves your NAS" is said only after the user says the on-device model is in use (`model: on-device (user said)`); otherwise the neutral line and [disclosures.md](disclosures.md). |
 | Totals re-read (3.1.0) | qa reads documents; whether it reads Markdown saved by save-text is not documented | After a save, and before a Quick pack total is announced, qa re-reads the saved inventory's Items table and its total; the parent shows the re-read figure and names any row that differs. If qa cannot read the file, the parent's own figure is shown and the re-read is skipped. Pending NAS validation. |
+| PDF metadata hygiene (3.4.0) | ug-document metadata takes repeatable file (read/none); outputStatus is unknown and PDF Info-dict keys (CreationDate, ModDate, Creator, Producer) are not documented | Step 4b inspects matched receipt PDFs. If UGOS omits PDF Info fields, cache `pdf_metadata_fields: none`, skip PDF-edit flags silently, and keep stat + chronology checks. Never invent forensic alerts. Pending NAS validation. |
+| Camera and lens EXIF for Ghost-Gear (3.4.0) | ug-photo meta outputStatus is unknown; exact Make, Model and LensModel field names are not documented | Step H and Stage 2 check Make/Model and LensModel inside the home cell. If UGOS omits camera/lens EXIF, cache `exif_gear_fields: none` and skip EXIF Ghost-Gear silently. Unconfirmed Ghost-Gear never alters the main item count or Proof Score until confirmed. Pending NAS validation. |
+| Cross-device 15-minute session anchoring (3.4.0) | meta EXIF timestamps depend on each camera clock (clock skew or DST offset possible) | For GPS-less photos within 15 minutes of a confirmed home-cell photo (or passed home session timestamps, zero coordinates), label `at home (session-anchored)` as a camera-clock heuristic. Degrades cleanly to `place not recorded` when no home-cell photo matches or under `gps_fields: none`. Pending NAS validation. |
 
 ## Delegations referenced from SKILL.md
 

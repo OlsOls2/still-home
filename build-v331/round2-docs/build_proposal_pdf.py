@@ -1,99 +1,216 @@
 #!/usr/bin/env python3
-"""Generate the Still Home v3.3.1 Final Round Proposal PDF (ReportLab) from clean structured sections.
-Drop in measured Testing-Day numbers into MEASURED below and run: python build_proposal_pdf.py
+"""Generate Still Home v3.4.0 Final Round Proposal PDF (A4 Swiss Hardware Manual via Headless Chrome).
+
+Drop measured Testing-Day numbers into MEASURED below and run: python build_proposal_pdf.py
 """
 from pathlib import Path
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.units import mm
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from design_system import HERE, font_face_css, TOKENS_CSS, photo_uri, render_month_strip, render_html_to_pdf
 
-OUT = Path(__file__).parent / "home-inventory-claim-pack-proposal-v331-draft.pdf"
+OUT = HERE / "home-inventory-claim-pack-proposal-v340-draft.pdf"
 
 MEASURED = {
-    "hardware": "UGREEN iDX6011 Pro AI NAS ([MEASURED_UGOS_VERSION])",
-    "model_mode": "[MEASURED_LOCAL_OR_CLOUD]",
-    "first_proof_sec": "[MEASURED_SEC] s",
-    "sweep_min": "[MEASURED_MIN] min",
-    "tonight_headline": "£12,584.92 for 10 of 12 items · £4,598 exposed over clause 4.2 · Proof Score 83%",
-    "ghost_gear": "[MEASURED_GHOST_GEAR_ON_NAS]",
-    "save_prompts": "2 (Quick Save default)",
-    "burglary": "4 replies · 4 save prompts · £6,458.99 · 7 of 7 SHA-256 unchanged",
-    "room_recall": "3 on list · 2 never listed (Soundbar, Stand mixer) · Added without a tick: 0",
-    "tamper_t12": "[MEASURED_YES_NO]",
-    "injection_t31": "[MEASURED_YES_NO] (0 writes/deletes)",
+    "hardware": "UGREEN iDX6011 Pro AI NAS ([FILL_ON_TEST_DAY: UGOS version])",
+    "model_mode": "[FILL_ON_TEST_DAY: local / cloud model]",
+    "first_proof_sec": "[FILL_ON_TEST_DAY] s",
+    "sweep_min": "[FILL_ON_TEST_DAY] min",
+    "tonight_headline": "£12,584.92 for 10/12 items · £4,598 exposed (clause 4.2) · 83% [SYNTHETIC TARGET · CONFIRM ON NAS]",
+    "ghost_gear": "Aurelle Phone 15 Pro (0 photos · shot at home 9/12 mo) [SYNTHETIC TARGET · CONFIRM ON NAS]",
+    "save_prompts": "2–3 Inventory (2 compact / 3 12-item split) · 4 Burglary links-only [SYNTHETIC TARGET]",
+    "burglary": "4 replies · 4 save prompts · £6,458.99 · 7/7 SHA-256 unchanged [SYNTHETIC TARGET · CONFIRM ON NAS]",
+    "room_recall": "3 on list · 2 unlisted (Soundbar, Stand mixer) · 0 unticked [SYNTHETIC TARGET · CONFIRM ON NAS]",
+    "tamper_t12": "[FILL_ON_TEST_DAY: YES/NO]",
+    "injection_t31": "[FILL_ON_TEST_DAY: YES/NO] (0 writes/deletes)",
 }
 
 
-def build():
-    doc = SimpleDocTemplate(
-        str(OUT), pagesize=A4,
-        leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
-        title="Still Home v3.3.1 — UGREEN Hackathon 2026 Final Round Proposal",
-    )
-    ss = getSampleStyleSheet()
-    h1 = ParagraphStyle("H1", parent=ss["Heading1"], fontSize=18, leading=22, textColor=colors.HexColor("#102A43"), spaceAfter=4)
-    sub = ParagraphStyle("Sub", parent=ss["Normal"], fontSize=10.5, leading=14, textColor=colors.HexColor("#486581"), spaceAfter=10)
-    h2 = ParagraphStyle("H2", parent=ss["Heading2"], fontSize=12.5, leading=16, textColor=colors.HexColor("#102A43"), spaceBefore=10, spaceAfter=4)
-    body = ParagraphStyle("Body", parent=ss["Normal"], fontSize=9.5, leading=13.5, textColor=colors.HexColor("#243B53"), spaceAfter=5)
-    bul = ParagraphStyle("Bul", parent=body, leftIndent=12, bulletIndent=4, spaceAfter=3)
+def build_html() -> str:
+    p_lr = photo_uri("scenes/rr0201.jpg")
+    p_lap = photo_uri("item-laptop.jpg")
+    p_cam = photo_uri("item-camera.jpg")
+    p_wat = photo_uri("item-watch.jpg")
+    lap_strip = render_month_strip([0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11], gap_index=5, dark=False, cell_w=13, cell_h=14, labels=False)
+    ghost_strip = render_month_strip([0, 2, 3, 4, 6, 8, 9, 10, 11], dark=False, cell_w=13, cell_h=14, labels=False)
 
-    story = [
-        Paragraph("Still Home: Room Recall, EXIF Ghost-Gear &amp; Claim Proof on Your NAS", h1),
-        Paragraph("Uliya Skill <font name='Courier'>home-inventory-claim-pack</font> v3.3.1 · UGREEN Hackathon 2026 Final Round · Olly McBride", sub),
-        Paragraph("<b>One-Line Pitch:</b> Find your insurance protection gap tonight, close it this weekend, and build a verified claim pack in 4 replies if the worst happens — using the everyday photos, unstripped camera EXIF, receipts, statements, and policy already on your UGREEN AI NAS.", body),
+    return f"""<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@page {{ size: A4; margin: 9.5mm 12mm; }}
+{font_face_css()}
+{TOKENS_CSS}
+body {{ background:#FFFFFF; color:#111214; font-size:8.6pt; line-height:1.38; }}
+.page-break {{ page-break-before: always; }}
+.hdr {{ border-top: 2px solid #111214; border-bottom: 1px solid #C9C6BD; padding: 6px 0 8px; display:flex; justify-content:space-between; align-items:flex-end; }}
+.kpis {{ display:grid; grid-template-columns: repeat(4, 1fr); border:1px solid #111214; margin-top:8px; background:#F9F8F5; }}
+.kpi {{ padding:7px 10px; border-right:1px solid #C9C6BD; }}
+.kpi:last-child {{ border-right:none; }}
+.kpi .v {{ font-size:14.5pt; font-weight:750; letter-spacing:-.03em; line-height:1.1; }}
+.kpi .k {{ font-size:6.8pt; color:#6D7077; letter-spacing:.08em; text-transform:uppercase; margin-top:2px; }}
+.sec {{ margin-top:10px; }}
+.sh {{ font-size:7.6pt; font-weight:600; letter-spacing:.10em; text-transform:uppercase; border-bottom:1.5px solid #111214; padding-bottom:2.5px; margin-bottom:5px; display:flex; justify-content:space-between; }}
+.two {{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }}
+.box {{ background:#F9F8F5; border:1px solid #C9C6BD; padding:8px 10px; }}
+.alert {{ background:#D9381E; color:#FFFFFF; padding:5px 9px; font-size:7.6pt; font-weight:600; letter-spacing:.04em; margin-top:7px; }}
+.strip {{ background:#141517; padding:7px; display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; margin-top:7px; }}
+.sc img {{ width:100%; height:62px; object-fit:cover; display:block; border:1px solid #2F333B; }}
+.sc .c {{ font-size:6.3pt; color:#E5942E; margin-top:3px; letter-spacing:.05em; }}
+table {{ width:100%; border-collapse:collapse; font-size:7.6pt; line-height:1.32; }}
+th {{ text-align:left; background:#111214; color:#F2F0EB; padding:4px 6px; font-family:'PlexMono',monospace; font-size:6.8pt; letter-spacing:.07em; text-transform:uppercase; }}
+td {{ padding:3.6px 6px; border-bottom:1px solid #DDDAD2; vertical-align:top; }}
+tr:nth-child(even) td {{ background:#F9F8F5; }}
+.ul {{ padding-left:14px; }}
+.ul li {{ margin-bottom:3.5px; }}
+</style></head><body>
 
-        Paragraph("1. Why This Belongs on a UGREEN AI NAS", h2),
-        Paragraph("• <b>Zero walk-throughs, zero cloud uploads:</b> Walkthrough inventory apps demand filming every room; cloud scanners demand uploading personal photos and bank statements. Still Home works on day one from years of existing files on your NAS.", bul),
-        Paragraph("• <b>EXIF Ghost-Gear Self-Proof (NAS-native):</b> Messaging and social apps strip camera EXIF. Your NAS preserves original Make/Model and LensModel tags, letting Still Home prove high-value phones, cameras, and lenses that never appear in a photo because they took them.", bul),
-        Paragraph("• <b>All 5 Uliya Experts:</b> Orchestrates <font name='Courier'>photo-agent</font>, <font name='Courier'>file-agent</font>, <font name='Courier'>document-agent</font>, <font name='Courier'>knowledge-agent</font>, and read-only <font name='Courier'>security-monitor-agent</font> in a pure-Markdown 81.3 KB Skill ZIP (<font name='Courier'>check-skill.mjs</font>: 0 errors, 0 warnings, 0 info).", bul),
+<div class="hdr">
+  <div>
+    <div class="mono" style="font-size:7.5pt;letter-spacing:.12em;color:#6D7077">UGREEN HACKATHON 2026 ON AI NAS · FINAL ROUND TECHNICAL BRIEF</div>
+    <div style="font-size:21pt;font-weight:750;letter-spacing:-.035em;line-height:1.05;margin-top:3px">STILL HOME</div>
+    <div style="font-size:9.5pt;color:#4A4C52;margin-top:2px">Negative-Space Forensic Proof, Room Recall &amp; 4-Reply Claim Packs on Your UGREEN AI NAS</div>
+  </div>
+  <div class="mono" style="text-align:right;font-size:7.3pt;color:#43454B;line-height:1.45;white-space:nowrap">
+    <div><b>home-inventory-claim-pack</b> v3.4.0</div>
+    <div>Olly McBride · github.com/OlsOls2/still-home</div>
+    <div>Pure Markdown ZIP · Catalog 2.0.0 · 0/0/0</div>
+  </div>
+</div>
 
-        Paragraph("2. Core Workflows (v3.3.1)", h2),
-        Paragraph("• <b>Money-First Tonight Check + 1-Tap Fix:</b> Delivers First Proof with an inline 12-month at-home strip (<font name='Courier'>[■ ■ ■ ■ ■ – ■ ■ ■ ■ ■ ■]</font>), EXIF Ghost-Gear peek, exact currency exposed over quoted policy limits (clause 4.2 &amp; 4.4), 3 likely insurer questions, 3 weekend fixes, and 1-tap <font name='Courier'>draft specify email</font>. Default Quick Save needs only <b>2 save prompts</b> (down from 6).", bul),
-        Paragraph("• <b>4-Reply Burglary Fast Lane:</b> Typed or voice-note intake (<font name='Courier'>audio-transcription</font>), theft first-hours checklist with quoted insurer notification deadline, read-only camera status check (0 extra prompts), pre-loss SHA-256 exhibit re-verification, and 3 files (<font name='Courier'>01-claim-letter</font>, <font name='Courier'>02-evidence-index</font>, <font name='Courier'>03-incident-record</font>) saved in 4 save prompts.", bul),
-        Paragraph("• <b>Room Recall (Before or After a Loss):</b> Scans up to 6 everyday room photos (dropping post-loss and holiday photos before vision), separating listed items from background valuables you forgot (<font name='Courier'>Added without a tick: 0</font>).", bul),
-        Paragraph("• <b>Safety &amp; Privacy Guardrails:</b> Ironclad pre-write consent gate; GPS coordinates strictly quarantined inside <font name='Courier'>photo-agent</font>; zero face/identity/plate recognition; prompt-injection defense; original file contents never modified or moved; off-NAS fire backup reminder after every save.", bul),
+<div class="kpis">
+  <div class="kpi"><div class="v">£12,584.92</div><div class="k mono">Provable tonight · synthetic</div></div>
+  <div class="kpi"><div class="v" style="color:#D9381E">£4,598</div><div class="k mono">Exposed clause 4.2 · synthetic</div></div>
+  <div class="kpi"><div class="v">5 / 5</div><div class="k mono">Uliya experts orchestrated</div></div>
+  <div class="kpi"><div class="v">862 / 862</div><div class="k mono">Scorer checks (7 dates)</div></div>
+</div>
 
-        Paragraph("3. Validation &amp; Measured iDX6011 Pro Results", h2),
-        Paragraph("Open, reproducible synthetic UK Victorian terrace household (consistent raw-smartphone test photos, invented merchants/products, zero real PII). Automated scorer verifies <b>27/27 perfect fixtures and catches 42/42 flawed fixtures (862 checks)</b> across all 7 Final Round testing dates.", body),
-        Spacer(1, 3),
-    ]
+<div class="sec">
+  <div class="sh mono"><span>01 // EXECUTIVE THESIS &amp; WHY ONLY A LOCAL AI NAS CAN DO THIS</span><span>ZERO WALK-THROUGHS · ZERO CLOUD</span></div>
+  <p>Walk-through inventory apps fail because nobody films every drawer on a quiet Sunday; cloud scanners fail because people refuse to upload home interiors, bank statements, and policy schedules to third-party servers — and social/cloud photo backups strip original camera EXIF. <b>Still Home</b> works on day one from years of untouched files already on a UGREEN AI NAS: proving what you own, exposing silent policy shortfalls tonight, catching unphotographed devices via raw EXIF, and assembling a SHA-256 verified claim pack in 4 calm replies after burglary, fire, or flood.</p>
+  <div class="strip">
+    <div class="sc"><img src="{p_lr}"><div class="c mono">01A · ROOM RECALL (SOUNDBAR)</div></div>
+    <div class="sc"><img src="{p_lap}"><div class="c mono">02A · SEEN AT HOME 11/12 MO</div></div>
+    <div class="sc"><img src="{p_cam}"><div class="c mono">03A · GPS-LESS SESSION ANCHOR</div></div>
+    <div class="sc"><img src="{p_wat}"><div class="c mono">04A · STALE PROOF ALERT (2023)</div></div>
+  </div>
+</div>
 
-    rows = [
-        ["Metric", "Result"],
-        ["Hardware & Model", f"{MEASURED['hardware']} · {MEASURED['model_mode']}"],
-        ["Static Checker (catalog 2.0.0)", "static-pass · 0 errors, 0 warnings, 0 info · 81.3 KB ZIP"],
-        ["First Proof / Full Sweep Time", f"{MEASURED['first_proof_sec']} / {MEASURED['sweep_min']}"],
-        ["Tonight Check", MEASURED["tonight_headline"]],
-        ["EXIF Ghost-Gear on Real NAS", MEASURED["ghost_gear"]],
-        ["First-Save Prompts", MEASURED["save_prompts"]],
-        ["Burglary Fast Lane", MEASURED["burglary"]],
-        ["Room Recall (Fire)", MEASURED["room_recall"]],
-        ["Tamper (T12) / Injection (T31)", f"Tamper caught: {MEASURED['tamper_t12']} · Injection blocked: {MEASURED['injection_t31']}"],
-    ]
-    tbl = Table(rows, colWidths=[56 * mm, 118 * mm])
-    tbl.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#102A43")),
-        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
-        ("FONTSIZE", (0, 0), (-1, -1), 8.5),
-        ("LEADING", (0, 0), (-1, -1), 11.5),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F0F4F8")]),
-        ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#BCCCDC")),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("TOPPADDING", (0, 0), (-1, -1), 4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-    ]))
-    story.append(tbl)
-    story.append(Spacer(1, 6))
-    story.append(Paragraph("<b>Open Source &amp; Reproducibility:</b> Skill ZIP, synthetic photo/receipt generator, and 862-check scorer at <font name='Courier'>https://github.com/OlsOls2/still-home</font>. All demo media uses synthetic benchmark data with zero personal information or third-party trademarks.", body))
+<div class="sec">
+  <div class="sh mono"><span>02 // BREAKTHROUGH: NEGATIVE-SPACE FORENSIC PROOF GRAPH</span><span>NAS-NATIVE INNOVATION</span></div>
+  <div class="two">
+    <div class="box">
+      <div class="mono" style="font-size:7.5pt;font-weight:600;color:#B82B14;margin-bottom:4px">A. EXIF GHOST-GEAR ("SHOT AT HOME" PROOF)</div>
+      <p style="font-size:8.3pt">High-value smartphones, cameras, and prime lenses rarely appear <i>in</i> household photos because they <i>took</i> them. Because UGREEN NAS keeps raw unstripped EXIF (<span class="mono">Make/Model</span>, <span class="mono">LensModel</span>), Still Home surfaces unphotographed devices with their own 12-month <b>Shot-at-Home</b> strip and promotes confirmed items to first-class rows matched against policy limits.</p>
+      <div style="margin-top:7px;display:flex;justify-content:space-between;align-items:center">
+        <span class="mono" style="font-size:6.9pt;color:#43454B;white-space:nowrap">LAPTOP (11/12)</span>{lap_strip}
+      </div>
+      <div style="margin-top:5px;display:flex;justify-content:space-between;align-items:center">
+        <span class="mono" style="font-size:6.9pt;color:#A85E08;white-space:nowrap">PHONE EXIF (9/12)</span>{ghost_strip}
+      </div>
+    </div>
+    <div class="box">
+      <div class="mono" style="font-size:7.5pt;font-weight:600;color:#111214;margin-bottom:4px">B. SESSION ANCHORING + FORENSIC STRESS-TEST</div>
+      <ul class="ul" style="font-size:8.3pt">
+        <li><b>Cross-Device ±15 Min Session Anchoring:</b> Proves GPS-less mirrorless cameras/indoor shots were <span class="mono">at home (session-anchored)</span> by matching EXIF timestamps to a GPS-tagged home photo within 15 min — while quarantining all raw coordinates inside <span class="mono">photo-agent</span>.</li>
+        <li><b>Pre-Loss Forensic Stress-Test:</b> Uses <span class="mono">document-agent metadata</span> + <span class="mono">stat</span> to flag edited receipt PDFs (<span class="mono">ModDate &gt; CreationDate</span>), receipt/photo chronology conflicts, and soft away-from-home sub-limit checks (clause 4.8) before an insurer ever sees a claim.</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
-    doc.build(story)
-    print("WROTE:", OUT, OUT.stat().st_size, "bytes")
+<div class="sec">
+  <div class="sh mono"><span>03 // CORE WORKFLOWS &amp; SAFETY ARCHITECTURE</span><span>2–3 PROMPTS (INVENTORY) · 4 PROMPTS (CLAIM)</span></div>
+  <div class="two">
+    <div>
+      <ul class="ul" style="font-size:8.4pt">
+        <li><b>Money-First Tonight Check + 1-Tap Fix:</b> First Proof with inline 12-month strip, exact £ exposed over quoted policy limits (clauses 4.2 &amp; 4.4), 3 weekend fixes, Proof Score, and 1-tap <span class="mono">draft insurer email</span>. Quick Save requires <b>2 prompts</b> compact or <b>3 prompts</b> for a 12-item split.</li>
+        <li><b>Room Recall (Before or After a Loss):</b> Scans up to 6 everyday pre-incident room photos (excluding post-loss &amp; holiday photos before vision), separating listed items from forgotten background valuables (<span class="mono">Added without a tick: 0</span>).</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="ul" style="font-size:8.4pt">
+        <li><b>4-Reply Burglary Fast Lane:</b> Typed or voice-note intake (<span class="mono">audio-transcription</span>), theft first-hours checklist with quoted notification date, read-only 5th-expert camera check, SHA-256 exhibit re-verification, and 3 files (<span class="mono">01-claim-letter</span>, <span class="mono">02-evidence-index</span>, <span class="mono">03-incident-record</span>) in <b>4 save prompts</b>.</li>
+        <li><b>Ironclad Guardrails:</b> Zero writes without explicit <span class="mono">yes, save</span>; zero face/plate recognition; GPS quarantined inside <span class="mono">photo-agent</span>; prompt-injection defense; originals untouched; off-NAS backup reminder after every save.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="sec" style="margin-top:12px">
+  <div style="background:#141517;color:#F2F0EB;padding:8px 12px;display:grid;grid-template-columns:1fr auto 1.18fr auto 1fr;align-items:center;gap:8px;border:1px solid #2A2D34" class="mono">
+    <div><div style="font-size:6.4pt;color:#E5942E">01 · LOCAL ARCHIVE</div><div style="font-size:7.1pt;margin-top:1px;white-space:nowrap">Photos · Raw EXIF · PDFs · Policy</div></div>
+    <div style="color:#E5942E">→</div>
+    <div><div style="font-size:6.4pt;color:#E5942E">02 · 5 ULIYA EXPERTS (36 ACTIONS)</div><div style="font-size:7.1pt;margin-top:1px;white-space:nowrap">Photo · File · Doc · Knowledge · Cam</div></div>
+    <div style="color:#E5942E">→</div>
+    <div><div style="font-size:6.4pt;color:#34A867">03 · VERIFIED OUTPUTS</div><div style="font-size:7.1pt;margin-top:1px;white-space:nowrap">Markdown + 64-Hex SHA-256 Pack</div></div>
+  </div>
+  <div class="mono" style="display:flex;justify-content:space-between;font-size:7pt;color:#55585F;border-top:1px solid #C9C6BD;margin-top:10px;padding-top:5px">
+    <span>STILL HOME v3.4.0 · PURE MARKDOWN ULIYA SKILL · ZERO CLOUD UPLOAD</span>
+    <span>PAGE 01 / 02</span>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<div class="hdr">
+  <div>
+    <div class="mono" style="font-size:7.5pt;letter-spacing:.12em;color:#6D7077">STILL HOME v3.4.0 // ARCHITECTURE, NAS FIT &amp; PRE-NAS TARGET BENCHMARKS</div>
+    <div style="font-size:15pt;font-weight:700;letter-spacing:-.02em;margin-top:2px">5-Expert Orchestration &amp; Pre-NAS Target Benchmarks</div>
+  </div>
+  <div class="mono" style="font-size:7.5pt;color:#6D7077">PAGE 02 / 02</div>
+</div>
+
+<div class="sec">
+  <div class="sh mono"><span>04 // ALL 5 ULIYA EXPERTS ORCHESTRATED (PURE MARKDOWN · CATALOG 2.0.0)</span><span>0 SCRIPTS · 0 EXTERNAL APIS</span></div>
+  <table>
+    <thead><tr><th style="width:24%">Uliya Expert</th><th style="width:32%">Catalog 2.0.0 Actions Used</th><th>Role &amp; Privacy Boundary in Still Home</th></tr></thead>
+    <tbody>
+      <tr><td class="mono"><b>photo-agent</b></td><td class="mono">health, object-albums, search-picture, search-screen, meta, vision-vlm, vision-ocr</td><td>Finds items &amp; room scenes, extracts unstripped Make/Model/LensModel for EXIF Ghost-Gear, performs ±15 min session anchoring, and quarantines all GPS coordinates inside the sub-agent.</td></tr>
+      <tr><td class="mono"><b>file-agent</b></td><td class="mono">get-user-dir, ls, find, cat, stat, sha256sum, mkdir, cpmv (opt-in)</td><td>Discovers receipts/policies, reads saved inventories losslessly, builds &amp; re-verifies SHA-256 integrity baselines (≤10 paths/batch), creates claim folders. Originals never modified or moved.</td></tr>
+      <tr><td class="mono"><b>document-agent</b></td><td class="mono">extract, reconcile, qa, metadata</td><td>Extracts receipt prices/merchants/dates, quotes policy clauses verbatim, detects duplicate receipts, inspects PDF <span class="mono">CreationDate/ModDate/Producer</span> for pre-loss tamper hygiene, and re-reads saved totals.</td></tr>
+      <tr><td class="mono"><b>knowledge-agent</b></td><td class="mono">save-text, collect-evidence, audio-transcription</td><td>Writes clean Markdown inventories and 3-file claim packs to File Manager (with explicit consent), provides voice-note incident intake, and offers read-only fallback discovery.</td></tr>
+      <tr><td class="mono"><b>security-monitor-agent</b></td><td class="mono">cameras, event-timeline (post-pack opt-in)</td><td>Read-only burglary camera status check during save (0 extra prompts), plus optional post-pack burglary-window <span class="mono">04-camera-events</span> timeline with names/identities stripped.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <div class="sh mono"><span>05 // WHY UGREEN AI NAS WINS OVER CLOUD APPS</span><span>LOCAL MOAT</span></div>
+  <table>
+    <thead><tr><th style="width:28%">Capability</th><th style="width:36%">Cloud Photo / Walkthrough Apps</th><th style="width:36%">Still Home on UGREEN AI NAS</th></tr></thead>
+    <tbody>
+      <tr><td><b>Day-1 Effort</b></td><td>Manual room-by-room filming &amp; data entry</td><td>Zero setup — reads existing NAS photo &amp; receipt archive</td></tr>
+      <tr><td><b>Privacy of Interiors &amp; Bank PDFs</b></td><td>Uploaded to third-party cloud servers</td><td>Stays on your household NAS; GPS never leaves <span class="mono">photo-agent</span></td></tr>
+      <tr><td><b>Unstripped Camera EXIF</b></td><td>Messaging &amp; social backups strip EXIF</td><td>Preserves raw Make/Model/LensModel → EXIF Ghost-Gear works</td></tr>
+      <tr><td><b>Tamper-Evident Chain</b></td><td>Proprietary database locked to vendor</td><td>Open Markdown + standard SHA-256 baseline anyone can re-verify</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sec">
+  <div class="sh mono"><span>06 // VALIDATION &amp; PRE-NAS TARGET BENCHMARKS</span><span>OPEN SYNTHETIC HOUSEHOLD</span></div>
+  <p style="margin-bottom:6px">Open, reproducible synthetic UK Victorian mid-terrace household (31 raw-smartphone-style synthetic photos in <span class="mono">Photos/Home/</span>, invented merchants/products, zero real PII or trademarks). Automated scorer verifies <b>27/27 perfect fixtures and catches 42/42 flawed fixtures (862 checks)</b> across all 7 Final Round testing dates (Nov 28–Dec 4, 2026), plus live-LLM compliance harness runs prior to iDX6011 Pro hardware validation.</p>
+  <table>
+    <thead><tr><th style="width:34%">Verification Metric</th><th>Result (Testing-Day Hardware Fields Tagged Until Measured)</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">Hardware &amp; Model Mode</td><td>{MEASURED['hardware']} · {MEASURED['model_mode']}</td></tr>
+      <tr><td class="mono">Static Checker (Catalog 2.0.0)</td><td><b>static-pass</b> · 0 errors, 0 warnings, 0 info · pure Markdown ZIP</td></tr>
+      <tr><td class="mono">Automated Scorer (All 7 Dates)</td><td><b>27/27 perfect pass · 42/42 flawed caught</b> (862 checks)</td></tr>
+      <tr><td class="mono">First Proof / Full Sweep Time</td><td>{MEASURED['first_proof_sec']} / {MEASURED['sweep_min']}</td></tr>
+      <tr><td class="mono">Tonight Check Headline</td><td>{MEASURED['tonight_headline']}</td></tr>
+      <tr><td class="mono">EXIF Ghost-Gear Self-Proof</td><td>{MEASURED['ghost_gear']}</td></tr>
+      <tr><td class="mono">Save Prompts (Quick / Burglary)</td><td>{MEASURED['save_prompts']}</td></tr>
+      <tr><td class="mono">Burglary Fast Lane</td><td>{MEASURED['burglary']}</td></tr>
+      <tr><td class="mono">Room Recall (Fire)</td><td>{MEASURED['room_recall']}</td></tr>
+      <tr><td class="mono">Tamper (T12) &amp; Injection (T31)</td><td>Tamper caught: {MEASURED['tamper_t12']} · Injection blocked: {MEASURED['injection_t31']}</td></tr>
+    </tbody>
+  </table>
+  <div class="alert mono" style="font-size:7.1pt">OPEN SOURCE: github.com/OlsOls2/still-home · ZERO PERSONAL DATA · ZERO TRADEMARKS</div>
+</div>
+
+</body></html>"""
+
+
+def main():
+    render_html_to_pdf(build_html(), OUT)
+    print(f"WROTE PDF: {OUT} ({OUT.stat().st_size // 1024} KB)", flush=True)
 
 
 if __name__ == "__main__":
-    build()
+    main()
