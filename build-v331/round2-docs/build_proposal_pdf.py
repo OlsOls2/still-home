@@ -72,7 +72,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
   <div class="mono" style="text-align:right;font-size:7.3pt;color:#43454B;line-height:1.45;white-space:nowrap">
     <div><b>home-inventory-claim-pack</b> v3.6.0</div>
     <div>iDX6011 Pro · Qwen 3.5 35B Local · 5/5 Live</div>
-    <div>Pure Markdown ZIP (97.7 KB) · 38 Actions · 0/0/0</div>
+    <div>Pure Markdown ZIP (98.3 KB) · 38 Actions · 0/0/0</div>
   </div>
 </div>
 
@@ -193,7 +193,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
     <thead><tr><th style="width:32%">Verification Metric</th><th>Measured Live on iDX6011 Pro &amp; Open Synthetic Benchmark</th></tr></thead>
     <tbody>
       <tr><td class="mono">Hardware &amp; Model Mode</td><td>{MEASURED['hardware']} · {MEASURED['model_mode']}</td></tr>
-      <tr><td class="mono">Static Check &amp; Skill Hub</td><td><b>static-pass</b> (0/0/0, 19 files, 38 actions) · Published <span class="mono">10146894/home-inventory-claim-pack</span> (97.7 KB)</td></tr>
+      <tr><td class="mono">Static Check &amp; Skill Hub</td><td><b>static-pass</b> (0/0/0, 19 files, 38 actions) · Published <span class="mono">10146894/home-inventory-claim-pack</span> (98.3 KB)</td></tr>
       <tr><td class="mono">Uliya Experts Verified</td><td>{MEASURED['experts_live']}</td></tr>
       <tr><td class="mono">Measured On-Device Timings</td><td>{MEASURED['live_timings']}</td></tr>
       <tr><td class="mono">Adjuster Red-Team (v3.6.0)</td><td>{MEASURED['redteam']}</td></tr>

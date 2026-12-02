@@ -155,9 +155,9 @@ def make_hud_overlay_png(dst: Path, badge: str = "", lower_title: str = "", lowe
 def make_scorecard_png(dst: Path, metrics: dict):
     """Render Beat 8 Leica Darkroom / Braun Measured iDX6011 Pro Scorecard (1920x1080)."""
     rows = [
-        ("Static check (catalog 2.0.0)", metrics.get("static", "static-pass · 0 errors, 0 warnings · pure Markdown ZIP"), "#34A867"),
+        ("Static check (catalog 2.0.0)", metrics.get("static", "static-pass · 0/0/0 · 19 files · 38 catalog actions · pure Markdown"), "#34A867"),
         ("Live iDX6011 Pro (Qwen 3.5 35B Local)", metrics.get("timing", "2m 35s Fast Lane · 1m 55s VLM Room Recall · ~50s PDF forensics"), "#E5942E"),
-        ("EXIF Ghost-Gear + Session Anchoring", metrics.get("ghost", "LIVE VERIFIED: Aurelle Phone 15 Pro + 24mm f/1.8 (ug-photo meta)"), "#E5942E"),
+        ("Adjuster Red-Team + 365-Day Modes (v3.6.0)", metrics.get("ghost", "LIVE: scan-dedupe + mediainfo + Waterfall + Pre-Trip & Business Trap"), "#E5942E"),
         ("Zero-Trust Gate + T12/T31 Security", metrics.get("security", "LIVE 'Ask each time' write gate + save-text · T12 & T31 PASS"), "#34A867"),
         ("All 5 Uliya Experts Live-Verified", metrics.get("scorer", "5/5 experts live on iDX6011 Pro · Open synthetic benchmark on GitHub"), "#F2F0EB"),
     ]
@@ -185,7 +185,7 @@ def make_scorecard_png(dst: Path, metrics: dict):
             <div style="font-size:52px;font-weight:750;letter-spacing:-.035em;margin-top:6px">Measured on UGREEN iDX6011 Pro</div>
           </div>
           <div class="mono" style="text-align:right;font-size:15px;color:#7F838C;line-height:1.5">
-            STILL HOME v3.4.0 · UGOS PRO 1.21.1.0016<br>QWEN 3.5 35B ON-DEVICE · SYNTHETIC HOUSEHOLD
+            STILL HOME v3.6.0 · UGOS PRO 1.21.1.0016<br>QWEN 3.5 35B ON-DEVICE · SYNTHETIC HOUSEHOLD
           </div>
         </div>
         <div class="kpis">
@@ -235,7 +235,7 @@ def make_endcard_png(dst: Path):
         </div>
         <div class="mono" style="border-top:1px solid #25282E;padding-top:22px;display:flex;justify-content:space-between;font-size:18px;color:#F2F0EB">
           <span>github.com/OlsOls2/still-home</span>
-          <span style="color:#7F838C">home-inventory-claim-pack v3.4.0</span>
+          <span style="color:#7F838C">home-inventory-claim-pack v3.6.0</span>
         </div>
       </div>
       <div class="right">
@@ -336,7 +336,7 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
     plates_dir = HERE.parent.parent / "docs" / "proof-plates"
     hw_cap = hw_dir / "03-photos-library-31-1080p.png"
     hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (hw_cap if hw_cap.exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg"))
-    tc_src = gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "item-camera.jpg"
+    tc_src = plates_dir / "plate-05-adjuster-redteam-v360.png" if (plates_dir / "plate-05-adjuster-redteam-v360.png").exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "item-camera.jpg")
     perm_src = plates_dir / "plate-03-zero-trust-write-gate.png" if (plates_dir / "plate-03-zero-trust-write-gate.png").exists() else pb / "item-watch.jpg"
     burg_src = plates_dir / "plate-01-burglary-fast-lane.png" if (plates_dir / "plate-01-burglary-fast-lane.png").exists() else pb / "scenes" / "rr0208.jpg"
     rr_src = plates_dir / "plate-02-room-recall-vlm.png" if (plates_dir / "plate-02-room-recall-vlm.png").exists() else pb / "scenes" / "rr0203.jpg"
@@ -358,9 +358,9 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
          "lower_sub": "Live EXIF Ghost-Gear: Aurelle Phone 15 Pro + 24mm f/1.8 returned natively via ug-photo meta",
          "caption": VO_TEXT_BY_SLUG["03-first-proof"]},
         {"audio": VO_DIR / "beat-04-tonight-check.mp3", "source": tc_src, "zoom": 1.0,
-         "badge": "04 // MONEY-FIRST TONIGHT CHECK + PDF HYGIENE (~50s LIVE)", "accent": "#D9381E",
-         "lower_title": "£12,584.92 provable (10/12) · £4,598 exposed tonight",
-         "lower_sub": "Proof Score 83% · Live stat+extract-text PDF hygiene (~50s) · 3 weekend fixes · 1-tap insurer email",
+         "badge": "04 // ADVERSARIAL ADJUSTER RED-TEAM & 365-DAY MODES (LIVE)", "accent": "#D9381E",
+         "lower_title": "Duplicate Guard + mediainfo EXIF + True Net Payout Waterfall",
+         "lower_sub": "Live on iDX6011 Pro: £2,199 -> £1,500 cap -> -£100 excess = £1,400 net · Plus Pre-Trip & Home-Office Trap",
          "caption": VO_TEXT_BY_SLUG["04-tonight-check"]},
         {"audio": VO_DIR / "beat-05-quick-save.mp3", "source": perm_src, "zoom": 1.0, "hud_pos": "top",
          "accent": "#34A867",
