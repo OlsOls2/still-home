@@ -24,41 +24,61 @@ INSTRUCTIONS = (
     "Give quoted user prompts a subtle, natural conversational lift before returning to the calm narrator register."
 )
 
-# 9 Council-reviewed v3.6.0 beats: concrete spoken user prompts, plain-English Ghost-Gear,
-# 100% locked to live iDX6011 Pro proof plates, and strictly honest live-vs-harness separation (~2:32 total).
+# 9 Council-reviewed, natural British English v3.6.0 beats (~2:38 total).
+# Display text below is used verbatim for SRT captions; to_tts_text() applies phonetic pronunciation fixes
+# ("NAS" -> "Nass", "SHA-256" -> "Shah 256", "UGOS Pro" -> "You-Goss Pro", "iDX6011" -> "i-D-X sixty-eleven", etc.).
 BEATS = [
     ("01-hook",
-     "After a fire or burglary, your insurer asks for a list of everything you lost — and proof you owned it. "
-     "You won't remember the room. Your photos already do."),
+     "After a fire or a break-in, your insurer asks for a list of everything you lost — and proof that you owned it. "
+     "In the stress of that morning, you won't remember everything in the room. Your photos already do."),
     ("02-hardware",
-     "This is Still Home — a pure-Markdown Uliya Skill running live on a real UGREEN iDX6011 Pro with Qwen 3.5 completely on-device. "
-     "One sample household of photos, receipts, and a policy. Zero cloud uploads — because your home archive should never leave your NAS."),
+     "This is Still Home — a pure-Markdown Uliya Skill running live on a real UGREEN iDX6011 Pro, powered completely on-device by Qwen 3.5. "
+     "One sample household of photos, receipts, and a policy. Zero cloud uploads — because your private home archive should never leave your NAS."),
     ("03-first-proof",
-     "No spreadsheets, no room walk. Just ask Uliya: \"If my home burned tonight, could I prove I own my laptop?\" "
-     "Still Home tracks it across eleven of twelve months at home, flags it six hundred and ninety-nine pounds over your fifteen-hundred-pound single-item limit, "
+     "No spreadsheets, no filming every cupboard. Just ask Uliya: \"If my home burned tonight, could I prove I own my laptop?\" "
+     "Still Home finds it across eleven of the last twelve months at home, spots that it's six hundred and ninety-nine pounds over your fifteen-hundred-pound single-item limit, "
      "and even proves you owned an unphotographed Aurelle Phone 15 Pro — using the hidden camera stamp inside the photos it took."),
     ("04-tonight-check",
      "Or ask: \"Red-team my claim like an insurance adjuster.\" "
-     "Live on the NAS, Still Home screens for duplicate receipts, checks media metadata for timestamp anomalies, "
-     "and calculates your true net payout waterfall: two thousand one hundred and ninety-nine pounds, capped at fifteen hundred, "
+     "Live on the NAS, Still Home checks for duplicate receipts, flags media timestamp anomalies, "
+     "and works out your true net payout: two thousand one hundred and ninety-nine pounds, capped at fifteen hundred, "
      "minus a hundred-pound excess — leaving fourteen hundred net. Plus year-round Pre-Trip and Home-Office cover checks."),
     ("05-quick-save",
-     "Nothing writes without your say-so. Under UGOS Pro's \"Ask each time\" gate, every folder and file pauses for your explicit \"Allow once\" or \"Decline\". "
-     "Your original photos and receipts are never touched — only sealed with a tamper-proof SHA-256 fingerprint."),
+     "Nothing is written without your say-so. Under UGOS Pro's \"Ask each time\" gate, every folder and file pauses for you to click \"Allow once\" or \"Decline\". "
+     "Your original photos and receipts are never modified — only sealed with a tamper-proof SHA-256 fingerprint."),
     ("06-burglary",
      "When the worst happens, just type: \"We were burgled last night — my laptop is gone.\" "
-     "In four calm replies, Still Home checks your policy limits, hashes your receipt, inspects home cameras without touching footage, "
-     "and writes a three-file sealed claim pack — claim letter, evidence index, and incident record — straight into File Manager."),
+     "In four calm replies, Still Home checks your policy limits, hashes your receipt, checks your home cameras without touching the footage, "
+     "and saves a three-file sealed claim pack — claim letter, evidence index, and incident record — straight into File Manager."),
     ("07-room-recall",
-     "After a fire, ask: \"What was in the room before the fire?\" "
+     "Or after a fire, ask: \"What was in the room before the fire?\" "
      "Before local AI scans a single photo, Room Recall filters out holiday and post-fire shots — then spots the laptop and diver's wristwatch in the background, "
-     "returning a clean tick-list. Zero files written without your tick."),
+     "giving you a simple checklist. Nothing is ever added until you confirm it."),
     ("08-scorecard",
-     "Every live workflow — all five Uliya experts, hardware timings, and the zero-trust write gate — was verified on this iDX6011 Pro. "
+     "Every live workflow — all five Uliya experts, on-device timings, and the zero-trust write gate — was verified on this iDX6011 Pro. "
      "Alongside it on GitHub: zero static errors, and our open mock-NAS security suite catching tampered receipts and prompt injection."),
     ("09-close",
      "Still Home: know what you could prove tonight — privately, right on your own NAS."),
 ]
+
+
+def to_tts_text(display_text: str) -> str:
+    """Convert clean caption text to natural British English phonetic spelling for neural TTS."""
+    replacements = [
+        ("mock-NAS", "mock-Nass"),
+        ("NAS", "Nass"),
+        ("SHA-256", "Shah two-five-six"),
+        ("UGOS Pro", "You-Goss Pro"),
+        ("iDX6011 Pro", "i-D-X sixty-eleven Pro"),
+        ("Qwen 3.5", "Quen three-point-five"),
+        ("Uliya", "Oo-lee-yah"),
+        ("UGREEN", "You-Green"),
+        ("EXIF", "ex-if"),
+    ]
+    out = display_text
+    for src, dst in replacements:
+        out = out.replace(src, dst)
+    return out
 
 
 def mp3_duration_seconds(path: Path) -> float:
@@ -158,10 +178,11 @@ def main():
 
     for idx, (slug, text) in enumerate(BEATS, 1):
         mp3_path = out_dir / f"beat-{slug}.mp3"
+        spoken = to_tts_text(text)
         if use_edge:
-            synth_edge(text, mp3_path, EDGE_VOICE if args.voice == VOICE else args.voice)
+            synth_edge(spoken, mp3_path, EDGE_VOICE if args.voice == VOICE else args.voice)
         else:
-            synth(api_key, text, mp3_path, args.voice)
+            synth(api_key, spoken, mp3_path, args.voice)
         dur = mp3_duration_seconds(mp3_path)
         start = cursor
         end = cursor + dur

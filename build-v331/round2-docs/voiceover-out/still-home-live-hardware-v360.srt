@@ -1,163 +1,163 @@
 1
-00:00:00,000 --> 00:00:04,211
-After a fire or burglary, your insurer asks for a list of
+00:00:00,000 --> 00:00:03,900
+After a fire or a break-in, your insurer asks for a list of
 
 2
-00:00:04,251 --> 00:00:07,567
-everything you lost — and proof you owned it.
+00:00:03,940 --> 00:00:07,239
+everything you lost — and proof that you owned it.
 
 3
-00:00:07,607 --> 00:00:09,655
-You won't remember the room.
+00:00:07,279 --> 00:00:12,114
+In the stress of that morning, you won't remember everything in the room.
 
 4
-00:00:09,695 --> 00:00:11,370
+00:00:12,154 --> 00:00:13,650
 Your photos already do.
 
 5
-00:00:11,560 --> 00:00:17,022
+00:00:13,840 --> 00:00:19,264
 This is Still Home — a pure-Markdown Uliya Skill running live on a real
 
 6
-00:00:17,062 --> 00:00:21,206
-UGREEN iDX6011 Pro with Qwen 3.5 completely on-device.
+00:00:19,304 --> 00:00:23,958
+UGREEN iDX6011 Pro, powered completely on-device by Qwen 3.5.
 
 7
-00:00:21,246 --> 00:00:25,468
+00:00:23,998 --> 00:00:28,190
 One sample household of photos, receipts, and a policy.
 
 8
-00:00:25,508 --> 00:00:31,280
-Zero cloud uploads — because your home archive should never leave your NAS.
+00:00:28,230 --> 00:00:31,730
+Zero cloud uploads — because your private home
 
 9
-00:00:31,470 --> 00:00:33,415
-No spreadsheets, no room walk.
+00:00:31,770 --> 00:00:34,500
+archive should never leave your NAS.
 
 10
-00:00:33,455 --> 00:00:38,378
-Just ask Uliya: "If my home burned tonight, could I prove I own my laptop?"
+00:00:34,690 --> 00:00:37,419
+No spreadsheets, no filming every cupboard.
 
 11
-00:00:38,418 --> 00:00:42,348
-Still Home tracks it across eleven of twelve months at home,
+00:00:37,459 --> 00:00:42,636
+Just ask Uliya: "If my home burned tonight, could I prove I own my laptop?" Still
 
 12
-00:00:42,388 --> 00:00:47,310
-flags it six hundred and ninety-nine pounds over your fifteen-hundred-pound
+00:00:42,676 --> 00:00:46,629
+Home finds it across eleven of the last twelve months at home,
 
 13
-00:00:47,350 --> 00:00:52,339
-single-item limit, and even proves you owned an unphotographed Aurelle Phone
+00:00:46,669 --> 00:00:51,909
+spots that it's six hundred and ninety-nine pounds over your fifteen-hundred-pound
 
 14
-00:00:52,379 --> 00:00:56,640
-15 Pro — using the hidden camera stamp inside the photos it took.
+00:00:51,949 --> 00:00:56,997
+single-item limit, and even proves you owned an unphotographed Aurelle Phone 15
 
 15
-00:00:56,830 --> 00:01:01,566
-Or ask: "Red-team my claim like an insurance adjuster." Live on the NAS,
+00:00:57,037 --> 00:01:00,990
+Pro — using the hidden camera stamp inside the photos it took.
 
 16
-00:01:01,606 --> 00:01:06,741
-Still Home screens for duplicate receipts, checks media metadata for timestamp
+00:01:01,180 --> 00:01:05,902
+Or ask: "Red-team my claim like an insurance adjuster." Live on the NAS,
 
 17
-00:01:06,781 --> 00:01:10,522
-anomalies, and calculates your true net payout waterfall:
+00:01:05,942 --> 00:01:10,797
+Still Home checks for duplicate receipts, flags media timestamp anomalies,
 
 18
-00:01:10,562 --> 00:01:15,497
-two thousand one hundred and ninety-nine pounds, capped at fifteen hundred,
+00:01:10,837 --> 00:01:16,353
+and works out your true net payout: two thousand one hundred and ninety-nine pounds,
 
 19
-00:01:15,537 --> 00:01:19,478
-minus a hundred-pound excess — leaving fourteen hundred net.
+00:01:16,393 --> 00:01:22,108
+capped at fifteen hundred, minus a hundred-pound excess — leaving fourteen hundred net.
 
 20
-00:01:19,518 --> 00:01:23,060
+00:01:22,148 --> 00:01:25,680
 Plus year-round Pre-Trip and Home-Office cover checks.
 
 21
-00:01:23,250 --> 00:01:25,836
-Nothing writes without your say-so.
+00:01:25,870 --> 00:01:28,603
+Nothing is written without your say-so.
 
 22
-00:01:25,876 --> 00:01:30,337
+00:01:28,643 --> 00:01:32,869
 Under UGOS Pro's "Ask each time" gate, every folder and file
 
 23
-00:01:30,377 --> 00:01:34,163
-pauses for your explicit "Allow once" or "Decline".
+00:01:32,909 --> 00:01:36,424
+pauses for you to click "Allow once" or "Decline".
 
 24
-00:01:34,203 --> 00:01:38,139
-Your original photos and receipts are never touched —
+00:01:36,464 --> 00:01:40,263
+Your original photos and receipts are never modified —
 
 25
-00:01:38,179 --> 00:01:42,040
+00:01:40,303 --> 00:01:43,960
 only sealed with a tamper-proof SHA-256 fingerprint.
 
 26
-00:01:42,230 --> 00:01:46,399
+00:01:44,150 --> 00:01:48,239
 When the worst happens, just type: "We were burgled last night —
 
 27
-00:01:46,439 --> 00:01:51,068
-my laptop is gone." In four calm replies, Still Home checks your policy
+00:01:48,279 --> 00:01:53,335
+my laptop is gone." In four calm replies, Still Home checks your policy limits,
 
 28
-00:01:51,108 --> 00:01:56,067
-limits, hashes your receipt, inspects home cameras without touching footage,
+00:01:53,375 --> 00:01:58,174
+hashes your receipt, checks your home cameras without touching the footage,
 
 29
-00:01:56,107 --> 00:01:59,815
-and writes a three-file sealed claim pack — claim letter,
+00:01:58,214 --> 00:02:01,787
+and saves a three-file sealed claim pack — claim letter,
 
 30
-00:01:59,855 --> 00:02:04,090
+00:02:01,827 --> 00:02:05,980
 evidence index, and incident record — straight into File Manager.
 
 31
-00:02:04,280 --> 00:02:08,748
-After a fire, ask: "What was in the room before the fire?" Before
+00:02:06,170 --> 00:02:10,722
+Or after a fire, ask: "What was in the room before the fire?" Before
 
 32
-00:02:08,788 --> 00:02:13,325
+00:02:10,762 --> 00:02:15,180
 local AI scans a single photo, Room Recall filters out holiday and
 
 33
-00:02:13,365 --> 00:02:17,833
-post-fire shots — then spots the laptop and diver's wristwatch in
+00:02:15,220 --> 00:02:19,840
+post-fire shots — then spots the laptop and diver's wristwatch in the
 
 34
-00:02:17,873 --> 00:02:20,884
-the background, returning a clean tick-list.
+00:02:19,880 --> 00:02:22,676
+background, giving you a simple checklist.
 
 35
-00:02:20,924 --> 00:02:23,450
-Zero files written without your tick.
+00:02:22,716 --> 00:02:25,580
+Nothing is ever added until you confirm it.
 
 36
-00:02:23,640 --> 00:02:28,281
-Every live workflow — all five Uliya experts, hardware timings,
+00:02:25,770 --> 00:02:30,531
+Every live workflow — all five Uliya experts, on-device timings,
 
 37
-00:02:28,321 --> 00:02:33,110
+00:02:30,571 --> 00:02:35,408
 and the zero-trust write gate — was verified on this iDX6011 Pro.
 
 38
-00:02:33,150 --> 00:02:38,608
+00:02:35,448 --> 00:02:40,959
 Alongside it on GitHub: zero static errors, and our open mock-NAS security
 
 39
-00:02:38,648 --> 00:02:42,620
+00:02:40,999 --> 00:02:45,010
 suite catching tampered receipts and prompt injection.
 
 40
-00:02:42,810 --> 00:02:46,274
+00:02:45,200 --> 00:02:48,501
 Still Home: know what you could prove tonight
 
 41
-00:02:46,314 --> 00:02:49,000
+00:02:48,541 --> 00:02:51,100
 — privately, right on your own NAS.
