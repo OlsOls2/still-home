@@ -354,25 +354,30 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
     make_endcard_png(endcard)
     hw_dir = HERE.parent.parent / "docs" / "hardware-captures"
     plates_dir = HERE.parent.parent / "docs" / "proof-plates"
+    hw_desk = hw_dir / "01-ugos-desktop-1080p.png"
+    hw_model = hw_dir / "02-model-manager-qwen35b-1080p.png"
     hw_cap = hw_dir / "03-photos-library-31-1080p.png"
-    if browser_clip and browser_clip.exists() and hw_cap.exists():
-        # Combine 7s of the 31-photo UGOS Pro home gallery + live UGOS Pro walkthrough into Beat 2
-        b2_combo = tmp_dir / "beat2-gallery-plus-live.mp4"
+    if hw_desk.exists() and hw_model.exists() and hw_cap.exists():
+        # Beat 2 (20.2s): UGOS Pro desktop (4.5s) -> Qwen 3.5 35B Model Manager (6.5s) -> 31-photo home gallery (10.5s)
+        b2_combo = tmp_dir / "beat2-hardware-trio.mp4"
         cmd_b2 = [
             FFMPEG, "-y",
-            "-loop", "1", "-t", "7.0", "-i", str(hw_cap),
-            "-i", str(browser_clip),
+            "-loop", "1", "-t", "4.8", "-i", str(hw_desk),
+            "-loop", "1", "-t", "6.8", "-i", str(hw_model),
+            "-loop", "1", "-t", "10.5", "-i", str(hw_cap),
             "-filter_complex",
-            f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[g];"
-            f"[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[l];"
-            f"[g][l]xfade=transition=fade:duration=0.6:offset=6.4,format=yuv420p[v]",
+            f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[a];"
+            f"[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[b];"
+            f"[2:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[c];"
+            f"[a][b]xfade=transition=fade:duration=0.5:offset=4.3[ab];"
+            f"[ab][c]xfade=transition=fade:duration=0.5:offset=10.6,format=yuv420p[v]",
             "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(FPS),
             str(b2_combo),
         ]
         subprocess.run(cmd_b2, check=True, capture_output=True)
         hw_src = b2_combo
     else:
-        hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (hw_cap if hw_cap.exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg"))
+        hw_src = hw_cap if hw_cap.exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg")
 
     # Beat 3: Laptop photo (15.5s) -> EXIF Ghost-Gear & 12-month matrix (gallery-4-proof-forensics.png, 12.5s)
     b3_src = make_two_part_xfade(tmp_dir, "beat3-laptop-plus-exif", pb / "item-laptop.jpg", 15.5, gal / "gallery-4-proof-forensics.png", 13.0) if (gal / "gallery-4-proof-forensics.png").exists() else pb / "item-laptop.jpg"
