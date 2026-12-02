@@ -6,7 +6,7 @@ Drop measured Testing-Day numbers into MEASURED below and run: python build_prop
 from pathlib import Path
 from design_system import HERE, font_face_css, TOKENS_CSS, photo_uri, render_month_strip, render_html_to_pdf
 
-OUT = HERE / "home-inventory-claim-pack-proposal-v340.pdf"
+OUT = HERE / "home-inventory-claim-pack-proposal-v360.pdf"
 
 LIVE = '<span class="led led-ok-day" style="margin-right:5px"></span><b style="color:#1D6F42">LIVE</b> '
 
@@ -19,6 +19,8 @@ MEASURED = {
     "ghost_gear": LIVE + "Aurelle Phone 15 Pro + Aurelle 24mm f/1.8 returned natively via ug-photo meta",
     "save_prompts": LIVE + "UGOS Pro 'Ask each time' [Decline / Allow once] + verified save-text (sourceUnchanged: true)",
     "burglary": LIVE + "Policy limits + £699 over-limit + SHA-256 4197824b... + ug-surveillance cameras (2m 35s)",
+    "redteam": LIVE + "scan-dedupe (0 dupes) + mediainfo EXIF + Net Payout Waterfall (£2,199 -> £1,400 net, £799 gap)",
+    "everyday": LIVE + "Pre-Trip Away-from-Home (+£199 over Clause 4.8) & Home-Office Business Trap (Clause 4.9)",
     "room_recall": LIVE + "On-device ug-photo vision-vlm spots watch/laptop/bike, filters clutter, 0 files written (1m 55s)",
     "security": LIVE + "stat+extract-text PDF hygiene + Ask-each-time write gate · Offline T12 tamper & T31 injection PASS",
 }
@@ -34,10 +36,10 @@ def build_html() -> str:
 
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><style>
-@page {{ size: A4; margin: 9.5mm 12mm; }}
+@page {{ size: A4; margin: 8.2mm 11.5mm; }}
 {font_face_css()}
 {TOKENS_CSS}
-body {{ background:#FFFFFF; color:#111214; font-size:8.6pt; line-height:1.38; }}
+body {{ background:#FFFFFF; color:#111214; font-size:8.3pt; line-height:1.33; }}
 .page-break {{ page-break-before: always; }}
 .hdr {{ border-top: 2px solid #111214; border-bottom: 1px solid #C9C6BD; padding: 6px 0 8px; display:flex; justify-content:space-between; align-items:flex-end; }}
 .kpis {{ display:grid; grid-template-columns: repeat(4, 1fr); border:1px solid #111214; margin-top:8px; background:#F9F8F5; }}
@@ -68,9 +70,9 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
     <div style="font-size:8.7pt;color:#4A4C52;margin-top:2px">EXIF Ghost-Gear Proof, Room Recall &amp; 4-Reply Claim Packs on UGREEN AI NAS</div>
   </div>
   <div class="mono" style="text-align:right;font-size:7.3pt;color:#43454B;line-height:1.45;white-space:nowrap">
-    <div><b>home-inventory-claim-pack</b> v3.4.0</div>
+    <div><b>home-inventory-claim-pack</b> v3.6.0</div>
     <div>iDX6011 Pro · Qwen 3.5 35B Local · 5/5 Live</div>
-    <div>Pure Markdown ZIP (90.3 KB) · Catalog 2.0.0 · 0/0/0</div>
+    <div>Pure Markdown ZIP (97.7 KB) · 38 Actions · 0/0/0</div>
   </div>
 </div>
 
@@ -120,8 +122,8 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
   <div class="two">
     <div>
       <ul class="ul" style="font-size:8.4pt">
-        <li><b>Money-First Tonight Check + 1-Tap Fix:</b> First Proof with inline 12-month strip, exact £ exposed over quoted policy limits (clauses 4.2 &amp; 4.4), 3 weekend fixes, Proof Score, and 1-tap <span class="mono">draft insurer email</span>. Quick Save requires <b>2 prompts</b> compact or <b>3 prompts</b> for a 12-item split.</li>
-        <li><b>Room Recall (Before or After a Loss):</b> Scans up to 6 everyday pre-incident room photos (excluding post-loss &amp; holiday photos before vision), separating listed items from forgotten background valuables (<span class="mono">Added without a tick: 0</span>).</li>
+        <li><b>Adversarial Adjuster Simulator &amp; Fraud Shield (v3.6.0):</b> Runs native <span class="mono">ug-filemgr scan-dedupe</span> to block accidental duplicate-receipt inflation, computes a quote-only <b>True Net Payout Waterfall</b> (Gross → Caps → Excess → Net Tonight), and ranks fixes by £ recovered/min.</li>
+        <li><b>365-Day Everyday Property OS (v3.6.0):</b> Extends beyond disaster day with <b>Pre-Trip Bag Cover Check</b> (Clause 4.8), <b>Home-Office Business Trap</b> (Clause 4.9), <b>Move-In/Move-Out Deposit Shield</b>, <b>Background Photobomb Witness</b>, <b>Anti-Lowball Spec-Lock</b> (<span class="mono">mediainfo</span>), <b>Warranty Radar</b>, and <b>Ready-to-Sell Provenance Cards</b>.</li>
       </ul>
     </div>
     <div>
@@ -137,12 +139,12 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
   <div style="background:#141517;color:#F2F0EB;padding:8px 12px;display:grid;grid-template-columns:1fr auto 1.18fr auto 1fr;align-items:center;gap:8px;border:1px solid #2A2D34" class="mono">
     <div><div style="font-size:6.4pt;color:#E5942E">01 · LOCAL ARCHIVE</div><div style="font-size:7.1pt;margin-top:1px;white-space:nowrap">Photos · Raw EXIF · PDFs · Policy</div></div>
     <div style="color:#E5942E">→</div>
-    <div><div style="font-size:6.4pt;color:#E5942E">02 · 5 ULIYA EXPERTS (36 ACTIONS)</div><div style="font-size:7.1pt;margin-top:1px;white-space:nowrap">Photo · File · Doc · Knowledge · Cam</div></div>
+    <div><div style="font-size:6.4pt;color:#E5942E">02 · 5 ULIYA EXPERTS (38 ACTIONS)</div><div style="font-size:7.1pt;margin-top:1px;white-space:nowrap">Photo · File · Doc · Knowledge · Cam</div></div>
     <div style="color:#E5942E">→</div>
     <div><div style="font-size:6.4pt;color:#34A867">03 · VERIFIED OUTPUTS</div><div style="font-size:7.1pt;margin-top:1px;white-space:nowrap">Markdown + 64-Hex SHA-256 Pack</div></div>
   </div>
   <div class="mono" style="display:flex;justify-content:space-between;font-size:7pt;color:#55585F;border-top:1px solid #C9C6BD;margin-top:10px;padding-top:5px">
-    <span>STILL HOME v3.4.0 · PURE MARKDOWN ULIYA SKILL · ZERO CLOUD UPLOAD</span>
+    <span>STILL HOME v3.6.0 · PURE MARKDOWN ULIYA SKILL · ZERO CLOUD UPLOAD</span>
     <span>PAGE 01 / 02</span>
   </div>
 </div>
@@ -151,7 +153,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
 
 <div class="hdr">
   <div>
-    <div class="mono" style="font-size:7.5pt;letter-spacing:.12em;color:#6D7077">STILL HOME v3.4.0 // ARCHITECTURE, NAS FIT &amp; LIVE iDX6011 PRO VALIDATION</div>
+    <div class="mono" style="font-size:7.5pt;letter-spacing:.12em;color:#6D7077">STILL HOME v3.6.0 // ARCHITECTURE, NAS FIT &amp; LIVE iDX6011 PRO VALIDATION</div>
     <div style="font-size:15pt;font-weight:700;letter-spacing:-.02em;margin-top:2px">5-Expert Orchestration &amp; Live iDX6011 Pro Hardware Validation</div>
   </div>
   <div class="mono" style="font-size:7.5pt;color:#6D7077">PAGE 02 / 02</div>
@@ -163,7 +165,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
     <thead><tr><th style="width:24%">Uliya Expert</th><th style="width:32%">Catalog 2.0.0 Actions Used</th><th>Role &amp; Privacy Boundary in Still Home</th></tr></thead>
     <tbody>
       <tr><td class="mono"><b>photo-agent</b></td><td class="mono">health, object-albums, search-picture, search-screen, meta, vision-vlm, vision-ocr</td><td>Finds items &amp; room scenes, extracts unstripped Make/Model/LensModel for EXIF Ghost-Gear, performs ±15 min session anchoring, and quarantines all GPS coordinates inside the sub-agent.</td></tr>
-      <tr><td class="mono"><b>file-agent</b></td><td class="mono">get-user-dir, ls, find, cat, stat, sha256sum, mkdir, cpmv (opt-in)</td><td>Discovers receipts/policies, reads saved inventories losslessly, builds &amp; re-verifies SHA-256 integrity baselines (≤10 paths/batch), creates claim folders. Originals never modified or moved.</td></tr>
+      <tr><td class="mono"><b>file-agent</b></td><td class="mono">get-user-dir, ls, find, cat, stat, sha256sum, scan-dedupe, mediainfo, mkdir, cpmv</td><td>Discovers receipts/policies, collapses duplicate receipts (<span class="mono">scan-dedupe</span>), reads EXIF/container telemetry (<span class="mono">mediainfo</span>), builds &amp; diffs SHA-256 integrity baselines (≤10 paths/batch). Originals untouched.</td></tr>
       <tr><td class="mono"><b>document-agent</b></td><td class="mono">extract, reconcile, qa, metadata</td><td>Extracts receipt prices/merchants/dates (1 PDF/delegation on local Qwen 3.5 35B), quotes policy clauses verbatim, checks <span class="mono">stat+extract-text</span> PDF hygiene (<span class="mono">mtime</span>, <span class="mono">likely_scanned</span>, <span class="mono">ocr_needed</span>), and re-reads saved totals.</td></tr>
       <tr><td class="mono"><b>knowledge-agent</b></td><td class="mono">save-text, collect-evidence, audio-transcription</td><td>Writes clean Markdown inventories and 3-file claim packs to File Manager (with explicit consent), provides voice-note incident intake, and offers read-only fallback discovery.</td></tr>
       <tr><td class="mono"><b>security-monitor-agent</b></td><td class="mono">cameras, event-timeline (post-pack opt-in)</td><td>Read-only burglary camera status check during save (0 extra prompts), plus optional post-pack burglary-window <span class="mono">04-camera-events</span> timeline with names/identities stripped.</td></tr>
@@ -191,14 +193,14 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
     <thead><tr><th style="width:32%">Verification Metric</th><th>Measured Live on iDX6011 Pro &amp; Open Synthetic Benchmark</th></tr></thead>
     <tbody>
       <tr><td class="mono">Hardware &amp; Model Mode</td><td>{MEASURED['hardware']} · {MEASURED['model_mode']}</td></tr>
-      <tr><td class="mono">Static Check &amp; Skill Hub</td><td><b>static-pass</b> (0/0/0) · Published <span class="mono">10146894/home-inventory-claim-pack</span> v3.4.0 (90.3 KB)</td></tr>
+      <tr><td class="mono">Static Check &amp; Skill Hub</td><td><b>static-pass</b> (0/0/0, 19 files, 38 actions) · Published <span class="mono">10146894/home-inventory-claim-pack</span> (97.7 KB)</td></tr>
       <tr><td class="mono">Uliya Experts Verified</td><td>{MEASURED['experts_live']}</td></tr>
       <tr><td class="mono">Measured On-Device Timings</td><td>{MEASURED['live_timings']}</td></tr>
-      <tr><td class="mono">Policy &amp; Value Proof</td><td>{MEASURED['tonight_headline']}</td></tr>
+      <tr><td class="mono">Adjuster Red-Team (v3.6.0)</td><td>{MEASURED['redteam']}</td></tr>
+      <tr><td class="mono">365-Day Modes (v3.6.0)</td><td>{MEASURED['everyday']}</td></tr>
       <tr><td class="mono">EXIF Ghost-Gear Self-Proof</td><td>{MEASURED['ghost_gear']}</td></tr>
       <tr><td class="mono">Zero-Trust Write Gate</td><td>{MEASURED['save_prompts']}</td></tr>
-      <tr><td class="mono">Burglary Fast Lane</td><td>{MEASURED['burglary']}</td></tr>
-      <tr><td class="mono">Room Recall (VLM)</td><td>{MEASURED['room_recall']}</td></tr>
+      <tr><td class="mono">Burglary &amp; Room Recall</td><td>{MEASURED['burglary']} · {MEASURED['room_recall']}</td></tr>
       <tr><td class="mono">Hygiene &amp; Security</td><td>{MEASURED['security']}</td></tr>
     </tbody>
   </table>

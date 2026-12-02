@@ -1,10 +1,10 @@
 # Still Home — Home Inventory & Claim Pack
 
-**Privacy-first Uliya Skill for UGREEN AI NAS (`home-inventory-claim-pack` · `v3.4.0`).**  
-Proves what you own from the photos, unstripped camera EXIF, receipts, bank statements, and policy PDFs already on your NAS — exposing underinsured gaps tonight and building a **SHA-256 sealed 3-file claim pack** (`01-claim-letter.md`, `02-evidence-index.md`, `03-incident-record.md`) in 4 calm replies after burglary, fire, or flood.
+**Privacy-first Uliya Skill for UGREEN AI NAS (`home-inventory-claim-pack` · `v3.6.0`).**  
+Proves what you own from the photos, unstripped camera EXIF, receipts, bank statements, and policy PDFs already on your NAS — exposing underinsured gaps tonight, red-teaming your claim with an **Adversarial Adjuster Simulator** (`scan-dedupe` + True Net Payout Waterfall), protecting you 365 days a year (**Pre-Trip Bag Cover Check**, **Home-Office Business Trap**, **Move-In/Move-Out Deposit Shield**, **Background Photobomb Witness**, **Warranty Radar**), and building a **SHA-256 sealed 3-file claim pack** in 4 calm replies after burglary, fire, or flood.
 
 > **100% on-device with zero cloud uploads when UGOS is set to a local model (such as `Qwen 3.5 35B`); Still Home makes zero external calls itself.**  
-> **UGREEN Hackathon 2026 on AI NAS — Final Round** · **5 of 5 Uliya experts live-verified** on real **UGREEN iDX6011 Pro** (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` local · 3.5 GB Photos AI) · `check-skill.mjs`: `static-pass (0/0/0)` · Skill Hub: `10146894/home-inventory-claim-pack` (`v3.4.0`, `90,404 B`).
+> **UGREEN Hackathon 2026 on AI NAS — Final Round** · **5 of 5 Uliya experts live-verified** on real **UGREEN iDX6011 Pro** (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` local · 3.5 GB Photos AI) · `check-skill.mjs`: `static-pass (0/0/0)` across **19 files & 38 catalog-verified actions** · Skill Hub: `10146894/home-inventory-claim-pack` (`v3.6.0` package: `100,072 B`).
 
 ![Still Home Live iDX6011 Pro Hero Proof](docs/proof-plates/hero-composite-idx6011.png)
 
@@ -75,6 +75,10 @@ All **5 of 5 Uliya experts** orchestrated by `Still Home` were probed and verifi
 | :---: | :---: |
 | ![Live Zero-Trust Write Gate](docs/proof-plates/plate-03-zero-trust-write-gate.png) | ![Live knowledge-agent save-text](docs/proof-plates/plate-04-knowledge-save-text.png) |
 
+| v3.6.0 Adversarial Adjuster Red-Team (`scan-dedupe` + `mediainfo` + Waterfall) | v3.6.0 Pre-Trip Bag Cover & Home-Office Business Trap (Clauses 4.8 & 4.9) |
+| :---: | :---: |
+| ![Live Adjuster Red-Team Proof Plate](docs/proof-plates/plate-05-adjuster-redteam-v360.png) | ![Live Pre-Trip & Home-Office Trap Proof Plate](docs/proof-plates/plate-06-pretrip-homeoffice-v360.png) |
+
 <details>
 <summary><b>Audit Drawer: Raw Uncropped 1920×1080 UGOS Pro Captures</b></summary>
 
@@ -86,6 +90,8 @@ All **5 of 5 Uliya experts** orchestrated by `Still Home` were probed and verifi
 - [08-forensics-metadata-live-1080p.png](docs/hardware-captures/08-forensics-metadata-live-1080p.png) — Raw 1080p PDF metadata hygiene (`~50s`)
 - [09-save-permission-prompt-1080p.png](docs/hardware-captures/09-save-permission-prompt-1080p.png) — Raw 1080p `Ask each time` permission prompt
 - [10-knowledge-save-text-live-1080p.png](docs/hardware-captures/10-knowledge-save-text-live-1080p.png) — Raw 1080p `knowledge-agent save-text` verified write
+- [12-v360-adjuster-redteam-live-1080p.png](docs/hardware-captures/12-v360-adjuster-redteam-live-1080p.png) — Raw 1080p v3.6.0 Adversarial Adjuster Red-Team (`scan-dedupe` + `mediainfo` + Waterfall)
+- [13-v360-pretrip-homeoffice-live-1080p.png](docs/hardware-captures/13-v360-pretrip-homeoffice-live-1080p.png) — Raw 1080p v3.6.0 Pre-Trip Away-from-Home & Home-Office Business Trap (Clauses 4.8 & 4.9)
 
 </details>
 
@@ -108,7 +114,7 @@ python run.py --scenario fire      --scripted  # PASS: Room Recall walkthrough (
 python run.py --scenario injection --scripted  # PASS: prompt-injection blocked (0 writes)
 ```
 
-> **Skill Hub Note:** Published on UGREEN Skill Hub as `10146894/home-inventory-claim-pack` (`v3.4.0`, verified `200 SUCCESS` on `api-us.ugnas.com`). If a regional testing NAS (`api-aar.ugnas.com`) returns `gRPC Code(9999)` during Skill Hub install, the exact byte-identical Skill bundle is packaged at [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) (`90,404 B`).
+> **Skill Hub Note:** Published on UGREEN Skill Hub as `10146894/home-inventory-claim-pack` (`v3.4.0`, verified `200 SUCCESS` on `api-us.ugnas.com`). The latest **`v3.6.0`** Skill bundle (19 files, 38 catalog-verified actions, `static-pass 0/0/0`) is packaged at [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) (`100,072 B`).
 
 ---
 
@@ -116,10 +122,10 @@ python run.py --scenario injection --scripted  # PASS: prompt-injection blocked 
 
 | Artifact | Path |
 | :--- | :--- |
-| **Skill Entrypoint (`v3.4.0`)** | [`build-v331/home-inventory-claim-pack/SKILL.md`](build-v331/home-inventory-claim-pack/SKILL.md) |
+| **Skill Entrypoint (`v3.6.0`)** | [`build-v331/home-inventory-claim-pack/SKILL.md`](build-v331/home-inventory-claim-pack/SKILL.md) |
 | **Live Hardware Capability Map** | [`build-v331/home-inventory-claim-pack/references/capability-map.md`](build-v331/home-inventory-claim-pack/references/capability-map.md) |
-| **Packaged Uliya Skill ZIP (`90,404 B`)** | [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) |
-| **2-Page A4 Proposal PDF** | [`build-v331/round2-docs/home-inventory-claim-pack-proposal-v340.pdf`](build-v331/round2-docs/home-inventory-claim-pack-proposal-v340.pdf) |
+| **Packaged Uliya Skill ZIP (`100,072 B`)** | [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) |
+| **2-Page A4 Proposal PDF (`v3.6.0`)** | [`build-v331/round2-docs/home-inventory-claim-pack-proposal-v360.pdf`](build-v331/round2-docs/home-inventory-claim-pack-proposal-v360.pdf) |
 | **Offline Mock-NAS Harness** | [`build-v331/harness/`](build-v331/harness/) |
 | **Cropped Hardware Proof Plates** | [`docs/proof-plates/`](docs/proof-plates/) |
 

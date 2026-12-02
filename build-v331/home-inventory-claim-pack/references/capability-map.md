@@ -1,6 +1,6 @@
 # Capability map
 
-Every action below was checked against the official capability catalog (catalogVersion 2.0.0, `data/capability-catalog.json` in the Uliya Skill kit): CLI, owning agent, action name, parameter names and enum values, effect and approval type. The parent Skill only delegates; child experts choose and run the actions. 36 actions in 7 CLIs. Version 3.4.0 adds ug-document metadata for pre-loss PDF metadata hygiene (Step 4b) and documents ug-knowledge collect-evidence for empty-folder fallback discovery; version 3.2.0 added ug-photo search-hint for the probe's search-word check. Step names: **P** Probe, **H** home place, **F** first proof, **PC** Proof Check, **SC** save check, **RR** totals re-read; numbers are the SKILL.md steps (12 covers cameras and the damage path).
+Every action below was checked against the official capability catalog (catalogVersion 2.0.0, `data/capability-catalog.json` in the Uliya Skill kit): CLI, owning agent, action name, parameter names and enum values, effect and approval type. The parent Skill only delegates; child experts choose and run the actions. 38 actions in 7 CLIs. Version 3.5.0 adds ug-filemgr scan-dedupe (Duplicate-Claim Fraud Shield & Adjuster Red-Team), ug-filemgr mediainfo (Media & Walkthrough Video Forensics), ug-photo search-picture camera-model/lens-model/file-type filtering, and ug-surveillance event-timeline topic Package (zero-biometric Doorstep-to-Vault Delivery Chain); version 3.4.0 added ug-document metadata for pre-loss PDF metadata hygiene (Step 4b) and ug-knowledge collect-evidence for empty-folder fallback discovery; version 3.2.0 added ug-photo search-hint for the probe's search-word check. Step names: **P** Probe, **H** home place, **F** first proof, **PC** Proof Check, **SC** save check, **RR** totals re-read, **RT** Adjuster Red-Team, **FG** Forensic Guard; numbers are the SKILL.md steps (12 covers cameras and the damage path).
 
 ## Actions used
 
@@ -10,7 +10,7 @@ Every action below was checked against the official capability catalog (catalogV
 | | object-albums | read / none | album-name, page, page-size | 1 |
 | | search-hint | read / none | keyword, page, page-size | P (object_labels, v3.2.0) |
 | | search-classify | read / none | category file-image-recognition, keyword, page, page-size | P, F, 1, 10, 10b, PC |
-| | search-picture | read / none | ai-object-name, dir, ocr-contains (repeatable), start-time, end-time, page, page-size | P, H, F, 1, 2, 3, 10, 10b, 12, PC |
+| | search-picture | read / none | ai-object-name, dir, ocr-contains (repeatable), camera-model, lens-model, file-type (video), start-time, end-time, page, page-size | P, H, F, 1, 2, 3, 10, 10b, 12, PC, FG |
 | | search-screen | read / none | category screen, ocr, scene; keyword, page, page-size | P, 3, 10b, 12, PC |
 | | meta | read / none | path (repeatable) | P, H, F, 1, 2, 3, 10, 10b, 12, PC |
 | | vision-vlm | read / none | path, prompt | F, 2, 4, 10, 10b, PC |
@@ -27,7 +27,9 @@ Every action below was checked against the official capability catalog (catalogV
 | | sha256sum | read / none | path | 0, 7, 8, 11, 15, PC |
 | | mkdir | state-change / gateway | path, parents true | 8 (HomeInventory, or Still Home/[label] for a labelled home), 15 (Claim folder with its evidence folder; one more per name clash) |
 | | cpmv | state-change / gateway | src, dst, type copy, overwrite false | 15 (copies by default when there are 8 evidence files or fewer) |
-| ug-filemgr → file-agent | tag-get-by-name | read / none | name | 8, 9, 15 (claim tag) |
+| ug-filemgr → file-agent | scan-dedupe | read / none | path, scope (documents, images, all) | 3a, 11, RT |
+| | mediainfo | read / none | path | FG |
+| | tag-get-by-name | read / none | name | 8, 9, 15 (claim tag) |
 | | tag-add | state-change / gateway | tag-id (the catalog example passes the tag name) | 8, 15 (claim tag, more than 8 files) |
 | | tag-add-file | state-change / conditional | path (repeatable), tag-id | 8, 15 (claim tag) |
 | | tag-filter | read / none | tag-id | 9 |
@@ -40,7 +42,7 @@ Every action below was checked against the official capability catalog (catalogV
 | | collect-evidence | read / none | query (fallback discovery only when home-folder document find returns zero files) | F (empty-docs fallback) |
 | | audio-transcription | read / none | path | optional voice note |
 | ug-surveillance → security-monitor-agent | cameras | read / none | status 0..3, include-deleted true | 12 (after the pack, on a yes) |
-| | event-timeline | read / none | start-time, end-time, timezone, camera-id (repeatable), limit | 12 |
+| | event-timeline | read / none | start-time, end-time, timezone, camera-id (repeatable), topic (Package only, zero biometrics), limit | 12, FG |
 | | event-evidence | read / none | event-id (repeatable), evidence-type snapshot, purpose export_request, max-items, ttl-sec | 12 |
 
 ## Conditional capabilities and fallbacks
@@ -151,4 +153,4 @@ v3.2.0: the image-file fallback (find type image, meta on the newest 100, vision
 
 ## Deliberately not used
 
-faces, face-detail, identity-resolve, vehicle-plates, vehicle-plate-detail and figure-albums (no identification of people or vehicles); event-timeline topic, identity-type and person-name; search-picture location and search-screen category location (formats not documented); timeline (state change); ug-filesystem del, rename, chtimes, touch (fails with "A folder with the same name exists" after mkdir on UGOS Pro 1.21.1.0016 — always use knowledge-agent save-text) and cpmv type move; file-workflow batch-move and batch-del; tag-delete and tag-set; ug-knowledge answer-official (UGOS help only, no web or recall data).
+faces, face-detail, identity-resolve, vehicle-plates, vehicle-plate-detail and figure-albums (no identification of people or vehicles); event-timeline identity-type, person-name, and biometric topics (only topic Package is used for Doorstep-to-Vault); search-picture location and search-screen category location (formats not documented); timeline (state change); ug-filesystem del, rename, chtimes, touch (fails with "A folder with the same name exists" after mkdir on UGOS Pro 1.21.1.0016 — always use knowledge-agent save-text) and cpmv type move; file-workflow batch-move and batch-del; tag-delete and tag-set; ug-knowledge answer-official (UGOS help only, no web or recall data).

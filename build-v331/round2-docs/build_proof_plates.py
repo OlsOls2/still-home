@@ -107,7 +107,29 @@ def main():
         "#34A867",
     )
 
-    # 5. Full-width Hero Composite for README top (Burglary Fast Lane Left + Zero-Trust Gate Right)
+    # 5. v3.6.0 Adversarial Adjuster Simulator + scan-dedupe + mediainfo + Net Payout Waterfall
+    im_rt = crop_uliya("12-v360-adjuster-redteam-live-1080p.png", (640, 95, 1500, 895))
+    render_plate(
+        OUT / "plate-05-adjuster-redteam-v360.png",
+        "LIVE HARDWARE PROOF 05 // ADVERSARIAL ADJUSTER SIMULATOR (v3.6.0)",
+        "Duplicate Guard + mediainfo EXIF + True Net Payout Waterfall",
+        "GROSS £2,199 -> CLAUSE 4.2 £1,500 -> EXCESS -£100 = £1,400 NET",
+        b64_png(im_rt),
+        "#D9381E",
+    )
+
+    # 6. v3.6.0 Pre-Trip Away-from-Home Bag Cover Check & Home-Office Business Trap
+    im_trip = crop_uliya("13-v360-pretrip-homeoffice-live-1080p.png", (560, 200, 1540, 960))
+    render_plate(
+        OUT / "plate-06-pretrip-homeoffice-v360.png",
+        "LIVE HARDWARE PROOF 06 // 365-DAY PRE-TRIP & HOME-OFFICE TRAP (v3.6.0)",
+        "Away-from-Home Cap (+£199 Over Clause 4.8) & Verbatim Clause 4.9 Trap",
+        "QWEN 3.5 35B LOCAL · READ_ERRORS: 0 · LOCAL_ONLY: TRUE",
+        b64_png(im_trip),
+        "#E5942E",
+    )
+
+    # 7. Full-width Hero Composite for README top (Burglary Fast Lane Left + Adjuster Red-Team Right)
     html_hero = f"""<!doctype html><html><head><meta charset="utf-8"><style>
     {font_face_css()}
     {TOKENS_CSS}
@@ -124,16 +146,16 @@ def main():
       <div class="top">
         <div>
           <div class="mono" style="font-size:12px;color:#E5942E;letter-spacing:.12em">VERIFIED LIVE ON UGREEN iDX6011 PRO · 5 OF 5 ULIYA EXPERTS</div>
-          <div style="font-size:26px;font-weight:750;letter-spacing:-.02em;margin-top:2px">Still Home v3.4.0 — Real On-Device Hardware Proof</div>
+          <div style="font-size:26px;font-weight:750;letter-spacing:-.02em;margin-top:2px">Still Home v3.6.0 — Real On-Device Hardware Proof</div>
         </div>
         <div class="mono" style="text-align:right;font-size:12px;color:#9DA1AA;line-height:1.4">
-          UGOS PRO 1.21.1.0016 · QWEN 3.5 35B LOCAL<br>3.5 GB PHOTOS AI · ZERO CLOUD UPLOADS
+          UGOS PRO 1.21.1.0016 · QWEN 3.5 35B LOCAL<br>38 CATALOG ACTIONS · ZERO CLOUD UPLOADS
         </div>
       </div>
       <div class="grid">
         <div class="card">
-          <div class="ch mono"><span style="color:#E5942E">01 · BURGLARY CHECK (2m 35s)</span><span style="color:#9DA1AA">POLICY + SHA-256 + CAMERAS</span></div>
-          <div class="cb"><img src="{b64_png(im_burg)}"></div>
+          <div class="ch mono"><span style="color:#E5942E">01 · ADVERSARIAL ADJUSTER RED-TEAM</span><span style="color:#9DA1AA">SCAN-DEDUPE + MEDIAINFO + WATERFALL</span></div>
+          <div class="cb"><img src="{b64_png(im_rt)}"></div>
         </div>
         <div class="card">
           <div class="ch mono"><span style="color:#34A867">02 · ZERO-TRUST WRITE GATE</span><span style="color:#9DA1AA">EXPLICIT [ALLOW ONCE]</span></div>
@@ -142,7 +164,7 @@ def main():
       </div>
     </div></body></html>"""
     render_html_to_png(html_hero, OUT / "hero-composite-idx6011.png", 1280, 640, transparent=False, scale=1)
-    print("GENERATED 5 PROOF PLATES IN:", OUT)
+    print("GENERATED 7 PROOF PLATES IN:", OUT)
 
 
 if __name__ == "__main__":

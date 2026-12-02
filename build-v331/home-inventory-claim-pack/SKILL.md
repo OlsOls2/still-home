@@ -11,7 +11,7 @@ description: Still Home answers "if your home burned tonight, what could you pro
 2. **Room Recall (before or after a loss, no inventory needed):** Scans everyday room photos to separate listed items from unlisted ones; nothing is added without a tick.
 3. **Quick Claim Pack (after burglary, fire, or flood):** 4 calm replies (typed or voice note) to a ready-to-check claim letter, schedule of loss, SHA-256 verified evidence index, and incident/damage record.
 
-Supporting: **Proof Check** (deltas since last run), quote-only **Policy Limits & Renewal Watch**, and **multi-home labels**.
+Supporting: **Adversarial Adjuster Red-Team & Duplicate-Claim Fraud Shield** (`scan-dedupe` + Net Payout Waterfall), **Chain-of-Custody Tamper Diff & Walk-and-Talk Walkthrough** (`mediainfo` + `audio-transcription`), **Warranty Radar**, **Doorstep Delivery Chain** (`Package` topic, zero biometrics), **Background Photobomb Witness**, **Pre-Trip Bag Cover Check**, **Move-In/Move-Out Deposit Shield**, **Anti-Lowball Spec-Lock**, **Home-Office Business Trap**, **Ready-to-Sell Provenance Card**, **Proof Check**, **Renewal Watch**, and **multi-home labels**.
 
 ## Boundaries
 
@@ -32,6 +32,9 @@ A normal run reads **SKILL.md and [references/default-path.md](references/defaul
 - Branch delegations: [references/capability-map.md](references/capability-map.md)
 - Timeline or two-items edge rules: [references/possession-timeline.md](references/possession-timeline.md)
 - Proof Check or Tonight Check edge rules: [references/tonight-check.md](references/tonight-check.md)
+- Adversarial Adjuster Red-Team or duplicate receipt guard: [references/adjuster-redteam.md](references/adjuster-redteam.md)
+- Tamper Diff, Media/Walkthrough Corroboration, Ghost-Gear Deep Proof, Warranty Radar, or Delivery Chain: [references/forensic-guard.md](references/forensic-guard.md)
+- Background Photobomb Witness, Pre-Trip Bag Cover Check, Deposit Shield, Anti-Lowball Spec-Lock, Home-Office Trap, or Ready-to-Sell Card: [references/everyday-modes.md](references/everyday-modes.md)
 - Edge cases: [references/edge-cases.md](references/edge-cases.md)
 - US wording or branch phrasing: [references/conversation.md](references/conversation.md)
 - Multiple homes: [references/homes.md](references/homes.md)
@@ -81,7 +84,10 @@ Full map: [references/capability-map.md](references/capability-map.md) (catalog 
 
 - **Room Recall** (user asks what was in a room before/after fire, flood, or check mode `"What's in my living room that I never listed?"`): Call `read_reference` on `room-recall.md` FIRST, then execute its **Quick Execution Playbook** verbatim. NEVER run Step H!
 - **Burglary, Fire, or Flood Claim Pack** (user reports theft/burglary/fire/flood to build a claim pack): Call `read_reference` on `incident-paths.md` and `claim-pack-layout.md` FIRST, then execute the **Burglary Fast Lane Execution Playbook** in `incident-paths.md` verbatim. NEVER run Step H when an inventory exists!
-- **Proof Check (`"What changed since my last check?"`) / Renewal Watch:** Call `read_reference` on `tonight-check.md` / `policy-check.md`.
+- **Proof Check (`"What changed since my last check?"`) / Renewal Watch:** Call `read_reference` on `tonight-check.md` / `policy-check.md` (plus `forensic-guard.md` Mode 1 for SHA-256 baseline Tamper Diff).
+- **Adversarial Adjuster Red-Team / Duplicate Receipt Guard (`"red-team my claim"`, `"what would an insurer actually pay"`, `"check for duplicate receipts"`):** Call `read_reference` on `adjuster-redteam.md` FIRST, then execute Steps A → C.
+- **Media Forensics, Walkthrough Corroboration, Warranty Radar, or Doorstep Delivery Chain (`"check my walkthrough"`, `"what warranties expire soon"`, `"check recent deliveries"`):** Call `read_reference` on `forensic-guard.md` FIRST, then execute the matching Mode.
+- **Everyday 365-Day & Specialist Modes (`"background photobomb"`, `"am I covered on my trip"`, `"landlord deposit dispute"`, `"spec-lock"`, `"home office business trap"`, `"resale provenance card"`):** Call `read_reference` on `everyday-modes.md` FIRST, then execute Modes A–F.
 - **Fresh Tonight Check:** Follow Steps 0 → 8 below.
 
 ## Step 0 + First Proof (Tonight Check start — reads only)
@@ -126,7 +132,7 @@ When the user says yes to checking the rest of their home, run Stages 1 → 2 �
    - **ZERO-PAUSE BATCH 3 (#9, #10, #11, #12):** Run Step 2 for #9 → #10 → #11 → #12 consecutively. **DO NOT message the user after #12!** Go straight into Stage 3 and Stage 4!
 
 3. **Stage 3 — Fresh Value Proof, PDF Forensics & Bank Statements (runs RIGHT AFTER #12!):**
-   - **3a. Fresh file list (`file-agent`):** Run `find` (`type documents limit 50` + `type image pattern *receipt* limit 20` + `pattern *order* limit 20` under `[home]`) so EVERY literal receipt & statement path is fresh in context!
+   - **3a. Fresh file list & duplicate guard (`file-agent`):** Run `find` (`type documents limit 50` + `type image pattern *receipt* limit 20` + `pattern *order* limit 20` under `[home]`) AND `ug-filemgr scan-dedupe` (`scope documents`) so EVERY literal receipt & statement path is fresh in context and byte-identical duplicate receipts are collapsed to one canonical path before extraction!
    - **3b. Receipt photos by text (`photo-agent`):** Run `search-picture` (`ocr-contains TOTAL`, `ocr-contains Receipt`, `ocr-contains Invoice`, `ocr-contains Paid`) + `meta` on hits, AND immediately run **`vision-ocr` AND `vision-vlm`** on EVERY returned receipt photo (e.g. `[receipt photo path]`) in the SAME delegation to extract exact merchant, date, item line, and currency total!
    - **3c. Receipts extract (`document-agent`, strictly 1 PDF per delegation):** Run `extract` (or `ug-document qa --intent extraction --content-scope full`) one receipt PDF/image per delegation across the candidate receipts from 3a (prioritizing files matching item brand/merchant/date; excluding policy & statements). Return exact file, merchant, date, item line, and total. Ignore groceries, toiletries, care plans, and duplicate order confirmations.
    - **3d. PDF Metadata Hygiene (`document-agent`, 1 PDF per delegation):** Run `ug-document metadata` on each matched receipt PDF and check verified `stat+extract-text` fields (`mtime` vs receipt date `mtime_vs_receipt`, `likely_scanned`, `ocr_needed`, `text_chars == 0`, `warnings`); only flag `ModDate > CreationDate` or editing producer if the runtime actually returns PDF Info-dict keys.
@@ -171,4 +177,4 @@ When the user says yes to checking the rest of their home, run Stages 1 → 2 �
 
 - **Setup:** UGOS photo AI indexing + document agent; cameras optional.
 - **Removal:** Delete the Skill and optionally `HomeInventory/`, tags, and albums; originals are never modified. Details: [references/quick-start.md](references/quick-start.md).
-- **Version 3.4.0:** EXIF Ghost-Gear Shot-at-Home proof, ±15 min cross-device session anchoring, live-adapted `ug-document metadata` PDF hygiene (`stat+extract-text`), slimmed context-safe `SKILL.md` with lazy-loaded Room Recall & Burglary Fast Lane playbooks, hardened zero-trust Consent Gate, and calm plain-English phrasing. Hardware-calibrated on UGREEN iDX6011 Pro (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` local).
+- **Version 3.6.0:** Adds 6 everyday 365-day & category-defining modes ([references/everyday-modes.md](references/everyday-modes.md): Background Photobomb Witness, Pre-Trip Away-from-Home Bag Cover Check, Move-In/Move-Out Deposit Shield, Anti-Lowball Spec-Lock, Home-Office Business-Equipment Trap Audit, and Ready-to-Sell Provenance Card) alongside v3.5.0's Adversarial Adjuster Simulator & Duplicate-Claim Fraud Shield (`ug-filemgr scan-dedupe` + True Net Payout Waterfall), Chain-of-Custody Tamper Diff, Media & Walk-and-Talk Walkthrough Corroboration (`ug-filemgr mediainfo` + `audio-transcription`), Full-Library EXIF Ghost-Gear Deep Proof, Warranty Radar, and zero-biometric Doorstep-to-Vault Delivery Chain (`topic Package`). Hardware-calibrated on UGREEN iDX6011 Pro (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` local).
