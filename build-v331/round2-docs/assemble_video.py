@@ -99,6 +99,19 @@ def fmt_srt_ts(sec: float) -> str:
     return f"{hh:02d}:{mm:02d}:{ss:02d},{rem:03d}"
 
 
+def make_watermark_png(dst: Path):
+    """Persistent bottom-right 'STILL HOME // LOCAL NAS' badge shown from 0:00."""
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    {font_face_css()}
+    {TOKENS_CSS}
+    html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:transparent; position:relative; }}
+    </style></head><body>
+    <div class="mono" style="position:absolute;right:42px;bottom:104px;background:rgba(14,15,17,.90);border:1px solid #3A3E46;border-left:3px solid #E5942E;padding:10px 16px;font-size:14px;font-weight:600;color:#F2F0EB;letter-spacing:.10em">
+      STILL HOME // LOCAL NAS
+    </div></body></html>"""
+    render_html_to_png(html, dst, W, H, transparent=True, scale=1)
+
+
 def make_hud_overlay_png(dst: Path, badge: str = "", lower_title: str = "", lower_sub: str = "",
                          accent: str = "#E5942E", reticle: dict | None = None, show_strip: bool = False,
                          hud_pos: str = "bottom"):
@@ -286,9 +299,16 @@ def render_beat(beat_cfg: dict, tmp_dir: Path, idx: int) -> tuple[Path, float]:
         else:
             vf_bg = f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS}"
         if has_hud:
-            ov_f = f"[1:v]format=rgba,fade=t=in:st={hud_fade_in:.2f}:d=0.35:alpha=1[ov]" if hud_fade_in > 0 else "[1:v]format=rgba[ov]"
-            fc = f"[0:v]{vf_bg},format=rgba[bg];{ov_f};[bg][ov]overlay=0:0,format=yuv420p[v];[2:a]apad=whole_dur={target_dur:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[a]"
-            inputs = ["-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(src), "-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(ov_path), "-i", str(audio_path)]
+            if hud_fade_in > 0:
+                wm_path = tmp_dir / f"wm-{idx:02d}.png"
+                make_watermark_png(wm_path)
+                ov_f = f"[1:v]format=rgba,fade=t=in:st={hud_fade_in:.2f}:d=0.35:alpha=1[ov];[2:v]format=rgba[wm]"
+                fc = f"[0:v]{vf_bg},format=rgba[bg];{ov_f};[bg][wm]overlay=0:0[bg2];[bg2][ov]overlay=0:0,format=yuv420p[v];[3:a]apad=whole_dur={target_dur:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[a]"
+                inputs = ["-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(src), "-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(ov_path), "-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(wm_path), "-i", str(audio_path)]
+            else:
+                ov_f = "[1:v]format=rgba[ov]"
+                fc = f"[0:v]{vf_bg},format=rgba[bg];{ov_f};[bg][ov]overlay=0:0,format=yuv420p[v];[2:a]apad=whole_dur={target_dur:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[a]"
+                inputs = ["-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(src), "-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(ov_path), "-i", str(audio_path)]
         else:
             fc = f"[0:v]{vf_bg},format=yuv420p[v];[1:a]apad=whole_dur={target_dur:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[a]"
             inputs = ["-loop", "1", "-t", f"{target_dur:.3f}", "-i", str(src), "-i", str(audio_path)]
@@ -357,7 +377,10 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
     hw_desk = hw_dir / "01-ugos-desktop-1080p.png"
     hw_model = hw_dir / "02-model-manager-qwen35b-1080p.png"
     hw_cap = hw_dir / "03-photos-library-31-1080p.png"
-    if hw_desk.exists() and hw_model.exists() and hw_cap.exists():
+    if browser_clip and browser_clip.exists():
+        # Beat 2 (20.2s): Live 1080p UGOS Pro desktop -> 31-photo home gallery scrolling -> Uliya opening!
+        hw_src = browser_clip
+    elif hw_desk.exists() and hw_model.exists() and hw_cap.exists():
         # Beat 2 (20.2s): UGOS Pro desktop (4.5s) -> Qwen 3.5 35B Model Manager (6.5s) -> 31-photo home gallery (10.5s)
         b2_combo = tmp_dir / "beat2-hardware-trio.mp4"
         cmd_b2 = [

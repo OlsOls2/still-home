@@ -114,7 +114,7 @@ def build_thumbnail() -> str:
           </div>
           <div style="margin-top:14px;background:#1A150E;border:1px solid #4A371A;border-left:3px solid #E5942E;padding:15px 18px">
             <div class="mono" style="font-size:12.5px;font-weight:600;color:#E5942E;letter-spacing:.08em">EXIF GHOST-GEAR · NEGATIVE-SPACE PROOF</div>
-            <div style="font-size:15.5px;color:#F2F0EB;margin-top:4px;line-height:1.35">Aurelle Phone 15 Pro proved with <b>0 photos of the device</b> — via raw unstripped NAS camera EXIF.</div>
+            <div style="font-size:15.5px;color:#F2F0EB;margin-top:4px;line-height:1.35">iPhone 15 Pro proved with <b>0 photos of the device</b> — via raw unstripped NAS camera EXIF.</div>
           </div>
         </div>
       </div>
@@ -168,7 +168,7 @@ def build_gallery_1() -> str:
           </div>
           <div class="kv"><span style="color:var(--day-ink-2)">Receipt · Northgate Electronics</span><span class="mono" style="font-weight:600">£2,199.00</span></div>
           <div class="kv"><span style="color:var(--day-ink-2)">Policy clause 4.2 · Not specified</span><span class="mono" style="font-weight:600;color:var(--sig-vermilion-text)">OVER £1,500 LIMIT</span></div>
-          <div class="kv" style="padding-bottom:0"><span style="color:var(--day-ink-2)">Bonus EXIF Ghost-Gear</span><span class="mono" style="font-weight:600;color:var(--sig-amber-text)">Aurelle Phone 15 Pro</span></div>
+          <div class="kv" style="padding-bottom:0"><span style="color:var(--day-ink-2)">Bonus EXIF Ghost-Gear</span><span class="mono" style="font-weight:600;color:var(--sig-amber-text)">iPhone 15 Pro</span></div>
         </div>
         <div class="turn ai" style="border-bottom:none">
           <div class="spk mono">ULIYA // STILL HOME · 0 FILES WRITTEN</div>
@@ -222,7 +222,7 @@ def build_gallery_1() -> str:
                 <span class="tick" style="bottom:6px;left:6px;border-width:0 0 1.5px 1.5px"></span>
                 <span class="tick" style="bottom:6px;right:6px;border-width:0 1.5px 1.5px 0"></span>
                 <div class="mono" style="font-size:10px;color:#E5942E;letter-spacing:.1em;text-align:center;margin-top:4px">0 PHOTOS OF DEVICE</div>
-                <div style="text-align:center;color:#F2F0EB;font-size:13.5px;font-weight:650;line-height:1.3">EXIF GHOST-GEAR<br><span style="color:#E5942E">Aurelle Phone 15 Pro</span></div>
+                <div style="text-align:center;color:#F2F0EB;font-size:13.5px;font-weight:650;line-height:1.3">EXIF GHOST-GEAR<br><span style="color:#E5942E">iPhone 15 Pro</span></div>
                 <div class="mono" style="font-size:10px;color:#A4A7AE;text-align:center;line-height:1.35">SHOT AT HOME 9/12 MO<br>PROVED BY PHOTOS IT TOOK</div>
               </div>
             </div>
@@ -521,7 +521,7 @@ def build_gallery_4() -> str:
           <div class="mrow">
             <div style="width:74px;height:54px;background:#141517;border:1px dashed #E5942E;display:flex;align-items:center;justify-content:center;text-align:center;color:#E5942E;font-size:9px;padding:4px" class="mono">0 PHOTOS<br>EXIF ONLY</div>
             <div>
-              <div style="display:flex;justify-content:space-between;margin-bottom:5px"><b>Aurelle Phone 15 Pro <span class="mono" style="font-size:10.5px;color:var(--sig-amber-text)">(SHOT AT HOME · GHOST-GEAR)</span></b><span class="mono" style="font-size:12px;font-weight:600;color:var(--sig-amber-text)">9 OF 12 MO</span></div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:5px"><b>iPhone 15 Pro <span class="mono" style="font-size:10.5px;color:var(--sig-amber-text)">(SHOT AT HOME · GHOST-GEAR)</span></b><span class="mono" style="font-size:12px;font-weight:600;color:var(--sig-amber-text)">9 OF 12 MO</span></div>
               {render_month_strip([0, 2, 3, 4, 6, 8, 9, 10, 11], dark=False, cell_w=36, cell_h=21, labels=True)}
               <div class="mono" style="font-size:10.5px;color:var(--day-ink-3);margin-top:4px">PROVED SOLELY BY UNSTRIPPED RAW CAMERA EXIF ON NAS</div>
             </div>
