@@ -51,7 +51,7 @@ Walk-through inventory apps demand hours of filming every cupboard. Cloud AI sca
 
 ## Architecture & Safety (Pure Markdown Uliya Skill)
 
-- **Format:** Pure Markdown (`SKILL.md` + 15 linked `references/`), **90,327 B (`88.2 KiB`) ZIP**, zero scripts or binaries.
+- **Format:** Pure Markdown (`SKILL.md` + 15 linked `references/`), **90,404 B (`88.2 KiB`) ZIP**, zero scripts or binaries.
 - **Official Checker (`check-skill.mjs`, catalog 2.0.0):** **`static-pass` — 0 errors, 0 warnings, 0 info**.
 - **All 5 Uliya Experts:** `photo-agent`, `file-agent`, `document-agent`, `knowledge-agent`, and `security-monitor-agent`.
 - **Hard Safety Gates:** Ironclad pre-write consent gate (non-consent phrases like `"I don't know"` or `"you choose"` never write); stateless-expert verbatim data passing; POSIX single-quote escaping; prompt-injection defense; zero face/identity/plate recognition; GPS coordinates strictly quarantined inside `photo-agent`; ≤10-file `stat`+`sha256sum` batch cap; off-NAS backup reminder after every save.
@@ -66,7 +66,7 @@ All testing uses an open, reproducible synthetic UK Victorian mid-terrace househ
 |---|---|
 | **Hardware & Model** | UGREEN iDX6011 Pro AI NAS (`UGOS Pro 1.21.1.0016`, `Qwen 3.5 35B` 100% on-device local + 3.5 GB Photos AI) |
 | **Static Check (`check-skill.mjs`)** | `static-pass` (`0 errors, 0 warnings, 0 info`) |
-| **Skill Hub Publication** | Published as `10146894/home-inventory-claim-pack` (`v3.4.0`, `90,327 B` on disk, verified `200 SUCCESS` on `api-us.ugnas.com`) |
+| **Skill Hub Publication** | Published as `10146894/home-inventory-claim-pack` (`v3.4.0`, `90,404 B` on disk, verified `200 SUCCESS` on `api-us.ugnas.com`) |
 | **Live Uliya Experts Verified** | **5 of 5 Uliya experts live on hardware:** `photo-agent` (`meta`, `search-screen`, `vision-vlm`), `document-agent` (`qa`, `metadata`), `file-agent` (`sha256sum`, `mkdir`), `knowledge-agent` (`save-text`), `security-monitor-agent` (`cameras`) |
 | **Burglary Check (Live NAS)** | **`2m 35s`** (3 experts): extracted policy limits (`£1,500` single-item → **`+£699` over-limit** verdict on `£2,199` laptop), SHA-256 `4197824be213b6c8...`, `ug-surveillance cameras` socket check |
 | **Room Recall `vision-vlm` (Live NAS)** | **`1m 55s`** (2 photos): on-device VLM spotted wristwatch & laptop across `IMG_0002.jpg`/`IMG_0003.jpg` and returned a clean confirmation tick-list with **0 files written** |
