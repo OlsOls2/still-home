@@ -15,6 +15,12 @@ Most households captured that proof years ago without meaning to — in everyday
 
 Walk-through inventory apps demand hours of filming every cupboard. Cloud AI scanners demand uploading your private home interiors and financial statements to a third party — and cloud/social backups strip camera EXIF. **Still Home** works on day one from the files already on your UGREEN AI NAS: zero walk-throughs, zero spreadsheets, and zero forced cloud uploads.
 
+### Beyond Basic Photo+Receipt Inventories (Why Still Home Stands Apart)
+- **Proves stolen devices that never appeared in a photo (EXIF Ghost-Gear):** Basic inventory skills only scan objects *inside* pictures. Still Home mines raw unstripped NAS EXIF (`camera_model` + `lens_model`) to prove ownership of stolen phones, cameras, and prime lenses solely from the home photos they *took*.
+- **All 5 of 5 Uliya experts live-verified on `iDX6011 Pro`:** Goes far beyond photo+receipt parsing — combines on-device `ug-photo vision-vlm` **Room Recall** (`Added without a tick: 0`), **`security-monitor-agent`** burglary camera checks, and verified **`knowledge-agent save-text`** writes behind UGOS Pro's real `Ask each time` `[Decline / Allow once]` gate.
+- **Money-first exposure tonight + SHA-256 chain:** Opens with exact £ exposed over quoted policy limits (`£4,598` synthetic / `+£699` live laptop verdict) and an inline 12-month Possession Timeline strip, not a passive item dump.
+- **Open reproducible verification:** `check-skill.mjs` `static-pass (0/0/0)` + 60-second offline scripted harness + 5 cropped real hardware Proof Plates.
+
 ---
 
 ## What It Does (v3.4.0 — Verified Live on UGREEN iDX6011 Pro)

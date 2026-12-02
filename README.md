@@ -29,6 +29,8 @@ Proves what you own from the photos, unstripped camera EXIF, receipts, bank stat
 | **4-Modality Archive Under One Roof** | Demands manual uploads of home interiors, bank PDFs & policies to third-party servers | Reads photos, receipts, statements, policies & Surveillance Center co-located on your NAS |
 | **Pre-Loss SHA-256 + OS Write Gate** | Proprietary vendor database | Open Markdown + standard 64-hex SHA-256 manifest; every write gated by UGOS Pro `[Decline / Allow once]` |
 
+> **Beyond basic photo+receipt inventory skills:** Still Home proves stolen devices that *never appeared in a single photo* (**EXIF Ghost-Gear**), orchestrates **all 5 of 5 Uliya experts** (including on-device `vision-vlm` **Room Recall**, **`security-monitor-agent`** burglary camera checks, and verified **`knowledge-agent save-text`** writes), and leads with **exact £ policy exposure tonight** rather than a passive spreadsheet.
+
 ### Example Tonight Check & Sealed Claim Pack Output
 
 ```text
