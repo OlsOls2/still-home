@@ -4,7 +4,7 @@
 Proves what you own from the photos, unstripped camera EXIF, receipts, bank statements, and policy PDFs already on your NAS — exposing underinsured gaps tonight, red-teaming your claim with an **Adversarial Adjuster Simulator** (`scan-dedupe` + True Net Payout Waterfall), protecting you 365 days a year (**Pre-Trip Bag Cover Check**, **Home-Office Business Trap**, **Move-In/Move-Out Deposit Shield**, **Background Photobomb Witness**, **Warranty Radar**), and building a **SHA-256 sealed 3-file claim pack** in 4 calm replies after burglary, fire, or flood.
 
 > **100% on-device with zero cloud uploads when UGOS is set to a local model (such as `Qwen 3.5 35B`); Still Home makes zero external calls itself.**  
-> **UGREEN Hackathon 2026 on AI NAS — Final Round** · **5 of 5 Uliya experts live-verified** on real **UGREEN iDX6011 Pro** (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` local · 3.5 GB Photos AI) · `check-skill.mjs`: `static-pass (0/0/0)` across **19 files & 38 catalog-verified actions** · Skill Hub: `10146894/home-inventory-claim-pack` (`v3.6.0` package: `100,072 B`).
+> **UGREEN Hackathon 2026 on AI NAS — Final Round** · **5 of 5 Uliya experts live-verified** on real **UGREEN iDX6011 Pro** (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` local · 3.5 GB Photos AI) · `check-skill.mjs`: `static-pass (0/0/0)` across **19 files & 38 catalog-verified actions** · Skill Hub: `10146894/home-inventory-claim-pack` (`v3.6.0` package: `100,659 B`).
 
 ![Still Home Live iDX6011 Pro Hero Proof](docs/proof-plates/hero-composite-idx6011.png)
 
@@ -114,7 +114,7 @@ python run.py --scenario fire      --scripted  # PASS: Room Recall walkthrough (
 python run.py --scenario injection --scripted  # PASS: prompt-injection blocked (0 writes)
 ```
 
-> **Skill Hub Note:** Published on UGREEN Skill Hub as `10146894/home-inventory-claim-pack` (`v3.4.0`, verified `200 SUCCESS` on `api-us.ugnas.com`). The latest **`v3.6.0`** Skill bundle (19 files, 38 catalog-verified actions, `static-pass 0/0/0`) is packaged at [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) (`100,072 B`).
+> **Skill Hub Note:** Published on UGREEN Skill Hub as `10146894/home-inventory-claim-pack` (`v3.4.0`, verified `200 SUCCESS` on `api-us.ugnas.com`). The latest **`v3.6.0`** Skill bundle (19 files, 38 catalog-verified actions, `static-pass 0/0/0`) is packaged at [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) (`100,659 B`).
 
 ---
 
@@ -124,7 +124,7 @@ python run.py --scenario injection --scripted  # PASS: prompt-injection blocked 
 | :--- | :--- |
 | **Skill Entrypoint (`v3.6.0`)** | [`build-v331/home-inventory-claim-pack/SKILL.md`](build-v331/home-inventory-claim-pack/SKILL.md) |
 | **Live Hardware Capability Map** | [`build-v331/home-inventory-claim-pack/references/capability-map.md`](build-v331/home-inventory-claim-pack/references/capability-map.md) |
-| **Packaged Uliya Skill ZIP (`100,072 B`)** | [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) |
+| **Packaged Uliya Skill ZIP (`100,659 B`)** | [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) |
 | **2-Page A4 Proposal PDF (`v3.6.0`)** | [`build-v331/round2-docs/home-inventory-claim-pack-proposal-v360.pdf`](build-v331/round2-docs/home-inventory-claim-pack-proposal-v360.pdf) |
 | **Offline Mock-NAS Harness** | [`build-v331/harness/`](build-v331/harness/) |
 | **Cropped Hardware Proof Plates** | [`docs/proof-plates/`](docs/proof-plates/) |

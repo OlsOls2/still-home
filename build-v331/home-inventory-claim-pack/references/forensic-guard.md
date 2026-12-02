@@ -35,16 +35,16 @@ When Stage 1 or Step H spots an unphotographed capture device (`camera_model` / 
 - **Fallback:** If the NAS returns 0 hits for exact `camera-model` string filtering, fall back cleanly to Stage 1 `meta` home-month counts.
 - **Guardrail:** Keep unconfirmed Ghost-Gear strictly separate from `[a] of [n]` and `Proof Score` until the user explicitly confirms (`"B yes"`).
 
-## Mode 4 — Warranty & Care-Plan Expiry Radar (364-Day Everyday Utility)
+## Mode 4 — Warranty, Manual & Appliance Breakdown Radar (364-Day Everyday Utility)
 
-Triggered when the user asks `"what warranties expire soon?"`, `"check my warranties"`, or `"is my [item] still under warranty?"`:
+Triggered when the user asks `"what warranties expire soon?"`, `"check my warranties"`, `"my [appliance/item] broke"`, or `"is my [item] still under warranty?"`:
 
-1. Use `file-agent find` (`type documents limit 50` under `[home]`) to locate receipts, invoices, and care-plan PDFs.
-2. Run `document-agent qa` (**strictly 1 PDF per delegation**, `intent extraction`) to extract item name, merchant, purchase date, price, and any stated warranty or care-plan term (defaulting to statutory/manufacturer period only if explicitly printed; otherwise state `"warranty term not printed on receipt"`).
+1. Use `file-agent find` (`type documents limit 50` under `[home]`) to locate receipts, invoices, warranty cards, care-plan PDFs, and **product manuals** (`*manual*`, `*guide*`, `*warranty*`, `*care*`).
+2. Run `document-agent qa` (**strictly 1 PDF per delegation**, `intent extraction`) to extract item name, merchant, purchase date, price, any stated warranty/care-plan term (otherwise state `"warranty term not printed on receipt"`), and — when a manual PDF is found — the exact support contact or warranty/troubleshooting section.
 3. Compute days remaining from `Today is YYYY-MM-DD`:
-   - **Expiring Soon (0 to 90 days):** Flag with exact expiry date and merchant contact line from the receipt.
+   - **Expiring Soon (0 to 90 days):** Flag with exact expiry date and merchant/manufacturer support line.
    - **Expired vs Policy Excess Guard:** For expired items, compare replacement value against the quoted policy excess so the owner immediately sees whether a repair is below excess (avoiding a pointless claim that raises premiums).
-4. Offer a 1-tap **Repair Claim Pack** summary (receipt path, purchase date, serial number from NAS photo OCR if found, SHA-256) — read-only unless user says `"yes, save"`.
+4. Output a 1-tap **Breakdown & Repair Card** combining receipt path, purchase date, product manual path (if found), serial number from NAS photo OCR (if found), and SHA-256 — read-only unless user says `"yes, save"`.
 
 ## Mode 5 — Doorstep-to-Vault Delivery Chain (`ug-surveillance` Package Topic, Zero Biometrics)
 
@@ -54,3 +54,11 @@ Triggered when the user asks `"check my recent deliveries against my receipts"` 
    - **Graceful 0-camera degradation:** If 0 cameras are attached, say cleanly: `"No surveillance cameras are connected to this NAS, so Doorstep-to-Vault delivery matching is skipped; your photo and receipt proofs are unaffected."` and stop.
 2. If cameras exist, run `ug-surveillance event-timeline` with `topic Package` (strictly NO face, identity, or plate actions) over the last 30 days, cross-match delivery dates (±7 days) against recent NAS invoices from `file-agent` + `document-agent`, and flag any delivered item that does not yet have an at-home photo in `photo-agent`.
 3. Only on explicit user yes, fetch a parcel snapshot via `ug-surveillance event-evidence` (`evidence-type snapshot`, `purpose export_request`).
+
+## Mode 6 — Silent Renewal-Shrinkage Diff (`ug-document reconcile` Year-over-Year Policy Audit)
+
+Triggered when the user asks `"compare my old and new policy"` or `"did my insurer cut my limits at renewal?"`:
+
+1. `file-agent`: Locate the two policy PDFs under `[home]` (`find type documents` for `*policy*`, `*renewal*`, `*insurance*`) and confirm exact paths with the user if more than two exist.
+2. `document-agent`: Run `ug-document reconcile` across the two literal policy paths (falling back to two separate 1-PDF `ug-document qa` delegations if `reconcile` omits per-clause quotes) comparing: total sum insured, single-item limit, valuables cap, away-from-home limit, business-equipment exclusion, excess, and unoccupancy limit.
+3. Output a **Renewal-Shrinkage Diff Table** highlighting any lowered sub-limit, raised excess, or newly added exclusion against the household's saved `HomeInventory` items so silent downgrades are caught before renewal day.
