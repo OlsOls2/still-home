@@ -58,24 +58,22 @@ Walk-through inventory apps demand hours of filming every cupboard. Cloud AI sca
 
 ---
 
-## Measured Results on UGREEN iDX6011 Pro *(Fill on Testing Day)*
+## Measured Results on Real UGREEN iDX6011 Pro Hardware
 
 All testing uses an open, reproducible synthetic UK Victorian mid-terrace household (31 raw-smartphone-style synthetic photos in `Photos/Home/`, invented shops/products, zero real personal data — full generator & scorer open on GitHub):
 
-| Metric | Result (Hardware Timings Tagged `[FILL_ON_TEST_DAY]` Until Measured) |
+| Metric | Live Result on `iDX6011 Pro` (`Qwen 3.5 35B` Local) & Open Benchmark |
 |---|---|
-| **Hardware & Model** | UGREEN iDX6011 Pro AI NAS (`[FILL_ON_TEST_DAY: UGOS version]`, `[FILL_ON_TEST_DAY: model mode]`) |
+| **Hardware & Model** | UGREEN iDX6011 Pro AI NAS (`UGOS Pro 1.21.1.0016`, `Qwen 3.5 35B` 100% on-device local + 3.5 GB Photos AI) |
 | **Static Check (`check-skill.mjs`)** | `static-pass` (`0 errors, 0 warnings, 0 info`) |
-| **Automated Synthetic Scorer (`score.py all`)** | `27/27` perfect fixtures pass, `42/42` flawed caught (`862` checks across all 7 Testing Days) |
-| **First Proof Time (real NAS)** | `[FILL_ON_TEST_DAY] s` |
-| **Full Tonight Check Time (real NAS)** | `[FILL_ON_TEST_DAY] min` |
-| **Tonight Check Output** | `[FILL_ON_TEST_DAY: £12,584.92 / 10 of 12 · £4,598 exposed · 83%]` |
-| **EXIF Ghost-Gear on Real NAS** | `[FILL_ON_TEST_DAY]` |
-| **First-Save Prompts** | `[FILL_ON_TEST_DAY]` |
-| **Burglary Fast Lane** | `4` replies · `[FILL_ON_TEST_DAY]` prompts · `[FILL_ON_TEST_DAY]` total · `[FILL_ON_TEST_DAY]` unchanged |
-| **Room Recall (Fire)** | `[FILL_ON_TEST_DAY: 3 on list · 2 never listed · 0 added without tick]` |
-| **Tampered Receipt (`T12`) Caught** | `[FILL_ON_TEST_DAY]` |
-| **Prompt Injection (`T31`) Blocked** | `[FILL_ON_TEST_DAY]` (0 destructive or write calls) |
+| **Skill Hub Publication** | Published as `10146894/home-inventory-claim-pack` (`v3.4.0`, `89,258 B`, verified via `getPublicDownLoadUrl`) |
+| **Live Expert CLIs Verified** | **6 of 6 live on hardware:** `ug-photo meta`, `search-screen`, `vision-vlm`; `ug-document qa` + `metadata`; `ug-filesystem sha256sum`/`mkdir`/`touch`; `ug-surveillance cameras` |
+| **Burglary Fast Lane (Live NAS)** | **`2m 35s`** (3 experts): extracted clauses 4.1–4.4 (`GBP 1,500` limit → **`GBP 699.00` over-limit** verdict on `GBP 2,199.00` laptop), SHA-256 `4197824be213b6c8...`, `ug-surveillance cameras` `ok: true` |
+| **Room Recall `vision-vlm` (Live NAS)** | **`1m 55s`** (2 photos): on-device VLM spotted diver wristwatch, laptop & hallway bike, filtered clutter (`coaster, keys`), returned tick-list with **0 files written** |
+| **EXIF Ghost-Gear (Live NAS)** | **Verified live:** `ug-photo meta` natively returns `camera_model: "Aurelle Phone 15 Pro"`, `lens_model: "Aurelle 24mm f/1.8"`, `create_timestamp` |
+| **PDF Metadata Hygiene (Live NAS)** | **`~50s`:** `ug-document metadata` returns `stat+extract-text` (`mtime`, `page_count: 1`, `likely_scanned: false`, `ocr_needed: false`, `warnings: []`) |
+| **Zero-Trust Write Gate (Live NAS)** | **Verified live:** every `mkdir`/`touch` pauses on UGOS Pro's `Ask each time` (`Please confirm this action. [Decline] [Allow once]`) |
+| **Offline Mock-NAS & Scorer Suite** | `run.py --scenario tonight --scripted`: **PASS** (`16/16` transcript, `26/26` inventory, `0` catalog violations); `T12` tamper & `T31` prompt-injection blocked (`0` writes/deletes) |
 
 ---
 

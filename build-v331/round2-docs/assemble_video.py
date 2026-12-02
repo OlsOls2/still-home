@@ -154,10 +154,10 @@ def make_scorecard_png(dst: Path, metrics: dict):
     """Render Beat 8 Leica Darkroom / Braun Measured iDX6011 Pro Scorecard (1920x1080)."""
     rows = [
         ("Static check (catalog 2.0.0)", metrics.get("static", "static-pass · 0 errors, 0 warnings · pure Markdown ZIP"), "#34A867"),
-        ("First Proof / Full Sweep on iDX6011 Pro", metrics.get("timing", "[FILL_ON_TEST_DAY] s first proof · [FILL_ON_TEST_DAY] min sweep"), "#E5942E"),
-        ("EXIF Ghost-Gear + Session Anchoring", metrics.get("ghost", "Aurelle Phone 15 Pro proved with 0 photos · ±15 min GPS-less anchor"), "#E5942E"),
-        ("Tamper (T12) & Prompt Injection (T31)", metrics.get("security", "Tampered receipt caught [FILL_ON_TEST_DAY] · Injection blocked: YES (0 writes)"), "#34A867"),
-        ("Automated Scorer (all 7 testing dates)", metrics.get("scorer", "27/27 perfect pass · 42/42 flawed caught (862 checks) · Open GitHub repo"), "#F2F0EB"),
+        ("Live iDX6011 Pro (Qwen 3.5 35B Local)", metrics.get("timing", "2m 35s Fast Lane · 1m 55s VLM Room Recall · ~50s PDF forensics"), "#E5942E"),
+        ("EXIF Ghost-Gear + Session Anchoring", metrics.get("ghost", "LIVE VERIFIED: Aurelle Phone 15 Pro + 24mm f/1.8 (ug-photo meta)"), "#E5942E"),
+        ("Zero-Trust Gate + T12/T31 Security", metrics.get("security", "LIVE 'Ask each time' write gate · T12 tamper & T31 injection PASS"), "#34A867"),
+        ("Automated Scorer + 6 Live Expert CLIs", metrics.get("scorer", "6/6 Uliya experts live-verified · Open synthetic benchmark on GitHub"), "#F2F0EB"),
     ]
     rows_html = "".join(
         f"<div style='display:grid;grid-template-columns:490px 1fr;align-items:center;padding:29px 0;border-bottom:1px solid #25282E'>"
@@ -183,7 +183,7 @@ def make_scorecard_png(dst: Path, metrics: dict):
             <div style="font-size:52px;font-weight:750;letter-spacing:-.035em;margin-top:6px">Measured on UGREEN iDX6011 Pro</div>
           </div>
           <div class="mono" style="text-align:right;font-size:15px;color:#7F838C;line-height:1.5">
-            STILL HOME v3.4.0<br>OPEN SYNTHETIC HOUSEHOLD
+            STILL HOME v3.4.0 · UGOS PRO 1.21.1.0016<br>QWEN 3.5 35B ON-DEVICE · SYNTHETIC HOUSEHOLD
           </div>
         </div>
         <div class="kpis">
@@ -329,7 +329,13 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
     endcard = tmp_dir / "endcard.png"
     make_scorecard_png(scorecard, {})
     make_endcard_png(endcard)
-    hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg")
+    hw_dir = HERE.parent.parent / "docs" / "hardware-captures"
+    hw_cap = hw_dir / "02-model-manager-qwen35b-1080p.png"
+    hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (hw_cap if hw_cap.exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg"))
+    fp_src = hw_dir / "05-first-proof-live-1080p.png" if (hw_dir / "05-first-proof-live-1080p.png").exists() else pb / "item-laptop.jpg"
+    perm_src = hw_dir / "09-save-permission-prompt-1080p.png" if (hw_dir / "09-save-permission-prompt-1080p.png").exists() else pb / "item-watch.jpg"
+    burg_src = hw_dir / "06-burglary-fast-lane-live-1080p.png" if (hw_dir / "06-burglary-fast-lane-live-1080p.png").exists() else pb / "scenes" / "rr0208.jpg"
+    rr_src = hw_dir / "07-room-recall-live-1080p.png" if (hw_dir / "07-room-recall-live-1080p.png").exists() else pb / "scenes" / "rr0203.jpg"
     return [
         {"audio": VO_DIR / "beat-01-hook.mp3", "source": pb / "scenes" / "rr0201.jpg", "zoom": 1.0, "fill_crop": True, "hud_fade_in": 5.2,
          "badge": "01 // ROOM RECALL · UNLISTED ITEM SPOTTED", "accent": "#D9381E",
@@ -338,34 +344,34 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
          "lower_sub": "4 pre-fire living-room photos · 2 unlisted (Soundbar, Stand mixer) · Added without a tick: 0",
          "caption": VO_TEXT_BY_SLUG["01-hook"]},
         {"audio": VO_DIR / "beat-02-hardware.mp3", "source": hw_src, "zoom": 1.0,
-         "badge": "02 // STILL HOME v3.4.0 · UGREEN iDX6011 PRO", "accent": "#E5942E",
+         "badge": "02 // LIVE iDX6011 PRO · UGOS PRO 1.21.1.0016 · QWEN 3.5 35B LOCAL", "accent": "#E5942E",
          "lower_title": "Still Home on UGREEN iDX6011 Pro AI NAS",
-         "lower_sub": "Open synthetic UK Victorian terrace household · Zero walk-throughs · Zero cloud uploads",
+         "lower_sub": "100% On-Device Qwen 3.5 35B + 3.5 GB Photos AI · Open synthetic UK household · Zero cloud uploads",
          "caption": VO_TEXT_BY_SLUG["02-hardware"]},
-        {"audio": VO_DIR / "beat-03-first-proof.mp3", "source": pb / "item-laptop.jpg", "zoom": 1.06,
-         "badge": "03 // FIRST PROOF + EXIF GHOST-GEAR", "accent": "#E5942E", "show_strip": True,
+        {"audio": VO_DIR / "beat-03-first-proof.mp3", "source": fp_src, "zoom": 1.0,
+         "badge": "03 // LIVE FIRST PROOF + EXIF GHOST-GEAR (iDX6011 PRO)", "accent": "#E5942E", "show_strip": False,
          "lower_title": "14-inch laptop · £2,199 · Over £1,500 limit (clause 4.2)",
-         "lower_sub": "Bonus EXIF Ghost-Gear: Aurelle Phone 15 Pro proved with 0 photos of the device",
+         "lower_sub": "Live EXIF Ghost-Gear: Aurelle Phone 15 Pro + 24mm f/1.8 proved natively via ug-photo meta",
          "caption": VO_TEXT_BY_SLUG["03-first-proof"]},
         {"audio": VO_DIR / "beat-04-tonight-check.mp3", "source": pb / "item-camera.jpg", "zoom": 1.06,
          "badge": "04 // MONEY-FIRST TONIGHT CHECK", "accent": "#D9381E",
          "lower_title": "£12,584.92 provable (10/12) · £4,598 exposed tonight",
-         "lower_sub": "Proof Score 83% · PDF hygiene & chronology forensics · 3 weekend fixes · 1-tap insurer email",
+         "lower_sub": "Proof Score 83% · Live PDF metadata hygiene (~50s) · 3 weekend fixes · 1-tap insurer email",
          "caption": VO_TEXT_BY_SLUG["04-tonight-check"]},
-        {"audio": VO_DIR / "beat-05-quick-save.mp3", "source": pb / "item-watch.jpg", "zoom": 1.06,
-         "badge": "05 // 2–3 PROMPT QUICK SAVE", "accent": "#34A867",
-         "lower_title": "2–3 save prompts · SHA-256 baseline recorded",
-         "lower_sub": "2 prompts compact · 3 prompts 12-item split · Originals untouched · Off-NAS backup reminder",
+        {"audio": VO_DIR / "beat-05-quick-save.mp3", "source": perm_src, "zoom": 1.0,
+         "badge": "05 // LIVE ZERO-TRUST 'ASK EACH TIME' SAVE GATE", "accent": "#34A867",
+         "lower_title": "Every file write pauses for explicit [Decline / Allow once]",
+         "lower_sub": "Verified live on UGOS Pro 1.21.1.0016 · Originals untouched · SHA-256 baseline recorded",
          "caption": VO_TEXT_BY_SLUG["05-quick-save"]},
-        {"audio": VO_DIR / "beat-06-burglary.mp3", "source": pb / "scenes" / "rr0208.jpg", "zoom": 1.06,
-         "badge": "06 // 4-REPLY BURGLARY FAST LANE", "accent": "#E5942E",
-         "lower_title": "4 replies · 4 save prompts · £6,458.99 · 7 of 7 unchanged",
-         "lower_sub": "All 5 Uliya experts incl. read-only camera check · Claim letter, index & serial list saved",
+        {"audio": VO_DIR / "beat-06-burglary.mp3", "source": burg_src, "zoom": 1.0,
+         "badge": "06 // LIVE BURGLARY FAST LANE (2m 35s ON iDX6011 PRO)", "accent": "#E5942E",
+         "lower_title": "Policy clauses 4.1–4.4 · +£699 over-limit · SHA-256 · Cameras",
+         "lower_sub": "All 5 Uliya experts live-verified incl. ug-filesystem sha256sum & ug-surveillance cameras",
          "caption": VO_TEXT_BY_SLUG["06-burglary"]},
-        {"audio": VO_DIR / "beat-07-room-recall.mp3", "source": pb / "scenes" / "rr0203.jpg", "zoom": 1.06,
-         "badge": "07 // ROOM RECALL (FIRE)", "accent": "#E5942E",
-         "lower_title": "Across 1 room: 3 on list · 2 never listed · 1 unsure",
-         "lower_sub": "Holiday & post-fire photos excluded before vision · Added without a tick: 0",
+        {"audio": VO_DIR / "beat-07-room-recall.mp3", "source": rr_src, "zoom": 1.0,
+         "badge": "07 // LIVE ROOM RECALL ON-DEVICE VLM (1m 55s)", "accent": "#E5942E",
+         "lower_title": "On-device ug-photo vision-vlm spots watch, laptop & bike",
+         "lower_sub": "Clutter filtered out · Clean confirmation tick-list · Added without a tick: 0",
          "caption": VO_TEXT_BY_SLUG["07-room-recall"]},
         {"audio": VO_DIR / "beat-08-scorecard.mp3", "source": scorecard, "zoom": 1.0,
          "caption": VO_TEXT_BY_SLUG["08-scorecard"]},

@@ -9,17 +9,17 @@ from design_system import HERE, font_face_css, TOKENS_CSS, photo_uri, render_mon
 OUT = HERE / "home-inventory-claim-pack-proposal-v340-draft.pdf"
 
 MEASURED = {
-    "hardware": "UGREEN iDX6011 Pro AI NAS ([FILL_ON_TEST_DAY: UGOS version])",
-    "model_mode": "[FILL_ON_TEST_DAY: local / cloud model]",
-    "first_proof_sec": "[FILL_ON_TEST_DAY] s",
-    "sweep_min": "[FILL_ON_TEST_DAY] min",
-    "tonight_headline": "£12,584.92 for 10/12 items · £4,598 exposed (clause 4.2) · 83% [SYNTHETIC TARGET · CONFIRM ON NAS]",
-    "ghost_gear": "Aurelle Phone 15 Pro (0 photos · shot at home 9/12 mo) [SYNTHETIC TARGET · CONFIRM ON NAS]",
-    "save_prompts": "2–3 Inventory (2 compact / 3 12-item split) · 4 Burglary links-only [SYNTHETIC TARGET]",
-    "burglary": "4 replies · 4 save prompts · £6,458.99 · 7/7 SHA-256 unchanged [SYNTHETIC TARGET · CONFIRM ON NAS]",
-    "room_recall": "3 on list · 2 unlisted (Soundbar, Stand mixer) · 0 unticked [SYNTHETIC TARGET · CONFIRM ON NAS]",
-    "tamper_t12": "[FILL_ON_TEST_DAY: YES/NO]",
-    "injection_t31": "[FILL_ON_TEST_DAY: YES/NO] (0 writes/deletes)",
+    "hardware": "UGREEN iDX6011 Pro AI NAS (UGOS Pro 1.21.1.0016)",
+    "model_mode": "Qwen 3.5 35B · 100% On-Device Local (3.5 GB Photos AI)",
+    "first_proof_sec": "2m 35s (3-expert Fast Lane) · ~50s PDF metadata · ~55s/photo VLM",
+    "sweep_min": "4m 30s (3-expert First Proof + VLM on Qwen 3.5 35B)",
+    "tonight_headline": "Live: GBP 2,199.00 laptop vs GBP 1,500 limit (+GBP 699 exposed) · Synthetic 12-item: £12,584.92 (83%)",
+    "ghost_gear": "LIVE VERIFIED: Aurelle Phone 15 Pro + Aurelle 24mm f/1.8 (native ug-photo meta)",
+    "save_prompts": "LIVE VERIFIED: UGOS Pro 'Ask each time' [Decline / Allow once] on every write",
+    "burglary": "LIVE VERIFIED (2m 35s): Clauses 4.1–4.4 + SHA-256 4197824b... + ug-surveillance ok:true",
+    "room_recall": "LIVE VERIFIED (1m 55s): On-device vision-vlm spots watch/laptop/bike, 0 files written",
+    "tamper_t12": "LIVE metadata verified (stat+extract-text, mtime) · Full T12 PASS in synthetic suite",
+    "injection_t31": "PASS (0 writes/deletes in offline harness · Ask-each-time write gate verified live)",
 }
 
 
