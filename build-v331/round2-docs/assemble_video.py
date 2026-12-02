@@ -335,7 +335,24 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
     hw_dir = HERE.parent.parent / "docs" / "hardware-captures"
     plates_dir = HERE.parent.parent / "docs" / "proof-plates"
     hw_cap = hw_dir / "03-photos-library-31-1080p.png"
-    hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (hw_cap if hw_cap.exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg"))
+    if browser_clip and browser_clip.exists() and hw_cap.exists():
+        # Combine 7s of the 31-photo UGOS Pro home gallery + live UGOS Pro walkthrough into Beat 2
+        b2_combo = tmp_dir / "beat2-gallery-plus-live.mp4"
+        cmd_b2 = [
+            FFMPEG, "-y",
+            "-loop", "1", "-t", "7.0", "-i", str(hw_cap),
+            "-i", str(browser_clip),
+            "-filter_complex",
+            f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[g];"
+            f"[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[l];"
+            f"[g][l]xfade=transition=fade:duration=0.6:offset=6.4,format=yuv420p[v]",
+            "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(FPS),
+            str(b2_combo),
+        ]
+        subprocess.run(cmd_b2, check=True, capture_output=True)
+        hw_src = b2_combo
+    else:
+        hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (hw_cap if hw_cap.exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg"))
     tc_src = plates_dir / "plate-05-adjuster-redteam-v360.png" if (plates_dir / "plate-05-adjuster-redteam-v360.png").exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "item-camera.jpg")
     perm_src = plates_dir / "plate-03-zero-trust-write-gate.png" if (plates_dir / "plate-03-zero-trust-write-gate.png").exists() else pb / "item-watch.jpg"
     burg_src = plates_dir / "plate-01-burglary-fast-lane.png" if (plates_dir / "plate-01-burglary-fast-lane.png").exists() else pb / "scenes" / "rr0208.jpg"

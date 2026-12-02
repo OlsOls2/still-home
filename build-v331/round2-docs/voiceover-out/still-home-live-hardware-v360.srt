@@ -39,145 +39,145 @@ Because everything runs locally on your own hardware,
 none of your private home archive ever touches the cloud.
 
 11
-00:00:33,010 --> 00:00:36,844
+00:00:33,010 --> 00:00:36,832
 There are no spreadsheets to fill in, and no filming every cupboard.
 
 12
-00:00:36,884 --> 00:00:41,458
+00:00:36,872 --> 00:00:41,433
 Just ask Uliya: "If my home burned tonight, could I prove I own my laptop?" Still
 
 13
-00:00:41,498 --> 00:00:45,674
+00:00:41,473 --> 00:00:45,636
 Home finds it in your home photos across eleven of the last twelve months,
 
 14
-00:00:45,714 --> 00:00:50,174
+00:00:45,676 --> 00:00:50,123
 matches its receipt, and warns you it's six hundred and ninety-nine pounds over
 
 15
-00:00:50,214 --> 00:00:53,250
+00:00:50,163 --> 00:00:53,191
 your policy's fifteen-hundred-pound single-item limit.
 
 16
-00:00:53,290 --> 00:00:56,782
+00:00:53,231 --> 00:00:56,712
 It can even prove you owned a phone you never took a photo of,
 
 17
-00:00:56,822 --> 00:01:00,200
+00:00:56,752 --> 00:01:00,120
 using the EXIF metadata inside the pictures that phone took.
 
 18
-00:01:00,390 --> 00:01:03,849
+00:01:00,310 --> 00:01:03,769
 Or ask: "How much would my insurer actually pay?" Still Home
 
 19
-00:01:03,889 --> 00:01:07,406
+00:01:03,809 --> 00:01:07,326
 checks for duplicate receipts, flags suspect file timestamps,
 
 20
-00:01:07,446 --> 00:01:09,855
+00:01:07,366 --> 00:01:09,775
 and works out what you'd actually receive.
 
 21
-00:01:09,895 --> 00:01:14,579
+00:01:09,815 --> 00:01:14,499
 For a two-thousand-pound laptop, your payout would be capped at fifteen hundred —
 
 22
-00:01:14,619 --> 00:01:19,127
+00:01:14,539 --> 00:01:19,047
 and after a hundred-pound excess, you'd only get fourteen hundred pounds back.
 
 23
-00:01:19,167 --> 00:01:23,443
+00:01:19,087 --> 00:01:23,363
 You can also check whether your travel items are covered before a holiday,
 
 24
-00:01:23,483 --> 00:01:27,000
+00:01:23,403 --> 00:01:26,920
 or whether work equipment at home is excluded by your policy.
 
 25
-00:01:27,190 --> 00:01:30,330
+00:01:27,110 --> 00:01:30,258
 Nothing is ever written or changed without your say-so.
 
 26
-00:01:30,370 --> 00:01:33,164
+00:01:30,298 --> 00:01:33,098
 Under UGOS Pro's "Ask each time" permission gate,
 
 27
-00:01:33,204 --> 00:01:36,575
+00:01:33,138 --> 00:01:36,517
 Uliya asks for your confirmation before creating any folder
 
 28
-00:01:36,615 --> 00:01:39,640
+00:01:36,557 --> 00:01:39,589
 or file — you simply click "Allow once" or "Decline".
 
 29
-00:01:39,680 --> 00:01:44,902
+00:01:39,629 --> 00:01:44,863
 Your original photos and receipts are never altered, only sealed with a SHA-256 fingerprint
 
 30
-00:01:44,942 --> 00:01:48,660
+00:01:44,903 --> 00:01:48,630
 so you can prove to an insurer later that they were never edited.
 
 31
-00:01:48,850 --> 00:01:52,684
+00:01:48,820 --> 00:01:52,654
 When the worst happens, just type: "We were burgled last night —
 
 32
-00:01:52,724 --> 00:01:56,134
+00:01:52,694 --> 00:01:56,104
 my laptop is gone." Still Home checks your policy limits,
 
 33
-00:01:56,174 --> 00:02:01,945
+00:01:56,144 --> 00:02:01,915
 verifies your receipts are unchanged, and checks your home cameras without touching the footage.
 
 34
-00:02:01,985 --> 00:02:05,456
+00:02:01,955 --> 00:02:05,426
 It then saves a three-file claim pack — your claim letter,
 
 35
-00:02:05,496 --> 00:02:09,390
+00:02:05,466 --> 00:02:09,360
 evidence index, and incident record — straight into File Manager.
 
 36
-00:02:09,580 --> 00:02:13,393
+00:02:09,550 --> 00:02:13,363
 Or after a fire, just ask: "What was in the room before the fire?"
 
 37
-00:02:13,433 --> 00:02:17,597
+00:02:13,403 --> 00:02:17,567
 Before local AI scans a single image, Room Recall filters out irrelevant
 
 38
-00:02:17,637 --> 00:02:20,399
+00:02:17,607 --> 00:02:20,369
 images, like holiday photos or post-fire photos.
 
 39
-00:02:20,439 --> 00:02:25,362
+00:02:20,409 --> 00:02:25,332
 It then spots the laptop and watch in the background and hands you a simple checklist
 
 40
-00:02:25,402 --> 00:02:29,040
+00:02:25,372 --> 00:02:29,010
 — and nothing is ever added to your claim until you confirm it.
 
 41
-00:02:29,230 --> 00:02:33,501
+00:02:29,200 --> 00:02:33,475
 Every live workflow you just saw — across all five Uliya experts and
 
 42
-00:02:33,541 --> 00:02:37,241
+00:02:33,515 --> 00:02:37,220
 the zero-trust write gate — was tested on this iDX6011 Pro.
 
 43
-00:02:37,281 --> 00:02:41,805
+00:02:37,260 --> 00:02:41,789
 Alongside it on GitHub, our skill passes static checks with zero errors,
 
 44
-00:02:41,845 --> 00:02:47,320
+00:02:41,829 --> 00:02:47,310
 and our open security test suite catches tampered receipts and blocks prompt injection.
 
 45
-00:02:47,510 --> 00:02:48,322
+00:02:47,500 --> 00:02:48,312
 Still Home.
 
 46
-00:02:48,362 --> 00:02:53,670
+00:02:48,352 --> 00:02:53,660
 Know what you could prove tonight — privately, right on your own NAS.
