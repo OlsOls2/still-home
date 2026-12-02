@@ -16,41 +16,48 @@ import struct
 import urllib.request
 from pathlib import Path
 
-VOICE = "ash"  # Warm, crisp, natural narrator; also great: "ballad", "fable", "onyx"
+VOICE = "ash"  # Warm, crisp, natural narrator (OpenAI); edge-tts fallback: en-GB-RyanNeural
+EDGE_VOICE = "en-GB-RyanNeural"
 INSTRUCTIONS = (
     "Speak in a calm, clear, trustworthy British English accent — measured and grounded like a BBC technology documentary. "
-    "No hype, no exclamation-mark sales energy, clean crisp articulation on currency numbers and product terms, natural brief pauses between clauses."
+    "No hype, no exclamation-mark sales energy, clean crisp articulation on currency numbers and product terms, natural brief pauses between clauses. "
+    "Give quoted user prompts a subtle, natural conversational lift before returning to the calm narrator register."
 )
 
-# 9 tightened beats synced to demo-video-script-v330.md (real iDX6011 Pro lands by 0:08; ~2:18 total runtime)
+# 9 Council-reviewed v3.6.0 beats: concrete spoken user prompts, plain-English Ghost-Gear,
+# 100% locked to live iDX6011 Pro proof plates, and strictly honest live-vs-harness separation (~2:32 total).
 BEATS = [
     ("01-hook",
      "After a fire or burglary, your insurer asks for a list of everything you lost — and proof you owned it. "
      "You won't remember the room. Your photos already do."),
     ("02-hardware",
-     "This is Still Home, an Uliya Skill on a real UGREEN iDX6011 Pro — running on an open synthetic household of photos, receipts, and a policy. Zero setup."),
+     "This is Still Home — a pure-Markdown Uliya Skill running live on a real UGREEN iDX6011 Pro with Qwen 3.5 completely on-device. "
+     "One sample household of photos, receipts, and a policy. Zero cloud uploads — because your home archive should never leave your NAS."),
     ("03-first-proof",
-     "Ask one question — no spreadsheet, no photo walk. "
-     "Still Home finds your laptop across eleven of twelve months at home, matches its receipt, flags it is over your fifteen-hundred-pound limit, "
-     "and even proves an unphotographed phone solely from the raw camera EXIF of the photos it took."),
+     "No spreadsheets, no room walk. Just ask Uliya: \"If my home burned tonight, could I prove I own my laptop?\" "
+     "Still Home tracks it across eleven of twelve months at home, flags it six hundred and ninety-nine pounds over your fifteen-hundred-pound single-item limit, "
+     "and even proves you owned an unphotographed Aurelle Phone 15 Pro — using the hidden camera stamp inside the photos it took."),
     ("04-tonight-check",
-     "Check the rest of the house, and Still Home gives you the truth before anything goes wrong: "
-     "twelve and a half thousand pounds provable, and four thousand six hundred pounds exposed tonight because your laptop and camera aren't specified. "
-     "Pre-loss PDF forensics, three weekend fixes, and one tap drafts the insurer email."),
+     "Or ask: \"Red-team my claim like an insurance adjuster.\" "
+     "Live on the NAS, Still Home screens for duplicate receipts, checks media metadata for timestamp anomalies, "
+     "and calculates your true net payout waterfall: two thousand one hundred and ninety-nine pounds, capped at fifteen hundred, "
+     "minus a hundred-pound excess — leaving fourteen hundred net. Plus year-round Pre-Trip and Home-Office cover checks."),
     ("05-quick-save",
-     "Nothing changes without your say-so. Saving takes just two to three save prompts. "
-     "Your original photos and receipts are never touched — only fingerprinted with SHA-256 so you can prove later they were never edited."),
+     "Nothing writes without your say-so. Under UGOS Pro's \"Ask each time\" gate, every folder and file pauses for your explicit \"Allow once\" or \"Decline\". "
+     "Your original photos and receipts are never touched — only sealed with a tamper-proof SHA-256 fingerprint."),
     ("06-burglary",
-     "Now suppose the worst happens. Four replies — that's it. "
-     "Still Home skips the chit-chat, gives you the first-hours checklist, checks your cameras read-only, "
-     "re-verifies every exhibit against its pre-loss fingerprint, and writes a ready-to-check claim letter, schedule of loss, evidence index, and police serial list straight into File Manager."),
+     "When the worst happens, just type: \"We were burgled last night — my laptop is gone.\" "
+     "In four calm replies, Still Home checks your policy limits, hashes your receipt, inspects home cameras without touching footage, "
+     "and writes a three-file sealed claim pack — claim letter, evidence index, and incident record — straight into File Manager."),
     ("07-room-recall",
-     "Or after a fire, when you can't remember what was in the room: "
-     "Room Recall filters out holiday and post-fire photos before vision, spots the soundbar and stand mixer in the background, and adds nothing without your tick."),
+     "After a fire, ask: \"What was in the room before the fire?\" "
+     "Before local AI scans a single photo, Room Recall filters out holiday and post-fire shots — then spots the laptop and diver's wristwatch in the background, "
+     "returning a clean tick-list. Zero files written without your tick."),
     ("08-scorecard",
-     "Every number on screen was measured on this iDX6011 Pro: zero static warnings, five of five experts, tampered receipts caught, and prompt injection blocked."),
+     "Every live workflow — all five Uliya experts, hardware timings, and the zero-trust write gate — was verified on this iDX6011 Pro. "
+     "Alongside it on GitHub: zero static errors, and our open mock-NAS security suite catching tampered receipts and prompt injection."),
     ("09-close",
-     "Still Home: know what you could prove tonight — right on your own NAS."),
+     "Still Home: know what you could prove tonight — privately, right on your own NAS."),
 ]
 
 
@@ -119,17 +126,27 @@ def synth(api_key: str, text: str, dst: Path, voice: str):
         dst.write_bytes(resp.read())
 
 
+def synth_edge(text: str, dst: Path, voice: str = EDGE_VOICE):
+    import asyncio, edge_tts
+    async def _run():
+        comm = edge_tts.Communicate(text, voice, rate="-2%")
+        await comm.save(str(dst))
+    asyncio.run(_run())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--key-file", help="Path to OpenAI API key file (or use OPENAI_API_KEY env)")
+    ap.add_argument("--engine", choices=["auto", "openai", "edge"], default="auto")
     ap.add_argument("--voice", default=VOICE)
     ap.add_argument("--out", default=str(Path(__file__).parent / "voiceover-out"))
     ap.add_argument("--gap", type=float, default=0.5, help="Gap between beats in SRT timeline (seconds)")
     args = ap.parse_args()
 
     api_key = Path(args.key_file).read_text(encoding="utf-8").strip() if args.key_file else os.environ.get("OPENAI_API_KEY", "").strip()
-    if not api_key:
-        raise SystemExit("Set OPENAI_API_KEY or pass --key-file")
+    use_edge = (args.engine == "edge") or (args.engine == "auto" and not api_key)
+    if not use_edge and not api_key:
+        raise SystemExit("Set OPENAI_API_KEY or pass --key-file (or use --engine edge)")
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -141,7 +158,10 @@ def main():
 
     for idx, (slug, text) in enumerate(BEATS, 1):
         mp3_path = out_dir / f"beat-{slug}.mp3"
-        synth(api_key, text, mp3_path, args.voice)
+        if use_edge:
+            synth_edge(text, mp3_path, EDGE_VOICE if args.voice == VOICE else args.voice)
+        else:
+            synth(api_key, text, mp3_path, args.voice)
         dur = mp3_duration_seconds(mp3_path)
         start = cursor
         end = cursor + dur
@@ -151,10 +171,10 @@ def main():
         cursor = end + args.gap
         print(f"OK beat-{slug}.mp3 ({dur:.2f}s | {start:.1f}s-{end:.1f}s)", flush=True)
 
-    master_path = out_dir / "voiceover-v331.mp3"
+    master_path = out_dir / "voiceover-v360.mp3"
     master_path.write_bytes(bytes(master_bytes))
 
-    srt_path = out_dir / "captions-v331.srt"
+    srt_path = out_dir / "captions-v360.srt"
     srt_path.write_text("\n".join(srt_blocks), encoding="utf-8")
 
     tbl = [
