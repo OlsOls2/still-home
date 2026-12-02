@@ -73,7 +73,7 @@ def to_tts_text(display_text: str) -> str:
         ("UGOS Pro", "You-Goss Pro"),
         ("iDX6011 Pro", "i-D-X sixty-eleven Pro"),
         ("Qwen 3.5", "Quen three-point-five"),
-        ("Uliya", "ooleeya"),
+        ("Uliya", "ooh-leeya"),
         ("UGREEN", "You-Green"),
         ("EXIF", "ex-if"),
     ]

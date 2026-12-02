@@ -325,6 +325,26 @@ def render_beat(beat_cfg: dict, tmp_dir: Path, idx: int) -> tuple[Path, float]:
     return out_clip, target_dur
 
 
+def make_two_part_xfade(tmp_dir: Path, name: str, img_a: Path, dur_a: float, img_b: Path, dur_b: float) -> Path:
+    """Crossfade two 1080p still plates cleanly into a single seamless video clip."""
+    out = tmp_dir / f"{name}.mp4"
+    fade = 0.6
+    offset = max(dur_a - fade, 0.5)
+    cmd = [
+        FFMPEG, "-y",
+        "-loop", "1", "-t", f"{dur_a:.2f}", "-i", str(img_a),
+        "-loop", "1", "-t", f"{dur_b:.2f}", "-i", str(img_b),
+        "-filter_complex",
+        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[a];"
+        f"[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[b];"
+        f"[a][b]xfade=transition=fade:duration={fade:.2f}:offset={offset:.2f},format=yuv420p[v]",
+        "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(FPS),
+        str(out),
+    ]
+    subprocess.run(cmd, check=True, capture_output=True)
+    return out
+
+
 def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dict]:
     pb = HERE.parent.parent / "build-v321" / "synthetic-library" / "photos-base"
     gal = HERE / "gallery-out"
@@ -353,9 +373,15 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
         hw_src = b2_combo
     else:
         hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (hw_cap if hw_cap.exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg"))
-    tc_src = plates_dir / "plate-05-adjuster-redteam-v360.png" if (plates_dir / "plate-05-adjuster-redteam-v360.png").exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "item-camera.jpg")
-    perm_src = plates_dir / "plate-03-zero-trust-write-gate.png" if (plates_dir / "plate-03-zero-trust-write-gate.png").exists() else pb / "item-watch.jpg"
-    burg_src = plates_dir / "plate-01-burglary-fast-lane.png" if (plates_dir / "plate-01-burglary-fast-lane.png").exists() else pb / "scenes" / "rr0208.jpg"
+
+    # Beat 3: Laptop photo (15.5s) -> EXIF Ghost-Gear & 12-month matrix (gallery-4-proof-forensics.png, 12.5s)
+    b3_src = make_two_part_xfade(tmp_dir, "beat3-laptop-plus-exif", pb / "item-laptop.jpg", 15.5, gal / "gallery-4-proof-forensics.png", 13.0) if (gal / "gallery-4-proof-forensics.png").exists() else pb / "item-laptop.jpg"
+    # Beat 4: Live Adjuster Red-Team (plate-05, 16.5s) -> Live Pre-Trip & Home-Office Trap (plate-06, 11.5s)
+    b4_src = make_two_part_xfade(tmp_dir, "beat4-redteam-plus-pretrip", plates_dir / "plate-05-adjuster-redteam-v360.png", 16.5, plates_dir / "plate-06-pretrip-homeoffice-v360.png", 11.5) if (plates_dir / "plate-06-pretrip-homeoffice-v360.png").exists() else plates_dir / "plate-05-adjuster-redteam-v360.png"
+    # Beat 5: Live Zero-Trust Gate (plate-03, 12.5s) -> Live SHA-256 Verified Save (plate-04, 10.0s)
+    b5_src = make_two_part_xfade(tmp_dir, "beat5-gate-plus-sha256", plates_dir / "plate-03-zero-trust-write-gate.png", 12.5, plates_dir / "plate-04-knowledge-save-text.png", 10.0) if (plates_dir / "plate-04-knowledge-save-text.png").exists() else plates_dir / "plate-03-zero-trust-write-gate.png"
+    # Beat 6: Live 3-Expert Burglary Check (plate-01, 10.5s) -> 3-File Sealed Claim Pack Manifest (gallery-3, 11.5s)
+    b6_src = make_two_part_xfade(tmp_dir, "beat6-burglary-plus-files", plates_dir / "plate-01-burglary-fast-lane.png", 10.5, gal / "gallery-3-burglary-fast-lane.png", 11.5) if (gal / "gallery-3-burglary-fast-lane.png").exists() else plates_dir / "plate-01-burglary-fast-lane.png"
     rr_src = plates_dir / "plate-02-room-recall-vlm.png" if (plates_dir / "plate-02-room-recall-vlm.png").exists() else pb / "scenes" / "rr0203.jpg"
     return [
         {"audio": VO_DIR / "beat-01-hook.mp3", "source": pb / "scenes" / "rr0201.jpg", "zoom": 1.0, "fill_crop": True, "hud_fade_in": 5.2,
@@ -367,32 +393,18 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
         {"audio": VO_DIR / "beat-02-hardware.mp3", "source": hw_src, "zoom": 1.0,
          "badge": "02 // LIVE iDX6011 PRO · UGOS PRO 1.21.1.0016 · QWEN 3.5 35B LOCAL", "accent": "#E5942E",
          "lower_title": "Still Home on UGREEN iDX6011 Pro AI NAS",
-         "lower_sub": "31 synthetic household photos indexed locally · 100% on-device Qwen 3.5 35B · Zero cloud uploads",
+         "lower_sub": "Your household photos, receipts & policy indexed locally · 100% on-device Qwen 3.5 · Zero cloud uploads",
          "caption": VO_TEXT_BY_SLUG["02-hardware"]},
-        {"audio": VO_DIR / "beat-03-first-proof.mp3", "source": pb / "item-laptop.jpg", "zoom": 1.05,
-         "badge": "03 // FIRST PROOF + EXIF GHOST-GEAR (VERIFIED LIVE)", "accent": "#E5942E", "show_strip": True,
-         "lower_title": "14-inch laptop · £2,199 · Over £1,500 limit (+£699 exposed)",
-         "lower_sub": "Live EXIF Ghost-Gear: Aurelle Phone 15 Pro + 24mm f/1.8 returned natively via ug-photo meta",
+        {"audio": VO_DIR / "beat-03-first-proof.mp3", "source": b3_src, "zoom": 1.0,
+         "badge": "03 // FIRST PROOF + EXIF GHOST-GEAR (VERIFIED LIVE)", "accent": "#E5942E",
          "caption": VO_TEXT_BY_SLUG["03-first-proof"]},
-        {"audio": VO_DIR / "beat-04-tonight-check.mp3", "source": tc_src, "zoom": 1.0,
-         "badge": "04 // ADVERSARIAL ADJUSTER RED-TEAM & 365-DAY MODES (LIVE)", "accent": "#D9381E",
-         "lower_title": "Duplicate Guard + mediainfo EXIF + True Net Payout Waterfall",
-         "lower_sub": "Live on iDX6011 Pro: £2,199 -> £1,500 cap -> -£100 excess = £1,400 net · Plus Pre-Trip & Home-Office Trap",
+        {"audio": VO_DIR / "beat-04-tonight-check.mp3", "source": b4_src, "zoom": 1.0,
          "caption": VO_TEXT_BY_SLUG["04-tonight-check"]},
-        {"audio": VO_DIR / "beat-05-quick-save.mp3", "source": perm_src, "zoom": 1.0, "hud_pos": "top",
-         "accent": "#34A867",
-         "lower_title": "Every write pauses for explicit [Decline / Allow once]",
-         "lower_sub": "Verified live on UGOS Pro 1.21.1.0016 · knowledge-agent save-text verified: true · Originals untouched",
+        {"audio": VO_DIR / "beat-05-quick-save.mp3", "source": b5_src, "zoom": 1.0,
          "caption": VO_TEXT_BY_SLUG["05-quick-save"]},
-        {"audio": VO_DIR / "beat-06-burglary.mp3", "source": burg_src, "zoom": 1.0,
-         "accent": "#E5942E",
-         "lower_title": "Policy £1,500 limit · +£699 over-limit · SHA-256 · Cameras",
-         "lower_sub": "Live 3-expert check on Qwen 3.5 35B · 3-file sealed Markdown pack (01-claim-letter, 02-evidence-index, 03-incident-record)",
+        {"audio": VO_DIR / "beat-06-burglary.mp3", "source": b6_src, "zoom": 1.0,
          "caption": VO_TEXT_BY_SLUG["06-burglary"]},
         {"audio": VO_DIR / "beat-07-room-recall.mp3", "source": rr_src, "zoom": 1.0,
-         "accent": "#E5942E",
-         "lower_title": "On-device ug-photo vision-vlm spots Laptop & Wristwatch",
-         "lower_sub": "Clean confirmation tick-list from room photos · Added without a tick: 0 · 0 files written",
          "caption": VO_TEXT_BY_SLUG["07-room-recall"]},
         {"audio": VO_DIR / "beat-08-scorecard.mp3", "source": scorecard, "zoom": 1.0,
          "caption": VO_TEXT_BY_SLUG["08-scorecard"]},
