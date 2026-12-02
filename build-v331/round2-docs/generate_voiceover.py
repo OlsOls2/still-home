@@ -29,36 +29,38 @@ INSTRUCTIONS = (
 # ("NAS" -> "Nass", "SHA-256" -> "Shah 256", "UGOS Pro" -> "You-Goss Pro", "iDX6011" -> "i-D-X sixty-eleven", etc.).
 BEATS = [
     ("01-hook",
-     "After a fire or a break-in, your insurer asks for a list of everything you lost — and proof that you owned it. "
-     "In the stress of that morning, you won't remember everything in the room. Your photos already do."),
+     "After a fire or a break-in, your insurer asks for a list of everything you lost, and proof that you owned it. "
+     "In the stress of that morning, you won't remember half of what was in the room. Your photos already do."),
     ("02-hardware",
-     "This is Still Home — a pure-Markdown Uliya Skill running live on a real UGREEN iDX6011 Pro, powered completely on-device by Qwen 3.5. "
-     "One sample household of photos, receipts, and a policy. Zero cloud uploads — because your private home archive should never leave your NAS."),
+     "This is Still Home — an assistant skill running live on a UGREEN iDX6011 Pro, powered completely on-device by Qwen 3.5. "
+     "You already store years of everyday photos, receipts, and insurance policies on your NAS. "
+     "Because everything runs locally on your own hardware, none of your private home archive ever touches the cloud."),
     ("03-first-proof",
-     "No spreadsheets, no filming every cupboard. Just ask Uliya: \"If my home burned tonight, could I prove I own my laptop?\" "
-     "Still Home finds it across eleven of the last twelve months at home, spots that it's six hundred and ninety-nine pounds over your fifteen-hundred-pound single-item limit, "
-     "and even proves you owned an unphotographed Aurelle Phone 15 Pro — using the hidden camera stamp inside the photos it took."),
+     "There are no spreadsheets to fill in, and no filming every cupboard. Just ask Uliya: \"If my home burned tonight, could I prove I own my laptop?\" "
+     "Still Home finds it in your home photos across eleven of the last twelve months, matches its receipt, and warns you it's six hundred and ninety-nine pounds over your policy's fifteen-hundred-pound single-item limit. "
+     "It can even prove you owned a phone you never took a photo of, using the EXIF metadata inside the pictures that phone took."),
     ("04-tonight-check",
-     "Or ask: \"Red-team my claim like an insurance adjuster.\" "
-     "Live on the NAS, Still Home checks for duplicate receipts, flags media timestamp anomalies, "
-     "and works out your true net payout: two thousand one hundred and ninety-nine pounds, capped at fifteen hundred, "
-     "minus a hundred-pound excess — leaving fourteen hundred net. Plus year-round Pre-Trip and Home-Office cover checks."),
+     "Or ask: \"How much would my insurer actually pay?\" "
+     "Still Home checks for duplicate receipts, flags suspect file timestamps, and works out what you'd actually receive. "
+     "For a two-thousand-pound laptop, your payout would be capped at fifteen hundred — and after a hundred-pound excess, you'd only get fourteen hundred pounds back. "
+     "You can also check whether your travel items are covered before a holiday, or whether work equipment at home is excluded by your policy."),
     ("05-quick-save",
-     "Nothing is written without your say-so. Under UGOS Pro's \"Ask each time\" gate, every folder and file pauses for you to click \"Allow once\" or \"Decline\". "
-     "Your original photos and receipts are never modified — only sealed with a tamper-proof SHA-256 fingerprint."),
+     "Nothing is ever written or changed without your say-so. Under UGOS Pro's \"Ask each time\" permission gate, "
+     "Uliya asks for your confirmation before creating any folder or file — you simply click \"Allow once\" or \"Decline\". "
+     "Your original photos and receipts are never altered, only sealed with a SHA-256 fingerprint so you can prove to an insurer later that they were never edited."),
     ("06-burglary",
      "When the worst happens, just type: \"We were burgled last night — my laptop is gone.\" "
-     "In four calm replies, Still Home checks your policy limits, hashes your receipt, checks your home cameras without touching the footage, "
-     "and saves a three-file sealed claim pack — claim letter, evidence index, and incident record — straight into File Manager."),
+     "Still Home checks your policy limits, verifies your receipts are unchanged, and checks your home cameras without touching the footage. "
+     "It then saves a three-file claim pack — your claim letter, evidence index, and incident record — straight into File Manager."),
     ("07-room-recall",
-     "Or after a fire, ask: \"What was in the room before the fire?\" "
-     "Before local AI scans a single photo, Room Recall filters out holiday and post-fire shots — then spots the laptop and diver's wristwatch in the background, "
-     "giving you a simple checklist. Nothing is ever added until you confirm it."),
+     "Or after a fire, just ask: \"What was in the room before the fire?\" "
+     "Before local AI scans a single image, Room Recall filters out irrelevant images, like holiday photos or post-fire photos. "
+     "It then spots the laptop and watch in the background and hands you a simple checklist — and nothing is ever added to your claim until you confirm it."),
     ("08-scorecard",
-     "Every live workflow — all five Uliya experts, on-device timings, and the zero-trust write gate — was verified on this iDX6011 Pro. "
-     "Alongside it on GitHub: zero static errors, and our open mock-NAS security suite catching tampered receipts and prompt injection."),
+     "Every live workflow you just saw — across all five Uliya experts and the zero-trust write gate — was tested on this iDX6011 Pro. "
+     "Alongside it on GitHub, our skill passes static checks with zero errors, and our open security test suite catches tampered receipts and blocks prompt injection."),
     ("09-close",
-     "Still Home: know what you could prove tonight — privately, right on your own NAS."),
+     "Still Home. Know what you could prove tonight — privately, right on your own NAS."),
 ]
 
 
@@ -149,7 +151,7 @@ def synth(api_key: str, text: str, dst: Path, voice: str):
 def synth_edge(text: str, dst: Path, voice: str = EDGE_VOICE):
     import asyncio, edge_tts
     async def _run():
-        comm = edge_tts.Communicate(text, voice, rate="-2%")
+        comm = edge_tts.Communicate(text, voice, rate="+8%")
         await comm.save(str(dst))
     asyncio.run(_run())
 
