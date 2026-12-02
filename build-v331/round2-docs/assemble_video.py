@@ -100,7 +100,8 @@ def fmt_srt_ts(sec: float) -> str:
 
 
 def make_hud_overlay_png(dst: Path, badge: str = "", lower_title: str = "", lower_sub: str = "",
-                         accent: str = "#E5942E", reticle: dict | None = None, show_strip: bool = False):
+                         accent: str = "#E5942E", reticle: dict | None = None, show_strip: bool = False,
+                         hud_pos: str = "bottom"):
     """Render true-alpha transparent 1920x1080 Leica Darkroom HUD overlay via Headless Chrome."""
     badge_html = ""
     if badge:
@@ -132,13 +133,14 @@ def make_hud_overlay_png(dst: Path, badge: str = "", lower_title: str = "", lowe
 
     lower_html = ""
     if lower_title or lower_sub:
+        vpos = "top:92px" if hud_pos == "top" else "bottom:104px"
         lower_html = f"""
-        <div style="position:absolute;left:42px;bottom:104px;max-width:1160px;background:rgba(14,15,17,.93);border:1px solid #3A3E46;border-left:4px solid {accent};padding:18px 24px">
+        <div style="position:absolute;left:42px;{vpos};max-width:1160px;background:rgba(14,15,17,.93);border:1px solid #3A3E46;border-left:4px solid {accent};padding:18px 24px">
           <div style="font-size:32px;font-weight:650;letter-spacing:-.025em;color:#F2F0EB;line-height:1.15">{lower_title}</div>
           <div class="mono" style="font-size:16px;color:#B6B9C0;margin-top:7px;letter-spacing:.03em">{lower_sub}</div>
           {strip_html}
         </div>
-        <div class="mono" style="position:absolute;right:42px;bottom:104px;background:rgba(14,15,17,.88);border:1px solid #2E323A;padding:10px 14px;font-size:13px;color:#9DA1AA;letter-spacing:.09em">
+        <div class="mono" style="position:absolute;right:42px;{vpos};background:rgba(14,15,17,.88);border:1px solid #2E323A;padding:10px 14px;font-size:13px;color:#9DA1AA;letter-spacing:.09em">
           STILL HOME // LOCAL NAS
         </div>"""
 
@@ -156,8 +158,8 @@ def make_scorecard_png(dst: Path, metrics: dict):
         ("Static check (catalog 2.0.0)", metrics.get("static", "static-pass · 0 errors, 0 warnings · pure Markdown ZIP"), "#34A867"),
         ("Live iDX6011 Pro (Qwen 3.5 35B Local)", metrics.get("timing", "2m 35s Fast Lane · 1m 55s VLM Room Recall · ~50s PDF forensics"), "#E5942E"),
         ("EXIF Ghost-Gear + Session Anchoring", metrics.get("ghost", "LIVE VERIFIED: Aurelle Phone 15 Pro + 24mm f/1.8 (ug-photo meta)"), "#E5942E"),
-        ("Zero-Trust Gate + T12/T31 Security", metrics.get("security", "LIVE 'Ask each time' write gate · T12 tamper & T31 injection PASS"), "#34A867"),
-        ("Automated Scorer + 6 Live Expert CLIs", metrics.get("scorer", "6/6 Uliya experts live-verified · Open synthetic benchmark on GitHub"), "#F2F0EB"),
+        ("Zero-Trust Gate + T12/T31 Security", metrics.get("security", "LIVE 'Ask each time' write gate + save-text · T12 & T31 PASS"), "#34A867"),
+        ("All 5 Uliya Experts Live-Verified", metrics.get("scorer", "5/5 experts live on iDX6011 Pro · Open synthetic benchmark on GitHub"), "#F2F0EB"),
     ]
     rows_html = "".join(
         f"<div style='display:grid;grid-template-columns:490px 1fr;align-items:center;padding:29px 0;border-bottom:1px solid #25282E'>"
@@ -187,10 +189,10 @@ def make_scorecard_png(dst: Path, metrics: dict):
           </div>
         </div>
         <div class="kpis">
-          <div class="kpi"><div style="font-size:48px;font-weight:750">5 / 5</div><div class="mono" style="font-size:14px;color:#A4A7AE;margin-top:6px">ULIYA EXPERTS</div></div>
-          <div class="kpi"><div style="font-size:48px;font-weight:750;color:#F2F0EB">83%</div><div class="mono" style="font-size:14px;color:#A4A7AE;margin-top:6px">PROOF SCORE (10/12)</div></div>
-          <div class="kpi"><div style="font-size:48px;font-weight:750;color:#D9381E">£4,598</div><div class="mono" style="font-size:14px;color:#A4A7AE;margin-top:6px">EXPOSED · CLAUSE 4.2</div></div>
-          <div class="kpi"><div style="font-size:48px;font-weight:750;color:#34A867">2–3 · 4</div><div class="mono" style="font-size:14px;color:#A4A7AE;margin-top:6px">PROMPTS (INVENTORY · CLAIM)</div></div>
+          <div class="kpi"><div style="font-size:48px;font-weight:750">5 / 5</div><div class="mono" style="font-size:16px;color:#A4A7AE;margin-top:6px">ULIYA EXPERTS LIVE</div></div>
+          <div class="kpi"><div style="font-size:48px;font-weight:750;color:#F2F0EB">83%</div><div class="mono" style="font-size:16px;color:#A4A7AE;margin-top:6px">PROOF SCORE (10/12)</div></div>
+          <div class="kpi"><div style="font-size:48px;font-weight:750;color:#D9381E">£4,598</div><div class="mono" style="font-size:16px;color:#A4A7AE;margin-top:6px">EXPOSED · CLAUSE 4.2</div></div>
+          <div class="kpi"><div style="font-size:48px;font-weight:750;color:#34A867">2–3 · 4</div><div class="mono" style="font-size:16px;color:#A4A7AE;margin-top:6px">PROMPTS (INVENTORY · CLAIM)</div></div>
         </div>
         <div style="margin-top:26px;border-top:1.5px solid #3A3E46">{rows_html}</div>
       </div>
@@ -265,6 +267,7 @@ def render_beat(beat_cfg: dict, tmp_dir: Path, idx: int) -> tuple[Path, float]:
             accent=beat_cfg.get("accent", "#E5942E"),
             reticle=beat_cfg.get("reticle"),
             show_strip=bool(beat_cfg.get("show_strip", False)),
+            hud_pos=beat_cfg.get("hud_pos", "bottom"),
         )
 
     out_clip = tmp_dir / f"clip-{idx:02d}.mp4"
@@ -330,48 +333,49 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
     make_scorecard_png(scorecard, {})
     make_endcard_png(endcard)
     hw_dir = HERE.parent.parent / "docs" / "hardware-captures"
-    hw_cap = hw_dir / "02-model-manager-qwen35b-1080p.png"
+    plates_dir = HERE.parent.parent / "docs" / "proof-plates"
+    hw_cap = hw_dir / "03-photos-library-31-1080p.png"
     hw_src = browser_clip if (browser_clip and browser_clip.exists()) else (hw_cap if hw_cap.exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg"))
-    fp_src = hw_dir / "05-first-proof-live-1080p.png" if (hw_dir / "05-first-proof-live-1080p.png").exists() else pb / "item-laptop.jpg"
-    perm_src = hw_dir / "09-save-permission-prompt-1080p.png" if (hw_dir / "09-save-permission-prompt-1080p.png").exists() else pb / "item-watch.jpg"
-    burg_src = hw_dir / "06-burglary-fast-lane-live-1080p.png" if (hw_dir / "06-burglary-fast-lane-live-1080p.png").exists() else pb / "scenes" / "rr0208.jpg"
-    rr_src = hw_dir / "07-room-recall-live-1080p.png" if (hw_dir / "07-room-recall-live-1080p.png").exists() else pb / "scenes" / "rr0203.jpg"
+    tc_src = gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "item-camera.jpg"
+    perm_src = plates_dir / "plate-03-zero-trust-write-gate.png" if (plates_dir / "plate-03-zero-trust-write-gate.png").exists() else pb / "item-watch.jpg"
+    burg_src = plates_dir / "plate-01-burglary-fast-lane.png" if (plates_dir / "plate-01-burglary-fast-lane.png").exists() else pb / "scenes" / "rr0208.jpg"
+    rr_src = plates_dir / "plate-02-room-recall-vlm.png" if (plates_dir / "plate-02-room-recall-vlm.png").exists() else pb / "scenes" / "rr0203.jpg"
     return [
         {"audio": VO_DIR / "beat-01-hook.mp3", "source": pb / "scenes" / "rr0201.jpg", "zoom": 1.0, "fill_crop": True, "hud_fade_in": 5.2,
          "badge": "01 // ROOM RECALL · UNLISTED ITEM SPOTTED", "accent": "#D9381E",
          "reticle": {"x": 1085, "y": 506, "w": 230, "h": 34, "label": "UNLISTED · SOUNDBAR · SEEN IN 4 ROOM PHOTOS"},
          "lower_title": "Unlisted Soundbar spotted automatically under the TV",
-         "lower_sub": "4 pre-fire living-room photos · 2 unlisted (Soundbar, Stand mixer) · Added without a tick: 0",
+         "lower_sub": "Pre-incident living-room photos · Unlisted background valuables · Added without a tick: 0",
          "caption": VO_TEXT_BY_SLUG["01-hook"]},
         {"audio": VO_DIR / "beat-02-hardware.mp3", "source": hw_src, "zoom": 1.0,
          "badge": "02 // LIVE iDX6011 PRO · UGOS PRO 1.21.1.0016 · QWEN 3.5 35B LOCAL", "accent": "#E5942E",
          "lower_title": "Still Home on UGREEN iDX6011 Pro AI NAS",
-         "lower_sub": "100% On-Device Qwen 3.5 35B + 3.5 GB Photos AI · Open synthetic UK household · Zero cloud uploads",
+         "lower_sub": "31 synthetic household photos indexed locally · 100% on-device Qwen 3.5 35B · Zero cloud uploads",
          "caption": VO_TEXT_BY_SLUG["02-hardware"]},
-        {"audio": VO_DIR / "beat-03-first-proof.mp3", "source": fp_src, "zoom": 1.0,
-         "badge": "03 // LIVE FIRST PROOF + EXIF GHOST-GEAR (iDX6011 PRO)", "accent": "#E5942E", "show_strip": False,
-         "lower_title": "14-inch laptop · £2,199 · Over £1,500 limit (clause 4.2)",
-         "lower_sub": "Live EXIF Ghost-Gear: Aurelle Phone 15 Pro + 24mm f/1.8 proved natively via ug-photo meta",
+        {"audio": VO_DIR / "beat-03-first-proof.mp3", "source": pb / "item-laptop.jpg", "zoom": 1.05,
+         "badge": "03 // FIRST PROOF + EXIF GHOST-GEAR (VERIFIED LIVE)", "accent": "#E5942E", "show_strip": True,
+         "lower_title": "14-inch laptop · £2,199 · Over £1,500 limit (+£699 exposed)",
+         "lower_sub": "Live EXIF Ghost-Gear: Aurelle Phone 15 Pro + 24mm f/1.8 returned natively via ug-photo meta",
          "caption": VO_TEXT_BY_SLUG["03-first-proof"]},
-        {"audio": VO_DIR / "beat-04-tonight-check.mp3", "source": pb / "item-camera.jpg", "zoom": 1.06,
-         "badge": "04 // MONEY-FIRST TONIGHT CHECK", "accent": "#D9381E",
+        {"audio": VO_DIR / "beat-04-tonight-check.mp3", "source": tc_src, "zoom": 1.0,
+         "badge": "04 // MONEY-FIRST TONIGHT CHECK + PDF HYGIENE (~50s LIVE)", "accent": "#D9381E",
          "lower_title": "£12,584.92 provable (10/12) · £4,598 exposed tonight",
-         "lower_sub": "Proof Score 83% · Live PDF metadata hygiene (~50s) · 3 weekend fixes · 1-tap insurer email",
+         "lower_sub": "Proof Score 83% · Live stat+extract-text PDF hygiene (~50s) · 3 weekend fixes · 1-tap insurer email",
          "caption": VO_TEXT_BY_SLUG["04-tonight-check"]},
-        {"audio": VO_DIR / "beat-05-quick-save.mp3", "source": perm_src, "zoom": 1.0,
-         "badge": "05 // LIVE ZERO-TRUST 'ASK EACH TIME' SAVE GATE", "accent": "#34A867",
-         "lower_title": "Every file write pauses for explicit [Decline / Allow once]",
-         "lower_sub": "Verified live on UGOS Pro 1.21.1.0016 · Originals untouched · SHA-256 baseline recorded",
+        {"audio": VO_DIR / "beat-05-quick-save.mp3", "source": perm_src, "zoom": 1.0, "hud_pos": "top",
+         "badge": "05 // LIVE ZERO-TRUST 'ASK EACH TIME' WRITE GATE", "accent": "#34A867",
+         "lower_title": "Every write pauses for explicit [Decline / Allow once]",
+         "lower_sub": "Verified live on UGOS Pro 1.21.1.0016 · knowledge-agent save-text verified: true · Originals untouched",
          "caption": VO_TEXT_BY_SLUG["05-quick-save"]},
         {"audio": VO_DIR / "beat-06-burglary.mp3", "source": burg_src, "zoom": 1.0,
-         "badge": "06 // LIVE BURGLARY FAST LANE (2m 35s ON iDX6011 PRO)", "accent": "#E5942E",
-         "lower_title": "Policy clauses 4.1–4.4 · +£699 over-limit · SHA-256 · Cameras",
-         "lower_sub": "All 5 Uliya experts live-verified incl. ug-filesystem sha256sum & ug-surveillance cameras",
+         "badge": "06 // LIVE BURGLARY CHECK (2m 35s ON iDX6011 PRO)", "accent": "#E5942E",
+         "lower_title": "Policy £1,500 limit · +£699 over-limit · SHA-256 · Cameras",
+         "lower_sub": "Live 3-expert check on Qwen 3.5 35B · 3-file sealed Markdown pack (01-claim-letter, 02-evidence-index, 03-incident-record)",
          "caption": VO_TEXT_BY_SLUG["06-burglary"]},
         {"audio": VO_DIR / "beat-07-room-recall.mp3", "source": rr_src, "zoom": 1.0,
          "badge": "07 // LIVE ROOM RECALL ON-DEVICE VLM (1m 55s)", "accent": "#E5942E",
-         "lower_title": "On-device ug-photo vision-vlm spots watch, laptop & bike",
-         "lower_sub": "Clutter filtered out · Clean confirmation tick-list · Added without a tick: 0",
+         "lower_title": "On-device ug-photo vision-vlm spots Laptop & Wristwatch",
+         "lower_sub": "Clean confirmation tick-list from room photos · Added without a tick: 0 · 0 files written",
          "caption": VO_TEXT_BY_SLUG["07-room-recall"]},
         {"audio": VO_DIR / "beat-08-scorecard.mp3", "source": scorecard, "zoom": 1.0,
          "caption": VO_TEXT_BY_SLUG["08-scorecard"]},

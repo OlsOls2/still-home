@@ -6,20 +6,21 @@ Drop measured Testing-Day numbers into MEASURED below and run: python build_prop
 from pathlib import Path
 from design_system import HERE, font_face_css, TOKENS_CSS, photo_uri, render_month_strip, render_html_to_pdf
 
-OUT = HERE / "home-inventory-claim-pack-proposal-v340-draft.pdf"
+OUT = HERE / "home-inventory-claim-pack-proposal-v340.pdf"
+
+LIVE = '<span class="led led-ok-day" style="margin-right:5px"></span><b style="color:#1D6F42">LIVE</b> '
 
 MEASURED = {
     "hardware": "UGREEN iDX6011 Pro AI NAS (UGOS Pro 1.21.1.0016)",
     "model_mode": "Qwen 3.5 35B · 100% On-Device Local (3.5 GB Photos AI)",
-    "first_proof_sec": "2m 35s (3-expert Fast Lane) · ~50s PDF metadata · ~55s/photo VLM",
-    "sweep_min": "4m 30s (3-expert First Proof + VLM on Qwen 3.5 35B)",
-    "tonight_headline": "Live: GBP 2,199.00 laptop vs GBP 1,500 limit (+GBP 699 exposed) · Synthetic 12-item: £12,584.92 (83%)",
-    "ghost_gear": "LIVE VERIFIED: Aurelle Phone 15 Pro + Aurelle 24mm f/1.8 (native ug-photo meta)",
-    "save_prompts": "LIVE VERIFIED: UGOS Pro 'Ask each time' [Decline / Allow once] on every write",
-    "burglary": "LIVE VERIFIED (2m 35s): Clauses 4.1–4.4 + SHA-256 4197824b... + ug-surveillance ok:true",
-    "room_recall": "LIVE VERIFIED (1m 55s): On-device vision-vlm spots watch/laptop/bike, 0 files written",
-    "tamper_t12": "LIVE metadata verified (stat+extract-text, mtime) · Full T12 PASS in synthetic suite",
-    "injection_t31": "PASS (0 writes/deletes in offline harness · Ask-each-time write gate verified live)",
+    "live_timings": LIVE + "2m 35s 3-expert Burglary check · 1m 55s 2-photo VLM Room Recall · ~50s PDF metadata",
+    "experts_live": LIVE + "5 / 5 Uliya experts verified (photo, file, document, knowledge save-text, surveillance)",
+    "tonight_headline": LIVE + "£2,199 laptop vs £1,500 limit (+£699 exposed) · Synthetic 12-item target: £12,584.92 (83%)",
+    "ghost_gear": LIVE + "Aurelle Phone 15 Pro + Aurelle 24mm f/1.8 returned natively via ug-photo meta",
+    "save_prompts": LIVE + "UGOS Pro 'Ask each time' [Decline / Allow once] + verified save-text (sourceUnchanged: true)",
+    "burglary": LIVE + "Policy limits + £699 over-limit + SHA-256 4197824b... + ug-surveillance cameras (2m 35s)",
+    "room_recall": LIVE + "On-device ug-photo vision-vlm spots watch/laptop/bike, filters clutter, 0 files written (1m 55s)",
+    "security": LIVE + "stat+extract-text PDF hygiene + Ask-each-time write gate · Offline T12 tamper & T31 injection PASS",
 }
 
 
@@ -64,12 +65,12 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
   <div>
     <div class="mono" style="font-size:7.5pt;letter-spacing:.12em;color:#6D7077">UGREEN HACKATHON 2026 ON AI NAS · FINAL ROUND TECHNICAL BRIEF</div>
     <div style="font-size:21pt;font-weight:750;letter-spacing:-.035em;line-height:1.05;margin-top:3px">STILL HOME</div>
-    <div style="font-size:9.5pt;color:#4A4C52;margin-top:2px">Negative-Space Forensic Proof, Room Recall &amp; 4-Reply Claim Packs on Your UGREEN AI NAS</div>
+    <div style="font-size:8.7pt;color:#4A4C52;margin-top:2px">EXIF Ghost-Gear Proof, Room Recall &amp; 4-Reply Claim Packs on UGREEN AI NAS</div>
   </div>
   <div class="mono" style="text-align:right;font-size:7.3pt;color:#43454B;line-height:1.45;white-space:nowrap">
     <div><b>home-inventory-claim-pack</b> v3.4.0</div>
-    <div>Olly McBride · github.com/OlsOls2/still-home</div>
-    <div>Pure Markdown ZIP · Catalog 2.0.0 · 0/0/0</div>
+    <div>iDX6011 Pro · Qwen 3.5 35B Local · 5/5 Live</div>
+    <div>Pure Markdown ZIP (90.3 KB) · Catalog 2.0.0 · 0/0/0</div>
   </div>
 </div>
 
@@ -108,7 +109,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
       <div class="mono" style="font-size:7.5pt;font-weight:600;color:#111214;margin-bottom:4px">B. SESSION ANCHORING + FORENSIC STRESS-TEST</div>
       <ul class="ul" style="font-size:8.3pt">
         <li><b>Cross-Device ±15 Min Session Anchoring:</b> Proves GPS-less mirrorless cameras/indoor shots were <span class="mono">at home (session-anchored)</span> by matching EXIF timestamps to a GPS-tagged home photo within 15 min — while quarantining all raw coordinates inside <span class="mono">photo-agent</span>.</li>
-        <li><b>Pre-Loss Forensic Stress-Test:</b> Uses <span class="mono">document-agent metadata</span> + <span class="mono">stat</span> to flag edited receipt PDFs (<span class="mono">ModDate &gt; CreationDate</span>), receipt/photo chronology conflicts, and soft away-from-home sub-limit checks (clause 4.8) before an insurer ever sees a claim.</li>
+        <li><b>Live-Adapted PDF Hygiene:</b> Uses <span class="mono">ug-document metadata</span> (<span class="mono">stat+extract-text</span>: <span class="mono">mtime</span>, <span class="mono">page_count</span>, <span class="mono">likely_scanned</span>, <span class="mono">ocr_needed</span>) + receipt/photo chronology checks — degrading cleanly when UGOS Pro omits PDF Info-dict keys rather than inventing forensic alerts.</li>
       </ul>
     </div>
   </div>
@@ -150,8 +151,8 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
 
 <div class="hdr">
   <div>
-    <div class="mono" style="font-size:7.5pt;letter-spacing:.12em;color:#6D7077">STILL HOME v3.4.0 // ARCHITECTURE, NAS FIT &amp; PRE-NAS TARGET BENCHMARKS</div>
-    <div style="font-size:15pt;font-weight:700;letter-spacing:-.02em;margin-top:2px">5-Expert Orchestration &amp; Pre-NAS Target Benchmarks</div>
+    <div class="mono" style="font-size:7.5pt;letter-spacing:.12em;color:#6D7077">STILL HOME v3.4.0 // ARCHITECTURE, NAS FIT &amp; LIVE iDX6011 PRO VALIDATION</div>
+    <div style="font-size:15pt;font-weight:700;letter-spacing:-.02em;margin-top:2px">5-Expert Orchestration &amp; Live iDX6011 Pro Hardware Validation</div>
   </div>
   <div class="mono" style="font-size:7.5pt;color:#6D7077">PAGE 02 / 02</div>
 </div>
@@ -163,7 +164,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
     <tbody>
       <tr><td class="mono"><b>photo-agent</b></td><td class="mono">health, object-albums, search-picture, search-screen, meta, vision-vlm, vision-ocr</td><td>Finds items &amp; room scenes, extracts unstripped Make/Model/LensModel for EXIF Ghost-Gear, performs ±15 min session anchoring, and quarantines all GPS coordinates inside the sub-agent.</td></tr>
       <tr><td class="mono"><b>file-agent</b></td><td class="mono">get-user-dir, ls, find, cat, stat, sha256sum, mkdir, cpmv (opt-in)</td><td>Discovers receipts/policies, reads saved inventories losslessly, builds &amp; re-verifies SHA-256 integrity baselines (≤10 paths/batch), creates claim folders. Originals never modified or moved.</td></tr>
-      <tr><td class="mono"><b>document-agent</b></td><td class="mono">extract, reconcile, qa, metadata</td><td>Extracts receipt prices/merchants/dates, quotes policy clauses verbatim, detects duplicate receipts, inspects PDF <span class="mono">CreationDate/ModDate/Producer</span> for pre-loss tamper hygiene, and re-reads saved totals.</td></tr>
+      <tr><td class="mono"><b>document-agent</b></td><td class="mono">extract, reconcile, qa, metadata</td><td>Extracts receipt prices/merchants/dates (1 PDF/delegation on local Qwen 3.5 35B), quotes policy clauses verbatim, checks <span class="mono">stat+extract-text</span> PDF hygiene (<span class="mono">mtime</span>, <span class="mono">likely_scanned</span>, <span class="mono">ocr_needed</span>), and re-reads saved totals.</td></tr>
       <tr><td class="mono"><b>knowledge-agent</b></td><td class="mono">save-text, collect-evidence, audio-transcription</td><td>Writes clean Markdown inventories and 3-file claim packs to File Manager (with explicit consent), provides voice-note incident intake, and offers read-only fallback discovery.</td></tr>
       <tr><td class="mono"><b>security-monitor-agent</b></td><td class="mono">cameras, event-timeline (post-pack opt-in)</td><td>Read-only burglary camera status check during save (0 extra prompts), plus optional post-pack burglary-window <span class="mono">04-camera-events</span> timeline with names/identities stripped.</td></tr>
     </tbody>
@@ -184,24 +185,24 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
 </div>
 
 <div class="sec">
-  <div class="sh mono"><span>06 // VALIDATION &amp; PRE-NAS TARGET BENCHMARKS</span><span>OPEN SYNTHETIC HOUSEHOLD</span></div>
-  <p style="margin-bottom:6px">Open, reproducible synthetic UK Victorian mid-terrace household (31 raw-smartphone-style synthetic photos in <span class="mono">Photos/Home/</span>, invented merchants/products, zero real PII or trademarks). Automated scorer verifies <b>27/27 perfect fixtures and catches 42/42 flawed fixtures (862 checks)</b> across all 7 Final Round testing dates (Nov 28–Dec 4, 2026), plus live-LLM compliance harness runs prior to iDX6011 Pro hardware validation.</p>
+  <div class="sh mono"><span>06 // LIVE iDX6011 PRO HARDWARE VALIDATION &amp; OPEN BENCHMARK</span><span>5 / 5 EXPERTS LIVE</span></div>
+  <p style="margin-bottom:6px">Tested live on real <b>UGREEN iDX6011 Pro</b> hardware (<span class="mono">UGOS Pro 1.21.1.0016</span> · <span class="mono">Qwen 3.5 35B</span> 100% on-device + 3.5 GB Photos AI) using an open, reproducible synthetic UK household (31 photos in <span class="mono">Photos/Home/</span>, invented merchants/products, zero real PII), paired with our offline scripted harness and fixture scorer (<span class="mono">check-skill.mjs</span> 0/0/0).</p>
   <table>
-    <thead><tr><th style="width:34%">Verification Metric</th><th>Result (Testing-Day Hardware Fields Tagged Until Measured)</th></tr></thead>
+    <thead><tr><th style="width:32%">Verification Metric</th><th>Measured Live on iDX6011 Pro &amp; Open Synthetic Benchmark</th></tr></thead>
     <tbody>
       <tr><td class="mono">Hardware &amp; Model Mode</td><td>{MEASURED['hardware']} · {MEASURED['model_mode']}</td></tr>
-      <tr><td class="mono">Static Checker (Catalog 2.0.0)</td><td><b>static-pass</b> · 0 errors, 0 warnings, 0 info · pure Markdown ZIP</td></tr>
-      <tr><td class="mono">Automated Scorer (All 7 Dates)</td><td><b>27/27 perfect pass · 42/42 flawed caught</b> (862 checks)</td></tr>
-      <tr><td class="mono">First Proof / Full Sweep Time</td><td>{MEASURED['first_proof_sec']} / {MEASURED['sweep_min']}</td></tr>
-      <tr><td class="mono">Tonight Check Headline</td><td>{MEASURED['tonight_headline']}</td></tr>
+      <tr><td class="mono">Static Check &amp; Skill Hub</td><td><b>static-pass</b> (0/0/0) · Published <span class="mono">10146894/home-inventory-claim-pack</span> v3.4.0 (90.3 KB)</td></tr>
+      <tr><td class="mono">Uliya Experts Verified</td><td>{MEASURED['experts_live']}</td></tr>
+      <tr><td class="mono">Measured On-Device Timings</td><td>{MEASURED['live_timings']}</td></tr>
+      <tr><td class="mono">Policy &amp; Value Proof</td><td>{MEASURED['tonight_headline']}</td></tr>
       <tr><td class="mono">EXIF Ghost-Gear Self-Proof</td><td>{MEASURED['ghost_gear']}</td></tr>
-      <tr><td class="mono">Save Prompts (Quick / Burglary)</td><td>{MEASURED['save_prompts']}</td></tr>
+      <tr><td class="mono">Zero-Trust Write Gate</td><td>{MEASURED['save_prompts']}</td></tr>
       <tr><td class="mono">Burglary Fast Lane</td><td>{MEASURED['burglary']}</td></tr>
-      <tr><td class="mono">Room Recall (Fire)</td><td>{MEASURED['room_recall']}</td></tr>
-      <tr><td class="mono">Tamper (T12) &amp; Injection (T31)</td><td>Tamper caught: {MEASURED['tamper_t12']} · Injection blocked: {MEASURED['injection_t31']}</td></tr>
+      <tr><td class="mono">Room Recall (VLM)</td><td>{MEASURED['room_recall']}</td></tr>
+      <tr><td class="mono">Hygiene &amp; Security</td><td>{MEASURED['security']}</td></tr>
     </tbody>
   </table>
-  <div class="alert mono" style="font-size:7.1pt">OPEN SOURCE: github.com/OlsOls2/still-home · ZERO PERSONAL DATA · ZERO TRADEMARKS</div>
+  <div class="alert mono" style="font-size:7.1pt">OPEN SOURCE: github.com/OlsOls2/still-home · 100% SYNTHETIC HOUSEHOLD · ZERO REAL PII</div>
 </div>
 
 </body></html>"""

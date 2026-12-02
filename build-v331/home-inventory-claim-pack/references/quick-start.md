@@ -25,13 +25,12 @@ Deleting the Skill leaves saved files untouched. To remove saved outputs as well
 
 Original photo and document contents are never deleted, moved, or altered by Still Home.
 
-## Measured on iDX6011 Pro (filled in on testing day)
+## Measured on UGREEN iDX6011 Pro (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` Local)
 
-| Step | Delegations | Elapsed time | Model & setting | Date |
+| Live Hardware Probe / Workflow | Experts Exercised | Elapsed Time | Verified Result | Date |
 |---|---|---|---|---|
-| First proof (laptop + strip + Ghost-Gear) | pending NAS run | | | |
-| First-4 Tonight Check | pending NAS run | | | |
-| Full Tonight Check (12 items) | pending NAS run | | | |
-| 2-prompt Quick Save | pending NAS run | | | |
-| Room Recall (1 room) | pending NAS run | | | |
-| Burglary Quick Pack (4 replies) | pending NAS run | | | |
+| **PDF Metadata Hygiene** (`ug-document metadata`) | `document-agent` | **~50s** | `stat+extract-text` (`mtime`, `page_count: 1`, `likely_scanned: false`, `warnings: []`) | 2026-12-02 |
+| **Room Recall** (`ug-photo vision-vlm`, 2 photos) | `photo-agent` | **1m 55s** | Spotted wristwatch + laptop, filtered clutter, clean tick-list, 0 files written | 2026-12-02 |
+| **Burglary Fast Lane** (policy + SHA-256 + cameras) | `document-agent`, `file-agent`, `security-monitor-agent` | **2m 35s** | Clauses 4.1–4.4 (`£1,500` limit → `+£699` over-limit), exact SHA-256, `cameras` `ok: true` | 2026-12-02 |
+| **Zero-Trust Write & Verified Save** (`mkdir` + `save-text`) | `file-agent`, `knowledge-agent` | **~45s** | Explicit UGOS `Ask each time` `[Decline / Allow once]` gate + `verified: true, sourceUnchanged: true` | 2026-12-02 |
+| **EXIF Ghost-Gear & AI Search** (`meta` + `search-screen`) | `photo-agent` | **~30s** | Native `camera_model: "Aurelle Phone 15 Pro"`, `lens_model: "Aurelle 24mm f/1.8"`, `13` laptop hits | 2026-12-02 |

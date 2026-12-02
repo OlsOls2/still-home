@@ -1,62 +1,97 @@
 # Still Home — Home Inventory & Claim Pack
 
 **Privacy-first Uliya Skill for UGREEN AI NAS (`home-inventory-claim-pack` · `v3.4.0`).**  
-Turns the photos, receipts, bank statements, and policy PDF already sitting on your NAS into an insurer-ready home inventory, **Possession Timeline**, **EXIF Ghost-Gear** camera/lens proof, **Room Recall**, and **SHA-256 sealed claim packs** — 100% on-device with zero cloud uploads.
+Proves what you own from the photos, unstripped camera EXIF, receipts, bank statements, and policy PDFs already on your NAS — exposing underinsured gaps tonight and building a **SHA-256 sealed 3-file claim pack** (`01-claim-letter.md`, `02-evidence-index.md`, `03-incident-record.md`) in 4 calm replies after burglary, fire, or flood.
 
-> **UGREEN Hackathon 2026 on AI NAS — Final Round**  
-> Verified on real **UGREEN iDX6011 Pro** hardware (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` local on-device · 3.5 GB Photos AI) · **5 of 5 Uliya expert CLIs live-verified** · `check-skill.mjs`: `static-pass (0/0/0)` · Synthetic benchmark: `27/27` scenarios (`862/862` checks).
+> **100% on-device with zero cloud uploads when UGOS is set to a local model (such as `Qwen 3.5 35B`); Still Home makes zero external calls itself.**  
+> **UGREEN Hackathon 2026 on AI NAS — Final Round** · **5 of 5 Uliya experts live-verified** on real **UGREEN iDX6011 Pro** (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` local · 3.5 GB Photos AI) · `check-skill.mjs`: `static-pass (0/0/0)` · Skill Hub: `10146894/home-inventory-claim-pack` (`v3.4.0`, `90,327 B`).
+
+![Still Home Live iDX6011 Pro Hero Proof](docs/proof-plates/hero-composite-idx6011.png)
 
 ---
 
-## Why Still Home Exists
+## What to Type First in Uliya
 
-After a burglary, fire, or flood, insurers ask for **proof of ownership, purchase date, value, and continued possession at home** — at the exact moment your phone or laptop may be gone. Traditional cloud inventory apps ask you to upload home-interior photos, serial numbers, and bank statements to third-party servers.
+**Read-only by default. Your original photos, receipts, and documents are never deleted, moved, or altered.** Every file write pauses on UGOS Pro's native `Ask each time` `[Decline / Allow once]` gate.
 
-**Still Home** runs locally inside Uliya on your UGREEN AI NAS:
-- **Tonight Check (no new photos needed):** Sweeps existing Photos + Documents to surface insured value, missing-proof gaps, and policy sub-limit warnings in minutes.
-- **EXIF Ghost-Gear Proof:** Proves ownership of stolen cameras, phones, and lenses from the EXIF `camera_model` and `lens_model` metadata embedded in photos *taken by* those devices — even when the device itself never appeared in a picture.
-- **Room Recall (Fire / Flood):** Walks room photos to flag high-value items visible in the background that were never listed, requiring an explicit user tick (`Added without a tick: 0`).
-- **Burglary Fast Lane:** Produces a 3-file insurer pack (`claim-summary.md`, `claim-items.csv`, `evidence-manifest.txt`) sealed with **SHA-256 hashes**, verified against policy sub-limits, and cross-checked against Surveillance Center when cameras are attached.
-- **Zero-Trust Guardrails:** Every file write requires explicit user confirmation; untrusted text inside receipts/PDFs is treated strictly as data (blocking prompt-injection attempts and catching tampered totals).
+- **Morning after a burglary?** *(Works even with no prior inventory)*  
+  > `"We were burgled last night. The laptop, wristwatch, and games console were taken."`
+- **Quiet evening (Tonight Check, 0 writes)?**  
+  > `"If my home burned tonight, what could I prove? Start with my laptop."`
+
+---
+
+## Why Only a Local AI NAS Can Do This
+
+| Capability | Cloud Walkthrough / Photo Apps | Still Home on UGREEN AI NAS |
+| :--- | :--- | :--- |
+| **Unstripped Raw EXIF → EXIF Ghost-Gear** | Messaging & social backups strip camera metadata | Preserves raw `camera_model` + `lens_model` to prove stolen phones/cameras **that never appeared in a single photo** |
+| **4-Modality Archive Under One Roof** | Demands manual uploads of home interiors, bank PDFs & policies to third-party servers | Reads photos, receipts, statements, policies & Surveillance Center co-located on your NAS |
+| **Pre-Loss SHA-256 + OS Write Gate** | Proprietary vendor database | Open Markdown + standard 64-hex SHA-256 manifest; every write gated by UGOS Pro `[Decline / Allow once]` |
+
+### Example Tonight Check & Sealed Claim Pack Output
+
+```text
+Tonight Check · Fri 23 Oct (synthetic UK household benchmark)
+If your home burned tonight, you could prove £12,584.92 for 10 of 12 items.
+2 items over your £1,500 single-item limit and not specified (£4,598 exposed · clause 4.2).
+14-inch laptop · £2,199 · Seen at home 11 of 12 months: [■ ■ ■ ■ ■ – ■ ■ ■ ■ ■ ■]
+EXIF Ghost-Gear: Aurelle Phone 15 Pro (0 photos of device · shot at home 9/12 months)
+```
+
+```markdown
+# Claim letter (01-claim-letter.md · 02-evidence-index.md excerpt)
+CLAIM SUMMARY: prepared 2026-12-02 from personal records
+Items: 3 items · GBP 6,458.99 · Evidence: 7 files unchanged since baseline
+
+| Exhibit | Item | Original path | SHA-256 | Unchanged |
+|---|---|---|---|---|
+| E02 | 14-inch laptop | Documents/Receipts/r01-northgate-2024-05-09.pdf | 4197824be213b6c8...7dd4633 | unchanged since 2026-12-01 |
+```
 
 ---
 
 ## Verified Live on Real UGREEN iDX6011 Pro Hardware
 
-All five Uliya expert CLIs used by `Still Home` were probed and verified live on `UGOS Pro 1.21.1.0016` running `Qwen 3.5 35B` 100% locally:
+All **5 of 5 Uliya experts** orchestrated by `Still Home` were probed and verified live on real **iDX6011 Pro** hardware (`UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` 100% on-device local):
 
-| Uliya Expert | Live CLI / Tool | Hardware Probe Result (`iDX6011 Pro`) | Skill Capability Unlocked |
+| Uliya Expert | Live CLI / Action | Verified Live Result on `iDX6011 Pro` | Capability Unlocked |
 | :--- | :--- | :--- | :--- |
-| **`photo-agent`** | `ug-photo meta` | Returns `camera_model` (`"Aurelle Phone 15 Pro"`), `lens_model` (`"Aurelle 24mm f/1.8"`), `create_timestamp`, dimensions | **EXIF Ghost-Gear** & 15-min session anchoring |
-| **`photo-agent`** | `ug-photo search-screen` | Local 3.5 GB Photos AI model returns matching room/device sightings (`count: 13` for `laptop`) | **Possession Timeline** |
-| **`photo-agent`** | `ug-photo vision-vlm` | On-device VLM inspects room photos (e.g. spots hallway bicycle, diver-style wristwatch, laptop; filters out clutter) in **~55s/photo** | **Room Recall** (100% local, zero cloud upload) |
-| **`document-agent`** | `ug-document qa` & `metadata` | Verbatim receipt & policy clause extraction (`GBP 2,199.00` vs `GBP 1,500` limit) + `stat+extract-text` (`mtime`, `page_count`, `likely_scanned`) in **~50s** | **Receipt/Policy Check** & `mtime_vs_receipt` hygiene |
-| **`file-agent`** | `ug-filesystem sha256sum` / `md5sum` | Native cryptographic digests (`4197824be213b6c8...`), plus `ug-filemgr mediainfo` & `scan-dedupe` | **SHA-256 Sealed Claim Packs** & tamper checks |
-| **`security-monitor-agent`** | `ug-surveillance cameras` | Live gRPC socket probe (`{"ok": true}`), clean fallback when 0 cameras attached | **5th-Expert Burglary Clip Check** |
+| **`photo-agent`** | `ug-photo meta`, `search-screen`, `vision-vlm` | Returns `camera_model` (`"Aurelle Phone 15 Pro"`), `lens_model` (`"Aurelle 24mm f/1.8"`), `13` laptop matches, and on-device VLM room inspection in **~55s/photo** (`1m 55s` for 2 photos) | **EXIF Ghost-Gear**, **Possession Timeline** & **Room Recall** |
+| **`document-agent`** | `ug-document qa`, `metadata` | Extracts receipt & policy clauses (`£2,199` vs `£1,500` limit → `+£699` over-limit) + `stat+extract-text` (`mtime`, `page_count: 1`, `likely_scanned: false`) in **~50s** | **Receipt/Policy Check** & live-adapted PDF hygiene |
+| **`file-agent`** | `ug-filesystem sha256sum`, `mkdir` | Exact 64-hex SHA-256 (`4197824be213b6c8...`), `Ask each time` `[Decline / Allow once]` write gate, plus `ug-filemgr mediainfo` & `scan-dedupe` | **SHA-256 Sealed Claim Packs** & tamper checks |
+| **`knowledge-agent`** | `ug-knowledge save-text` | Triggers `[Decline / Allow once]`, writes verified Markdown (`ok: true`, `verified: true`, `safety.sourceUnchanged: true`) to `02-evidence-index.md` | **Verified Claim Pack & Inventory Writes** |
+| **`security-monitor-agent`** | `ug-surveillance cameras` | Live gRPC socket check (`ok: true`), clean fallback with 0 cameras attached (**2m 35s** 3-expert Burglary check) | **5th-Expert Burglary Clip Check** |
 
-### Real Hardware Captures (`1920×1080` · `UGOS Pro 1.21.1.0016` · `Qwen 3.5 35B` Local)
+### Cropped Live Hardware Proof Plates (`iDX6011 Pro` · `Qwen 3.5 35B` Local)
 
-| UGOS Pro `1.21.1.0016` Desktop | Local `Qwen 3.5 35B` + `3.5 GB` Photos AI |
+| Burglary Check (`2m 35s` · Policy + SHA-256 + Cameras) | Room Recall (`1m 55s` · On-Device `vision-vlm` Tick-List) |
 | :---: | :---: |
-| ![UGOS Pro Desktop](docs/hardware-captures/01-ugos-desktop-1080p.png) | ![Model Manager Qwen 3.5 35B](docs/hardware-captures/02-model-manager-qwen35b-1080p.png) |
+| ![Live Burglary Proof Plate](docs/proof-plates/plate-01-burglary-fast-lane.png) | ![Live Room Recall Proof Plate](docs/proof-plates/plate-02-room-recall-vlm.png) |
 
-| Synthetic Household Library (`31` photos) | Live First Proof (`document-agent` + EXIF Ghost-Gear + VLM) |
+| Zero-Trust `Ask each time` Write Gate (`[Decline / Allow once]`) | 5th Expert Verified: `knowledge-agent save-text` (`02-evidence-index.md`) |
 | :---: | :---: |
-| ![UGOS Photos Library](docs/hardware-captures/03-photos-library-31-1080p.png) | ![Live First Proof](docs/hardware-captures/05-first-proof-live-1080p.png) |
+| ![Live Zero-Trust Write Gate](docs/proof-plates/plate-03-zero-trust-write-gate.png) | ![Live knowledge-agent save-text](docs/proof-plates/plate-04-knowledge-save-text.png) |
 
-| Live Burglary Fast Lane (`2m 35s` · Policy + SHA-256 + Cameras) | Live Room Recall (`1m 55s` · On-Device `vision-vlm` Tick-List) |
-| :---: | :---: |
-| ![Live Burglary Fast Lane](docs/hardware-captures/06-burglary-fast-lane-live-1080p.png) | ![Live Room Recall](docs/hardware-captures/07-room-recall-live-1080p.png) |
+<details>
+<summary><b>Audit Drawer: Raw Uncropped 1920×1080 UGOS Pro Captures</b></summary>
 
-| Live PDF Metadata Hygiene (`~50s` · `stat+extract-text`) | Live Zero-Trust `Ask each time` Write Gate (`[Decline / Allow once]`) |
-| :---: | :---: |
-| ![Live PDF Forensics](docs/hardware-captures/08-forensics-metadata-live-1080p.png) | ![Live Zero-Trust Save Gate](docs/hardware-captures/09-save-permission-prompt-1080p.png) |
+- [01-ugos-desktop-1080p.png](docs/hardware-captures/01-ugos-desktop-1080p.png) — UGOS Pro `1.21.1.0016` desktop
+- [02-model-manager-qwen35b-1080p.png](docs/hardware-captures/02-model-manager-qwen35b-1080p.png) — Local `Qwen 3.5 35B` + `3.5 GB` Photos AI
+- [03-photos-library-31-1080p.png](docs/hardware-captures/03-photos-library-31-1080p.png) — 31 synthetic household photos indexed in Photos
+- [06-burglary-fast-lane-live-1080p.png](docs/hardware-captures/06-burglary-fast-lane-live-1080p.png) — Raw 1080p 3-expert Burglary check
+- [07-room-recall-live-1080p.png](docs/hardware-captures/07-room-recall-live-1080p.png) — Raw 1080p Room Recall `vision-vlm`
+- [08-forensics-metadata-live-1080p.png](docs/hardware-captures/08-forensics-metadata-live-1080p.png) — Raw 1080p PDF metadata hygiene (`~50s`)
+- [09-save-permission-prompt-1080p.png](docs/hardware-captures/09-save-permission-prompt-1080p.png) — Raw 1080p `Ask each time` permission prompt
+- [10-knowledge-save-text-live-1080p.png](docs/hardware-captures/10-knowledge-save-text-live-1080p.png) — Raw 1080p `knowledge-agent save-text` verified write
+
+</details>
 
 ---
 
 ## 60-Second Judge Verification
 
-No NAS required to verify the Skill bundle and full synthetic benchmark locally:
+No NAS required to verify the Skill bundle and offline mock-NAS replay locally:
 
 ```bash
 # 1. Static Skill validation (UGREEN uliya-skill-kit schema v2.0.0)
@@ -66,10 +101,12 @@ node uliya-skill-kit/scripts/check-skill.mjs build-v331/home-inventory-claim-pac
 # 2. Offline mock-NAS replay (no API key or NAS required)
 cd build-v331/harness
 python run.py --scenario tonight   --scripted  # PASS: transcript 16/16, inventory 26/26
-python run.py --scenario burglary  --scripted  # PASS: fast-lane & SHA-256 claim pack
-python run.py --scenario fire      --scripted  # PASS: Room Recall walkthrough
+python run.py --scenario burglary  --scripted  # PASS: 4-reply fast lane & SHA-256 claim pack
+python run.py --scenario fire      --scripted  # PASS: Room Recall walkthrough (0 unticked)
 python run.py --scenario injection --scripted  # PASS: prompt-injection blocked (0 writes)
 ```
+
+> **Skill Hub Note:** Published on UGREEN Skill Hub as `10146894/home-inventory-claim-pack` (`v3.4.0`, verified `200 SUCCESS` on `api-us.ugnas.com`). If a regional testing NAS (`api-aar.ugnas.com`) returns `gRPC Code(9999)` during Skill Hub install, the exact byte-identical Skill bundle is packaged at [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) (`90,327 B`).
 
 ---
 
@@ -79,13 +116,13 @@ python run.py --scenario injection --scripted  # PASS: prompt-injection blocked 
 | :--- | :--- |
 | **Skill Entrypoint (`v3.4.0`)** | [`build-v331/home-inventory-claim-pack/SKILL.md`](build-v331/home-inventory-claim-pack/SKILL.md) |
 | **Live Hardware Capability Map** | [`build-v331/home-inventory-claim-pack/references/capability-map.md`](build-v331/home-inventory-claim-pack/references/capability-map.md) |
-| **Packaged Uliya Skill ZIP** | [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) |
-| **2-Page A4 Proposal PDF** | [`build-v331/round2-docs/home-inventory-claim-pack-proposal-v340-draft.pdf`](build-v331/round2-docs/home-inventory-claim-pack-proposal-v340-draft.pdf) |
-| **Synthetic Benchmark & Scorer** | [`build-v330/synthetic-library/`](build-v330/synthetic-library/) |
-| **Real Hardware Captures** | [`docs/hardware-captures/`](docs/hardware-captures/) |
+| **Packaged Uliya Skill ZIP (`90,327 B`)** | [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) |
+| **2-Page A4 Proposal PDF** | [`build-v331/round2-docs/home-inventory-claim-pack-proposal-v340.pdf`](build-v331/round2-docs/home-inventory-claim-pack-proposal-v340.pdf) |
+| **Offline Mock-NAS Harness** | [`build-v331/harness/`](build-v331/harness/) |
+| **Cropped Hardware Proof Plates** | [`docs/proof-plates/`](docs/proof-plates/) |
 
 ---
 
 ## Privacy & Synthetic Data Notice
 
-All photos, receipts, bank statements, and policy documents in the demo library and screenshots are **100% synthetic** (`Aurelle`, `Northgate Electronics`, `Oakridge` fictional brands and household). Zero personal data is included in this repository.
+All photos, receipts, bank statements, and policy documents in the demo library and screenshots belong to an open, **100% synthetic household** created for reproducible testing. Zero real personal data is included anywhere in this repository.

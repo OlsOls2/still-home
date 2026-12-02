@@ -97,6 +97,7 @@ Used only in the way the catalog documents. Where behaviour is not documented, t
 | `document-agent` / `ug-document` | `qa` (`content_read`) + `metadata` | **VERIFIED** — extracts full receipt & policy clauses verbatim (`GBP 2,199.00` vs `GBP 1,500` limit, 1 PDF per delegation); `metadata` returns `stat+extract-text` fields (`mtime`, `ctime`, `page_count`, `ocr_needed: false`) in ~50s |
 | `file-agent` / `ug-filesystem` & `ug-filemgr` | `sha256sum` & `md5sum` (`mediainfo`, `scan-dedupe`) | **VERIFIED** — both native (`sha256sum` returned `4197824be213b6c89f448c3db4098ffba6e76507ecc687a1579a30ef27dd4633` on `r01-northgate-2024-05-09.pdf`; always name exact action `sha256sum`) |
 | `security-monitor-agent` / `ug-surveillance` | `cameras` | **VERIFIED** — returns `ok: true` with 0 cameras attached (clean graceful degradation on 5th expert; full 3-expert Burglary Fast Lane check completed in 2m 35s) |
+| `knowledge-agent` / `ug-knowledge` | `save-text` | **VERIFIED** — triggers UGOS Pro `Ask each time` `[Decline / Allow once]` gate, then writes verified Markdown (`ok: true`, `verified: true`, `safety.sourceUnchanged: true`, `outputFile: .../02-evidence-index.md`) |
 
 ## Delegations referenced from SKILL.md
 
@@ -150,4 +151,4 @@ v3.2.0: the image-file fallback (find type image, meta on the newest 100, vision
 
 ## Deliberately not used
 
-faces, face-detail, identity-resolve, vehicle-plates, vehicle-plate-detail and figure-albums (no identification of people or vehicles); event-timeline topic, identity-type and person-name; search-picture location and search-screen category location (formats not documented); timeline (state change); ug-filesystem del, rename, chtimes and cpmv type move; file-workflow batch-move and batch-del; tag-delete and tag-set; ug-knowledge answer-official (UGOS help only, no web or recall data).
+faces, face-detail, identity-resolve, vehicle-plates, vehicle-plate-detail and figure-albums (no identification of people or vehicles); event-timeline topic, identity-type and person-name; search-picture location and search-screen category location (formats not documented); timeline (state change); ug-filesystem del, rename, chtimes, touch (fails with "A folder with the same name exists" after mkdir on UGOS Pro 1.21.1.0016 — always use knowledge-agent save-text) and cpmv type move; file-workflow batch-move and batch-del; tag-delete and tag-set; ug-knowledge answer-official (UGOS help only, no web or recall data).

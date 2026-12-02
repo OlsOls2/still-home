@@ -1,6 +1,6 @@
 > **Find your protection gap tonight. Close it this weekend.**
 > - **Tonight Check, on day one.** *"If your home burned tonight, you could prove £12,584.92 for 10 of 12 items — with £4,598 exposed across 2 unspecified items over your £1,500 single-item limit (clause 4.2)."* Plus 3 weekend fixes and a 1-tap ready-to-check insurer email.
-> - **Negative-Space Forensic Proof Graph (NAS-native).** Cloud messaging and social backups strip camera EXIF; your UGREEN NAS keeps it intact. Still Home promotes unphotographed phones, cameras, and lenses to first-class **Shot-at-Home** items via raw `Make`/`Model`/`LensModel` EXIF (**EXIF Ghost-Gear**), anchors GPS-less mirrorless cameras via **±15 min cross-device timestamps**, and runs **pre-loss PDF metadata hygiene** (`document-agent metadata`) to catch edited receipts (`ModDate > CreationDate`) and chronology conflicts before an adjuster ever sees them.
+> - **EXIF Ghost-Gear & Live-Adapted PDF Hygiene (NAS-native).** Cloud messaging and social backups strip camera EXIF; your UGREEN NAS keeps it intact. Still Home promotes unphotographed phones, cameras, and lenses to first-class **Shot-at-Home** items via raw `camera_model`/`lens_model` EXIF (**EXIF Ghost-Gear**), anchors GPS-less mirrorless cameras via **±15 min cross-device timestamps**, and runs **live-adapted PDF metadata hygiene** (`ug-document metadata` `stat+extract-text`: `mtime`, `page_count`, `likely_scanned`, `ocr_needed`) plus chronology checks — degrading cleanly when UGOS Pro omits PDF Info-dict keys.
 > - **Seen at home — inline 12-month strip.** `[■ ■ ■ ■ ■ – ■ ■ ■ ■ ■ ■]` shows every month an item appeared at home directly in chat (`11 of 12 months`). GPS coordinates stay strictly inside `photo-agent`; only `"at home"`, `"at home (session-anchored)"`, `"elsewhere"`, or `"place not recorded"` ever leave the task.
 > - **Room Recall (before or after a loss).** Scans everyday pre-incident room photos to separate listed items from background valuables you forgot (`2 you never listed: Soundbar, Stand mixer`). No inventory needed; `Added without a tick: 0`.
 > - **4-Reply Burglary Fast Lane (`= 4 save prompts`).** Orchestrates all 5 Uliya experts — including a read-only `security-monitor-agent` camera check — re-verifies pre-loss SHA-256 fingerprints (`7 of 7 unchanged`), and saves a ready-to-check claim letter, schedule of loss, evidence index, and police serial list straight into File Manager.
@@ -17,9 +17,9 @@ Walk-through inventory apps demand hours of filming every cupboard. Cloud AI sca
 
 ---
 
-## What It Does (v3.4.0 — Final Round Candidate; Hardware Timings Tagged Until Testing Day)
+## What It Does (v3.4.0 — Verified Live on UGREEN iDX6011 Pro)
 
-1. **First Proof + Negative-Space Forensic Proof Graph (Reads Only)**
+1. **First Proof + EXIF Ghost-Gear (Reads Only)**
    Ask `"If my home burned tonight, what could I prove? Start with my laptop."` Still Home delivers immediate proof before saving a single byte:
    - **12-month at-home strip inline:** `Seen at home: 11 of 12 months` (`N D J F M A M J J A S O` / `■ ■ ■ ■ ■ – ■ ■ ■ ■ ■ ■`)
    - **Receipt & policy limit check:** `£2,199.00 · Northgate Electronics · Over £1,500 single-item limit (clause 4.2), not specified`
@@ -29,7 +29,7 @@ Walk-through inventory apps demand hours of filming every cupboard. Cloud AI sca
 2. **Money-First Tonight Check, Pre-Loss Forensic Stress-Test & 1-Tap Fix**
    - Uses `photo-agent object-albums` to discover items cleanly, finds photographed receipts anywhere in Photos by OCR text (`IMG_0021.jpg`), and surfaces bank statement lines for manual confirmation (`Check ?`).
    - Leads with **provable total (`£12,584.92`) + exact currency exposed tonight (`£4,598` across 2 unspecified over-limit items; `£5,626.99` unspecified valuables vs `£5,000` clause 4.4 limit)**.
-   - Runs **Pre-Loss Forensic Checks** via `document-agent metadata` (catching receipt PDFs where `ModDate > CreationDate` or editing tools appear), photo/receipt chronology verification, and away-from-home sub-limit alerts (clause 4.8).
+   - Runs **Live-Adapted PDF Hygiene** via `ug-document metadata` (`stat+extract-text`: `mtime`, `page_count`, `likely_scanned`, `ocr_needed`, `warnings`) and photo/receipt chronology checks — degrading cleanly when UGOS Pro omits PDF Info-dict keys rather than inventing forensic alerts.
    - Delivers **3 ranked weekend fixes**, Proof Score (`83% → 92%` on one confirmation), and **1-tap `"draft insurer email"`**.
    - **Quick Save default** (folder + clean Markdown inventory split to stay under 8,000 chars per call; tagging originals and creating a Photos album are clean opt-ins). Original file contents are never modified or moved.
 
@@ -51,7 +51,7 @@ Walk-through inventory apps demand hours of filming every cupboard. Cloud AI sca
 
 ## Architecture & Safety (Pure Markdown Uliya Skill)
 
-- **Format:** Pure Markdown (`SKILL.md` + 15 linked `references/`), **86.2 KB ZIP**, zero scripts or binaries.
+- **Format:** Pure Markdown (`SKILL.md` + 15 linked `references/`), **90,327 B (`88.2 KiB`) ZIP**, zero scripts or binaries.
 - **Official Checker (`check-skill.mjs`, catalog 2.0.0):** **`static-pass` — 0 errors, 0 warnings, 0 info**.
 - **All 5 Uliya Experts:** `photo-agent`, `file-agent`, `document-agent`, `knowledge-agent`, and `security-monitor-agent`.
 - **Hard Safety Gates:** Ironclad pre-write consent gate (non-consent phrases like `"I don't know"` or `"you choose"` never write); stateless-expert verbatim data passing; POSIX single-quote escaping; prompt-injection defense; zero face/identity/plate recognition; GPS coordinates strictly quarantined inside `photo-agent`; ≤10-file `stat`+`sha256sum` batch cap; off-NAS backup reminder after every save.
@@ -66,13 +66,13 @@ All testing uses an open, reproducible synthetic UK Victorian mid-terrace househ
 |---|---|
 | **Hardware & Model** | UGREEN iDX6011 Pro AI NAS (`UGOS Pro 1.21.1.0016`, `Qwen 3.5 35B` 100% on-device local + 3.5 GB Photos AI) |
 | **Static Check (`check-skill.mjs`)** | `static-pass` (`0 errors, 0 warnings, 0 info`) |
-| **Skill Hub Publication** | Published as `10146894/home-inventory-claim-pack` (`v3.4.0`, `89,258 B`, verified via `getPublicDownLoadUrl`) |
-| **Live Expert CLIs Verified** | **6 of 6 live on hardware:** `ug-photo meta`, `search-screen`, `vision-vlm`; `ug-document qa` + `metadata`; `ug-filesystem sha256sum`/`mkdir`/`touch`; `ug-surveillance cameras` |
-| **Burglary Fast Lane (Live NAS)** | **`2m 35s`** (3 experts): extracted clauses 4.1–4.4 (`GBP 1,500` limit → **`GBP 699.00` over-limit** verdict on `GBP 2,199.00` laptop), SHA-256 `4197824be213b6c8...`, `ug-surveillance cameras` `ok: true` |
-| **Room Recall `vision-vlm` (Live NAS)** | **`1m 55s`** (2 photos): on-device VLM spotted diver wristwatch, laptop & hallway bike, filtered clutter (`coaster, keys`), returned tick-list with **0 files written** |
+| **Skill Hub Publication** | Published as `10146894/home-inventory-claim-pack` (`v3.4.0`, `90,327 B` on disk, verified `200 SUCCESS` on `api-us.ugnas.com`) |
+| **Live Uliya Experts Verified** | **5 of 5 Uliya experts live on hardware:** `photo-agent` (`meta`, `search-screen`, `vision-vlm`), `document-agent` (`qa`, `metadata`), `file-agent` (`sha256sum`, `mkdir`), `knowledge-agent` (`save-text`), `security-monitor-agent` (`cameras`) |
+| **Burglary Check (Live NAS)** | **`2m 35s`** (3 experts): extracted policy limits (`£1,500` single-item → **`+£699` over-limit** verdict on `£2,199` laptop), SHA-256 `4197824be213b6c8...`, `ug-surveillance cameras` socket check |
+| **Room Recall `vision-vlm` (Live NAS)** | **`1m 55s`** (2 photos): on-device VLM spotted wristwatch & laptop across `IMG_0002.jpg`/`IMG_0003.jpg` and returned a clean confirmation tick-list with **0 files written** |
 | **EXIF Ghost-Gear (Live NAS)** | **Verified live:** `ug-photo meta` natively returns `camera_model: "Aurelle Phone 15 Pro"`, `lens_model: "Aurelle 24mm f/1.8"`, `create_timestamp` |
 | **PDF Metadata Hygiene (Live NAS)** | **`~50s`:** `ug-document metadata` returns `stat+extract-text` (`mtime`, `page_count: 1`, `likely_scanned: false`, `ocr_needed: false`, `warnings: []`) |
-| **Zero-Trust Write Gate (Live NAS)** | **Verified live:** every `mkdir`/`touch` pauses on UGOS Pro's `Ask each time` (`Please confirm this action. [Decline] [Allow once]`) |
+| **Zero-Trust Write & Verified Save (Live NAS)** | **Verified live:** every `mkdir`/`save-text` pauses on UGOS Pro's `Ask each time` (`[Decline / Allow once]`); `ug-knowledge save-text` returns `verified: true, safety.sourceUnchanged: true` on `02-evidence-index.md` |
 | **Offline Mock-NAS & Scorer Suite** | `run.py --scenario tonight --scripted`: **PASS** (`16/16` transcript, `26/26` inventory, `0` catalog violations); `T12` tamper & `T31` prompt-injection blocked (`0` writes/deletes) |
 
 ---
@@ -80,4 +80,4 @@ All testing uses an open, reproducible synthetic UK Victorian mid-terrace househ
 ## Links & Transparency
 
 - **GitHub Repository (Skill ZIP + Open Synthetic Benchmark + Scorer):** `https://github.com/OlsOls2/still-home`
-- **Disclosure:** All demo photos, receipts, bank statements, and policies belong to an open synthetic household created specifically for reproducible testing; zero real personal data or third-party trademarks appear anywhere in the Skill, gallery cards, or video.
+- **Disclosure:** All demo photos, receipts, bank statements, and policies belong to an open, 100% synthetic household created specifically for reproducible testing; zero real personal data appears anywhere in the Skill, Proof Plates, or video.

@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Generate crisp, tightly-cropped Braun/Leica Proof Plates from raw 1920x1080 iDX6011 Pro captures.
+Eliminates blank whitespace and dev sidebars so Uliya text is 2.5x larger and legible inline on GitHub/Devpost.
+"""
+import base64
+from io import BytesIO
+from pathlib import Path
+from PIL import Image
+from design_system import HERE, font_face_css, TOKENS_CSS, render_html_to_png
+
+HW = HERE.parent.parent / "docs" / "hardware-captures"
+OUT = HERE.parent.parent / "docs" / "proof-plates"
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def b64_png(im: Image.Image) -> str:
+    buf = BytesIO()
+    im.save(buf, format="PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def crop_uliya(src_name: str, box: tuple[int, int, int, int]) -> Image.Image:
+    im = Image.open(HW / src_name).convert("RGB")
+    return im.crop(box)
+
+
+def build_collapsed_perm() -> Image.Image:
+    """Crop 09-save-permission-prompt-1080p.png collapsing the 340px vertical whitespace gap."""
+    im = Image.open(HW / "09-save-permission-prompt-1080p.png").convert("RGB")
+    # Top part: Task header + mkdir tool summary (x=540..1520, y=260..470)
+    top = im.crop((540, 260, 1520, 470))
+    # Bottom part: Please confirm this action [Decline] [Allow once] + Qwen 3.5 35B Ask each time (x=540..1520, y=795..1055)
+    bot = im.crop((540, 795, 1520, 1055))
+    combined = Image.new("RGB", (top.width, top.height + 6 + bot.height), (236, 236, 240))
+    combined.paste(top, (0, 0))
+    combined.paste(bot, (0, top.height + 6))
+    return combined
+
+
+def render_plate(dst: Path, badge: str, title: str, sub: str, img_uri: str, accent: str = "#E5942E"):
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    {font_face_css()}
+    {TOKENS_CSS}
+    html, body {{ width:1280px; height:720px; overflow:hidden; background:#0E0F11; color:#F2F0EB; }}
+    .wrap {{ position:absolute; inset:0; display:flex; flex-direction:column; padding:24px 32px 26px; gap:16px; }}
+    .hdr {{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid #2A2D34; padding-bottom:12px; }}
+    .stage {{ flex:1; background:#FFFFFF; border:1px solid #3A3E46; overflow:hidden; display:flex; align-items:center; justify-content:center; }}
+    .stage img {{ width:100%; height:100%; object-fit:contain; }}
+    </style></head><body>
+    <div class="wrap">
+      <div class="hdr">
+        <div>
+          <div class="mono" style="font-size:13px;color:{accent};letter-spacing:.12em">{badge}</div>
+          <div style="font-size:26px;font-weight:750;letter-spacing:-.02em;margin-top:3px">{title}</div>
+        </div>
+        <div class="mono" style="text-align:right;font-size:12px;color:#9DA1AA;line-height:1.45">
+          UGREEN iDX6011 PRO · UGOS PRO 1.21.1.0016<br>{sub}
+        </div>
+      </div>
+      <div class="stage"><img src="{img_uri}"></div>
+    </div></body></html>"""
+    render_html_to_png(html, dst, 1280, 720, transparent=False, scale=1)
+
+
+def main():
+    # 1. Burglary Fast Lane (tight crop around Policy Limits + Laptop Verdict + SHA-256 + Camera Status)
+    im_burg = crop_uliya("06-burglary-fast-lane-live-1080p.png", (560, 290, 1540, 920))
+    render_plate(
+        OUT / "plate-01-burglary-fast-lane.png",
+        "LIVE HARDWARE PROOF 01 // 3-EXPERT BURGLARY CHECK (2m 35s)",
+        "Policy Limit Verdict (+£699 Over-Limit) + Native SHA-256 + Camera Check",
+        "QWEN 3.5 35B ON-DEVICE · ZERO CLOUD UPLOADS",
+        b64_png(im_burg),
+        "#E5942E",
+    )
+
+    # 2. Room Recall VLM (tight crop around tick-list + Qwen 3.5 35B status bar)
+    im_rr = crop_uliya("07-room-recall-live-1080p.png", (560, 240, 1540, 860))
+    render_plate(
+        OUT / "plate-02-room-recall-vlm.png",
+        "LIVE HARDWARE PROOF 02 // ON-DEVICE VISION-VLM ROOM RECALL (1m 55s)",
+        "Unlisted Item Tick-List from Everyday Room Photos (0 Files Written)",
+        "UG-PHOTO VISION-VLM · 100% LOCAL · ASK EACH TIME",
+        b64_png(im_rr),
+        "#E5942E",
+    )
+
+    # 3. Zero-Trust Ask-each-time Write Gate + Verified knowledge-agent save-text
+    im_perm = build_collapsed_perm()
+    render_plate(
+        OUT / "plate-03-zero-trust-write-gate.png",
+        "LIVE HARDWARE PROOF 03 // ZERO-TRUST WRITE GATE (UGOS PRO)",
+        "Every Write Pauses for Explicit [Decline] / [Allow once] Confirmation",
+        "UG-FILESYSTEM MKDIR + UG-KNOWLEDGE SAVE-TEXT VERIFIED",
+        b64_png(im_perm),
+        "#34A867",
+    )
+
+    # 4. Verified 5th Expert: knowledge-agent save-text output (02-evidence-index.md)
+    im_save = crop_uliya("10-knowledge-save-text-live-1080p.png", (560, 220, 1540, 1055))
+    render_plate(
+        OUT / "plate-04-knowledge-save-text.png",
+        "LIVE HARDWARE PROOF 04 // 5TH EXPERT: KNOWLEDGE-AGENT SAVE-TEXT",
+        "Verified Sealed Markdown Write (verified: true · sourceUnchanged: true)",
+        "02-EVIDENCE-INDEX.MD WRITTEN AFTER [ALLOW ONCE]",
+        b64_png(im_save),
+        "#34A867",
+    )
+
+    # 5. Full-width Hero Composite for README top (Burglary Fast Lane Left + Zero-Trust Gate Right)
+    html_hero = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    {font_face_css()}
+    {TOKENS_CSS}
+    html, body {{ width:1280px; height:640px; overflow:hidden; background:#0E0F11; color:#F2F0EB; }}
+    .wrap {{ position:absolute; inset:0; padding:22px 28px 24px; display:flex; flex-direction:column; gap:14px; }}
+    .top {{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid #2A2D34; padding-bottom:10px; }}
+    .grid {{ flex:1; display:grid; grid-template-columns:1.15fr 0.85fr; gap:16px; min-height:0; }}
+    .card {{ display:flex; flex-direction:column; border:1px solid #3A3E46; background:#15171A; overflow:hidden; }}
+    .ch {{ padding:8px 12px; border-bottom:1px solid #2A2D34; display:flex; justify-content:space-between; font-size:12px; }}
+    .cb {{ flex:1; background:#FFFFFF; display:flex; align-items:center; justify-content:center; overflow:hidden; }}
+    .cb img {{ width:100%; height:100%; object-fit:contain; }}
+    </style></head><body>
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <div class="mono" style="font-size:12px;color:#E5942E;letter-spacing:.12em">VERIFIED LIVE ON UGREEN iDX6011 PRO · 5 OF 5 ULIYA EXPERTS</div>
+          <div style="font-size:26px;font-weight:750;letter-spacing:-.02em;margin-top:2px">Still Home v3.4.0 — Real On-Device Hardware Proof</div>
+        </div>
+        <div class="mono" style="text-align:right;font-size:12px;color:#9DA1AA;line-height:1.4">
+          UGOS PRO 1.21.1.0016 · QWEN 3.5 35B LOCAL<br>3.5 GB PHOTOS AI · ZERO CLOUD UPLOADS
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="ch mono"><span style="color:#E5942E">01 · BURGLARY CHECK (2m 35s)</span><span style="color:#9DA1AA">POLICY + SHA-256 + CAMERAS</span></div>
+          <div class="cb"><img src="{b64_png(im_burg)}"></div>
+        </div>
+        <div class="card">
+          <div class="ch mono"><span style="color:#34A867">02 · ZERO-TRUST WRITE GATE</span><span style="color:#9DA1AA">EXPLICIT [ALLOW ONCE]</span></div>
+          <div class="cb"><img src="{b64_png(im_perm)}"></div>
+        </div>
+      </div>
+    </div></body></html>"""
+    render_html_to_png(html_hero, OUT / "hero-composite-idx6011.png", 1280, 640, transparent=False, scale=1)
+    print("GENERATED 5 PROOF PLATES IN:", OUT)
+
+
+if __name__ == "__main__":
+    main()
