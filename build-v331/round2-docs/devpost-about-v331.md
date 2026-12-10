@@ -58,7 +58,7 @@ Walk-through inventory apps demand hours of filming every cupboard. Cloud AI sca
 
 ## Architecture & Safety (Pure Markdown Uliya Skill)
 
-- **Format:** Pure Markdown (`SKILL.md` + 18 linked `references/`), **100,659 B (`97.7 KiB`) ZIP**, 38 catalog-verified actions across 7 CLIs, zero scripts or binaries.
+- **Format:** Pure Markdown (`SKILL.md` + 18 linked `references/`), **100,521 B (`97.7 KiB`) ZIP**, 38 catalog-verified actions across 7 CLIs, zero scripts or binaries.
 - **Official Checker (`check-skill.mjs`, catalog 2.0.0):** **`static-pass` — 0 errors, 0 warnings, 0 info**.
 - **All 5 Uliya Experts:** `photo-agent`, `file-agent`, `document-agent`, `knowledge-agent`, and `security-monitor-agent`.
 - **Hard Safety Gates:** Ironclad pre-write consent gate (non-consent phrases like `"I don't know"` or `"you choose"` never write); stateless-expert verbatim data passing; POSIX single-quote escaping; prompt-injection defense; zero face/identity/plate recognition; GPS coordinates strictly quarantined inside `photo-agent`; ≤10-file `stat`+`sha256sum` batch cap; off-NAS backup reminder after every save.
@@ -73,7 +73,7 @@ All testing uses an open, reproducible synthetic UK Victorian mid-terrace househ
 |---|---|
 | **Hardware & Model** | UGREEN iDX6011 Pro AI NAS (`UGOS Pro 1.21.1.0016`, `Qwen 3.5 35B` 100% on-device local + 3.5 GB Photos AI) |
 | **Static Check (`check-skill.mjs`)** | `static-pass` (`0 errors, 0 warnings, 0 info`) |
-| **Skill Hub & Package** | Published as `10146894/home-inventory-claim-pack` (verified `200 SUCCESS` on `api-us.ugnas.com`); repo package upgraded to **`v3.6.0`** (`100,659 B`, 19 files, 38 actions) |
+| **Skill Hub & Package** | Published as `10146894/home-inventory-claim-pack` (verified `200 SUCCESS` on `api-us.ugnas.com`); repo package upgraded to **`v3.6.0`** (`100,521 B`, 19 files, 38 actions) |
 | **Live Uliya Experts Verified** | **5 of 5 Uliya experts live on hardware:** `photo-agent` (`meta`, `search-screen`, `vision-vlm`), `document-agent` (`qa`, `metadata`), `file-agent` (`sha256sum`, `mkdir`, `scan-dedupe`, `mediainfo`), `knowledge-agent` (`save-text`), `security-monitor-agent` (`cameras`) |
 | **Adversarial Adjuster Red-Team (Live NAS)** | **Verified live (`v3.6.0`):** `ug-filemgr scan-dedupe` (`0` duplicates) + `ug-filemgr mediainfo` (`Aurelle Phone 15 Pro`, `Aurelle 24mm f/1.8`, `1200×900`) + `sha256sum` (`ddae5663...`) + **True Net Payout Waterfall** (`£2,199 → £1,500 cap → -£100 excess = £1,400 net / £799 silent gap`) |
 | **365-Day Pre-Trip & Home-Office Trap (Live NAS)** | **Verified live (`v3.6.0`):** flagged **`+£199` over Clause 4.8** (`£2,000` Away-from-Home cap) + verbatim **Clause 4.9** business-equipment exclusion + 3-line Offline Trip Emergency Card (`read_errors: 0`, `local_only: true`) |
