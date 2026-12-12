@@ -3,7 +3,7 @@
 **Privacy-first Uliya Skill for UGREEN AI NAS (`10146894/home-inventory-claim-pack` · `v3.6.1`).**  
 Proves what you own from the photos, unstripped camera EXIF, receipts, and policy PDFs already on your NAS — exposing underinsured policy limits tonight, running an **Adversarial Adjuster Waterfall** (`£2,199 → £1,500 cap → -£100 excess = £1,400 net`), and building a **SHA-256 sealed 3-file claim pack** after burglary, fire, or flood.
 
-> **100% on-device with zero cloud uploads** (`Qwen 3.5 35B` local) · **5 of 5 Uliya experts live-verified** + **native Skill Hub install live on `iDX6011 Pro`** · `Uliya Skill Kit v0.8.0`: `static-pass (0/0/0, catalog 2.2.0, pure LF)` · `100,521 B (98.2 KiB)`.
+> **100% on-device with zero cloud uploads** (`Qwen 3.5 35B` local) · **5 of 5 Uliya experts live-verified** + **native Skill Hub install live on `iDX6011 Pro`** · `Uliya Skill Kit v0.8.0`: `static-pass (0/0/0, catalog 2.2.0, pure LF)` · `100,521 B (98.2 KiB)` · **[Watch the 2m 53s Live Hardware Demo on YouTube](https://youtu.be/wvUBVWoQ0dk)**.
 
 ![Still Home Live iDX6011 Pro Hero Proof](docs/proof-plates/hero-composite-idx6011.png)
 
