@@ -70,7 +70,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
     <div style="font-size:8.7pt;color:#4A4C52;margin-top:2px">EXIF Ghost-Gear Proof, Room Recall &amp; 4-Reply Claim Packs on UGREEN AI NAS</div>
   </div>
   <div class="mono" style="text-align:right;font-size:7.3pt;color:#43454B;line-height:1.45;white-space:nowrap">
-    <div><b>home-inventory-claim-pack</b> v3.6.0</div>
+    <div><b>home-inventory-claim-pack</b> v3.6.1</div>
     <div>iDX6011 Pro · Qwen 3.5 35B Local · 5/5 Live</div>
     <div>Pure Markdown ZIP (98.3 KB) · 38 Actions · 0/0/0</div>
   </div>
@@ -122,8 +122,8 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
   <div class="two">
     <div>
       <ul class="ul" style="font-size:8.4pt">
-        <li><b>Adversarial Adjuster Simulator &amp; Fraud Shield (v3.6.0):</b> Runs native <span class="mono">ug-filemgr scan-dedupe</span> to block accidental duplicate-receipt inflation, computes a quote-only <b>True Net Payout Waterfall</b> (Gross → Caps → Excess → Net Tonight), and ranks fixes by £ recovered/min.</li>
-        <li><b>365-Day Everyday Property OS (v3.6.0):</b> Extends beyond disaster day with <b>Pre-Trip Bag Cover Check</b> (Clause 4.8), <b>Home-Office Business Trap</b> (Clause 4.9), <b>Move-In/Move-Out Deposit Shield</b>, <b>Background Photobomb Witness</b>, <b>Anti-Lowball Spec-Lock</b> (<span class="mono">mediainfo</span>), <b>Warranty Radar</b>, and <b>Ready-to-Sell Provenance Cards</b>.</li>
+        <li><b>Adversarial Adjuster Simulator &amp; Fraud Shield (v3.6.1):</b> Runs native <span class="mono">ug-filemgr scan-dedupe</span> to block accidental duplicate-receipt inflation, computes a quote-only <b>True Net Payout Waterfall</b> (Gross → Caps → Excess → Net Tonight), and ranks fixes by £ recovered/min.</li>
+        <li><b>365-Day Everyday Property OS (v3.6.1):</b> Extends beyond disaster day with <b>Pre-Trip Bag Cover Check</b> (Clause 4.8), <b>Home-Office Business Trap</b> (Clause 4.9), <b>Move-In/Move-Out Deposit Shield</b>, <b>Background Photobomb Witness</b>, <b>Anti-Lowball Spec-Lock</b> (<span class="mono">mediainfo</span>), <b>Warranty Radar</b>, and <b>Ready-to-Sell Provenance Cards</b>.</li>
       </ul>
     </div>
     <div>
@@ -144,7 +144,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
     <div><div style="font-size:6.4pt;color:#34A867">03 · VERIFIED OUTPUTS</div><div style="font-size:7.1pt;margin-top:1px;white-space:nowrap">Markdown + 64-Hex SHA-256 Pack</div></div>
   </div>
   <div class="mono" style="display:flex;justify-content:space-between;font-size:7pt;color:#55585F;border-top:1px solid #C9C6BD;margin-top:10px;padding-top:5px">
-    <span>STILL HOME v3.6.0 · PURE MARKDOWN ULIYA SKILL · ZERO CLOUD UPLOAD</span>
+    <span>STILL HOME v3.6.1 · PURE MARKDOWN ULIYA SKILL · ZERO CLOUD UPLOAD</span>
     <span>PAGE 01 / 02</span>
   </div>
 </div>
@@ -196,8 +196,8 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
       <tr><td class="mono">Static Check &amp; Skill Hub</td><td><b>static-pass</b> (0/0/0, 19 files, 38 actions) · Published <span class="mono">10146894/home-inventory-claim-pack</span> (98.3 KB)</td></tr>
       <tr><td class="mono">Uliya Experts Verified</td><td>{MEASURED['experts_live']}</td></tr>
       <tr><td class="mono">Measured On-Device Timings</td><td>{MEASURED['live_timings']}</td></tr>
-      <tr><td class="mono">Adjuster Red-Team (v3.6.0)</td><td>{MEASURED['redteam']}</td></tr>
-      <tr><td class="mono">365-Day Modes (v3.6.0)</td><td>{MEASURED['everyday']}</td></tr>
+      <tr><td class="mono">Adjuster Red-Team (v3.6.1)</td><td>{MEASURED['redteam']}</td></tr>
+      <tr><td class="mono">365-Day Modes (v3.6.1)</td><td>{MEASURED['everyday']}</td></tr>
       <tr><td class="mono">EXIF Ghost-Gear Self-Proof</td><td>{MEASURED['ghost_gear']}</td></tr>
       <tr><td class="mono">Zero-Trust Write Gate</td><td>{MEASURED['save_prompts']}</td></tr>
       <tr><td class="mono">Burglary &amp; Room Recall</td><td>{MEASURED['burglary']} · {MEASURED['room_recall']}</td></tr>

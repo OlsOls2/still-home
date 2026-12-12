@@ -168,11 +168,11 @@ def make_hud_overlay_png(dst: Path, badge: str = "", lower_title: str = "", lowe
 def make_scorecard_png(dst: Path, metrics: dict):
     """Render Beat 8 Leica Darkroom / Braun Measured iDX6011 Pro Scorecard (1920x1080)."""
     rows = [
-        ("Static check (catalog 2.0.0)", metrics.get("static", "static-pass · 0/0/0 · 19 files · 38 catalog actions · pure Markdown"), "#34A867"),
-        ("Live iDX6011 Pro (Qwen 3.5 35B Local)", metrics.get("timing", "2m 35s Fast Lane · 1m 55s VLM Room Recall · ~50s PDF forensics"), "#E5942E"),
-        ("Adjuster Red-Team + 365-Day Modes (v3.6.0)", metrics.get("ghost", "LIVE: scan-dedupe + mediainfo + Waterfall + Pre-Trip & Business Trap"), "#E5942E"),
-        ("Zero-Trust Gate + T12/T31 Security", metrics.get("security", "LIVE 'Ask each time' write gate + save-text · T12 & T31 PASS"), "#34A867"),
-        ("All 5 Uliya Experts Live-Verified", metrics.get("scorer", "5/5 experts live on iDX6011 Pro · Open synthetic benchmark on GitHub"), "#F2F0EB"),
+        ("Uliya Skill Kit v0.8.0 (catalog 2.2.0)", metrics.get("static", "static-pass · 0/0/0 · 19 files · 38 catalog actions · pure LF Markdown"), "#34A867"),
+        ("Native Skill Hub Install (iDX6011 Pro)", metrics.get("timing", "10146894/home-inventory-claim-pack v3.6.1 installed live in Uliya (code: 0)"), "#34A867"),
+        ("Adjuster Red-Team + 365-Day Modes (v3.6.1)", metrics.get("ghost", "LIVE: scan-dedupe + mediainfo EXIF + Waterfall + Pre-Trip & Business Trap"), "#E5942E"),
+        ("Zero-Trust Gate + T12/T31 Security", metrics.get("security", "LIVE 'Ask each time' [Allow once] + save-text · T12 & T31 PASS"), "#34A867"),
+        ("All 5 Uliya Experts Live-Verified", metrics.get("scorer", "5/5 experts live on Qwen 3.5 35B Local · Open synthetic benchmark on GitHub"), "#F2F0EB"),
     ]
     rows_html = "".join(
         f"<div style='display:grid;grid-template-columns:490px 1fr;align-items:center;padding:29px 0;border-bottom:1px solid #25282E'>"
@@ -198,7 +198,7 @@ def make_scorecard_png(dst: Path, metrics: dict):
             <div style="font-size:52px;font-weight:750;letter-spacing:-.035em;margin-top:6px">Measured on UGREEN iDX6011 Pro</div>
           </div>
           <div class="mono" style="text-align:right;font-size:15px;color:#7F838C;line-height:1.5">
-            STILL HOME v3.6.0 · UGOS PRO 1.21.1.0016<br>QWEN 3.5 35B ON-DEVICE · SYNTHETIC HOUSEHOLD
+            STILL HOME v3.6.1 · UGOS PRO · SKILL HUB PUBLISHED<br>QWEN 3.5 35B ON-DEVICE · SYNTHETIC HOUSEHOLD
           </div>
         </div>
         <div class="kpis">
@@ -248,7 +248,7 @@ def make_endcard_png(dst: Path):
         </div>
         <div class="mono" style="border-top:1px solid #25282E;padding-top:22px;display:flex;justify-content:space-between;font-size:18px;color:#F2F0EB">
           <span>github.com/OlsOls2/still-home</span>
-          <span style="color:#7F838C">home-inventory-claim-pack v3.6.0</span>
+          <span style="color:#7F838C">home-inventory-claim-pack v3.6.1</span>
         </div>
       </div>
       <div class="right">
@@ -378,8 +378,27 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
     hw_model = hw_dir / "02-model-manager-qwen35b-1080p.png"
     hw_cap = hw_dir / "03-photos-library-31-1080p.png"
     if browser_clip and browser_clip.exists():
-        # Beat 2 (20.2s): Live 1080p UGOS Pro desktop -> 31-photo home gallery scrolling -> Uliya opening!
-        hw_src = browser_clip
+        # Beat 2 (20.2s): Live 1080p UGOS Pro desktop -> 31-photo home gallery -> Native Skill Hub v3.6.1 install!
+        inst_plate = plates_dir / "plate-07-skill-hub-install-v361.png"
+        if inst_plate.exists():
+            b2_combo = tmp_dir / "beat2-live-plus-install.mp4"
+            bc_dur = ff_probe_duration(browser_clip)
+            spd = f"setpts=({14.5 / max(bc_dur, 0.5):.4f})*PTS," if bc_dur > 14.6 else ""
+            cmd_b2 = [
+                FFMPEG, "-y",
+                "-i", str(browser_clip),
+                "-loop", "1", "-t", "6.4", "-i", str(inst_plate),
+                "-filter_complex",
+                f"[0:v]{spd}scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p,trim=0:14.5,setpts=PTS-STARTPTS[a];"
+                f"[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[b];"
+                f"[a][b]xfade=transition=fade:duration=0.6:offset=13.9,format=yuv420p[v]",
+                "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(FPS),
+                str(b2_combo),
+            ]
+            subprocess.run(cmd_b2, check=True, capture_output=True)
+            hw_src = b2_combo
+        else:
+            hw_src = browser_clip
     elif hw_desk.exists() and hw_model.exists() and hw_cap.exists():
         # Beat 2 (20.2s): UGOS Pro desktop (4.5s) -> Qwen 3.5 35B Model Manager (6.5s) -> 31-photo home gallery (10.5s)
         b2_combo = tmp_dir / "beat2-hardware-trio.mp4"

@@ -4,7 +4,7 @@
 > - **Seen at home — inline 12-month strip.** `[■ ■ ■ ■ ■ – ■ ■ ■ ■ ■ ■]` shows every month an item appeared at home directly in chat (`11 of 12 months`). GPS coordinates stay strictly inside `photo-agent`; only `"at home"`, `"at home (session-anchored)"`, `"elsewhere"`, or `"place not recorded"` ever leave the task.
 > - **Room Recall (before or after a loss).** Scans everyday pre-incident room photos to separate listed items from background valuables you forgot (`2 you never listed: Soundbar, Stand mixer`). No inventory needed; `Added without a tick: 0`.
 > - **4-Reply Burglary Fast Lane (`= 4 save prompts`).** Orchestrates all 5 Uliya experts — including a read-only `security-monitor-agent` camera check — re-verifies pre-loss SHA-256 fingerprints (`7 of 7 unchanged`), and saves a ready-to-check claim letter, schedule of loss, evidence index, and police serial list straight into File Manager.
-> - **Adversarial Adjuster Simulator & 365-Day Property OS (v3.6.0, live-verified on `iDX6011 Pro`).** Runs native `ug-filemgr scan-dedupe` to prevent accidental duplicate-receipt double-counting, computes a quote-only **True Net Payout Waterfall** (`£2,199 → £1,500 cap → -£100 excess = £1,400 net / £799 silent gap`), runs **`ug-filemgr mediainfo`** container/EXIF forensics, and extends year-round with **Pre-Trip Away-from-Home Bag Cover Check** (`+£199` over Clause 4.8), **Home-Office Business Equipment Trap** (verbatim Clause 4.9), **Move-In / Move-Out Deposit Shield**, **Background Photobomb Witness** (zero face recognition), **Anti-Lowball Spec-Lock**, **Warranty Expiry Radar**, **Doorstep-to-Vault Delivery Chain** (`topic Package`), and **Ready-to-Sell Provenance Cards**.
+> - **Adversarial Adjuster Simulator & 365-Day Property OS (v3.6.1, installed & live-verified on `iDX6011 Pro`).** Runs native `ug-filemgr scan-dedupe` to prevent accidental duplicate-receipt double-counting, computes a quote-only **True Net Payout Waterfall** (`£2,199 → £1,500 cap → -£100 excess = £1,400 net / £799 silent gap`), runs **`ug-filemgr mediainfo`** container/EXIF forensics, and extends year-round with **Pre-Trip Away-from-Home Bag Cover Check** (`+£199` over Clause 4.8), **Home-Office Business Equipment Trap** (verbatim Clause 4.9), **Move-In / Move-Out Deposit Shield**, **Background Photobomb Witness** (zero face recognition), **Anti-Lowball Spec-Lock**, **Warranty Expiry Radar**, **Doorstep-to-Vault Delivery Chain** (`topic Package`), and **Ready-to-Sell Provenance Cards**.
 
 ---
 
@@ -18,13 +18,13 @@ Walk-through inventory apps demand hours of filming every cupboard. Cloud AI sca
 
 ### Beyond Basic Photo+Receipt Inventories (Why Still Home Stands Apart)
 - **Proves stolen devices that never appeared in a photo (EXIF Ghost-Gear) & rescues background sightings (Photobomb Witness):** Basic inventory skills only scan objects deliberately photographed. Still Home mines raw unstripped NAS EXIF (`camera_model` + `lens_model`) to prove ownership of stolen phones/cameras solely from photos they *took*, AND mines candid family/pet photos for accidental background sightings with **zero face recognition**.
-- **Adversarial Adjuster Simulator + 365-Day Everyday Property OS (v3.6.0):** Goes far beyond disaster-day spreadsheets — runs native `ug-filemgr scan-dedupe` (Duplicate-Claim Fraud Shield) + **True Net Payout Waterfall**, **Pre-Trip Bag Cover Check** (Clause 4.8), **Home-Office Business Trap** (Clause 4.9), **Move-In/Move-Out Deposit Shield**, **Anti-Lowball Spec-Lock** (`ug-filemgr mediainfo`), **Warranty Radar**, and **Ready-to-Sell Provenance Cards**.
+- **Adversarial Adjuster Simulator + 365-Day Everyday Property OS (v3.6.1):** Goes far beyond disaster-day spreadsheets — runs native `ug-filemgr scan-dedupe` (Duplicate-Claim Fraud Shield) + **True Net Payout Waterfall**, **Pre-Trip Bag Cover Check** (Clause 4.8), **Home-Office Business Trap** (Clause 4.9), **Move-In/Move-Out Deposit Shield**, **Anti-Lowball Spec-Lock** (`ug-filemgr mediainfo`), **Warranty Radar**, and **Ready-to-Sell Provenance Cards**.
 - **All 5 of 5 Uliya experts live-verified on `iDX6011 Pro`:** Combines on-device `ug-photo vision-vlm` **Room Recall** (`Added without a tick: 0`), **`security-monitor-agent`** burglary/package checks, `ug-filemgr scan-dedupe` + `mediainfo`, and verified **`knowledge-agent save-text`** writes behind UGOS Pro's real `Ask each time` `[Decline / Allow once]` gate.
 - **Open reproducible verification:** `check-skill.mjs` `static-pass (0/0/0)` across 19 files & 38 catalog-verified actions + 60-second offline scripted harness + 7 cropped real hardware Proof Plates.
 
 ---
 
-## What It Does (v3.6.0 — Verified Live on UGREEN iDX6011 Pro)
+## What It Does (v3.6.1 — Installed & Verified Live on UGREEN iDX6011 Pro)
 
 1. **First Proof + EXIF Ghost-Gear (Reads Only)**
    Ask `"If my home burned tonight, what could I prove? Start with my laptop."` Still Home delivers immediate proof before saving a single byte:
@@ -59,7 +59,7 @@ Walk-through inventory apps demand hours of filming every cupboard. Cloud AI sca
 ## Architecture & Safety (Pure Markdown Uliya Skill)
 
 - **Format:** Pure Markdown (`SKILL.md` + 18 linked `references/`), **100,521 B (`97.7 KiB`) ZIP**, 38 catalog-verified actions across 7 CLIs, zero scripts or binaries.
-- **Official Checker (`check-skill.mjs`, catalog 2.0.0):** **`static-pass` — 0 errors, 0 warnings, 0 info**.
+- **Official Checker (`Uliya Skill Kit v0.8.0`, catalog `2.2.0`):** **`static-pass` — 0 errors, 0 warnings, 0 info, 0 CRLF**.
 - **All 5 Uliya Experts:** `photo-agent`, `file-agent`, `document-agent`, `knowledge-agent`, and `security-monitor-agent`.
 - **Hard Safety Gates:** Ironclad pre-write consent gate (non-consent phrases like `"I don't know"` or `"you choose"` never write); stateless-expert verbatim data passing; POSIX single-quote escaping; prompt-injection defense; zero face/identity/plate recognition; GPS coordinates strictly quarantined inside `photo-agent`; ≤10-file `stat`+`sha256sum` batch cap; off-NAS backup reminder after every save.
 
@@ -73,10 +73,10 @@ All testing uses an open, reproducible synthetic UK Victorian mid-terrace househ
 |---|---|
 | **Hardware & Model** | UGREEN iDX6011 Pro AI NAS (`UGOS Pro 1.21.1.0016`, `Qwen 3.5 35B` 100% on-device local + 3.5 GB Photos AI) |
 | **Static Check (`check-skill.mjs`)** | `static-pass` (`0 errors, 0 warnings, 0 info`) |
-| **Skill Hub & Package** | Published as `10146894/home-inventory-claim-pack` (verified `200 SUCCESS` on `api-us.ugnas.com`); repo package upgraded to **`v3.6.0`** (`100,521 B`, 19 files, 38 actions) |
+| **Skill Hub & Package** | Published & live as `10146894/home-inventory-claim-pack` **`v3.6.1`** (verified `200 SUCCESS` on `api-us.ugnas.com` + **installed natively inside Uliya on `iDX6011 Pro` with `code: 0`**; `100,521 B`, 19 pure-LF files, 38 actions) |
 | **Live Uliya Experts Verified** | **5 of 5 Uliya experts live on hardware:** `photo-agent` (`meta`, `search-screen`, `vision-vlm`), `document-agent` (`qa`, `metadata`), `file-agent` (`sha256sum`, `mkdir`, `scan-dedupe`, `mediainfo`), `knowledge-agent` (`save-text`), `security-monitor-agent` (`cameras`) |
-| **Adversarial Adjuster Red-Team (Live NAS)** | **Verified live (`v3.6.0`):** `ug-filemgr scan-dedupe` (`0` duplicates) + `ug-filemgr mediainfo` (`Aurelle Phone 15 Pro`, `Aurelle 24mm f/1.8`, `1200×900`) + `sha256sum` (`ddae5663...`) + **True Net Payout Waterfall** (`£2,199 → £1,500 cap → -£100 excess = £1,400 net / £799 silent gap`) |
-| **365-Day Pre-Trip & Home-Office Trap (Live NAS)** | **Verified live (`v3.6.0`):** flagged **`+£199` over Clause 4.8** (`£2,000` Away-from-Home cap) + verbatim **Clause 4.9** business-equipment exclusion + 3-line Offline Trip Emergency Card (`read_errors: 0`, `local_only: true`) |
+| **Adversarial Adjuster Red-Team (Live NAS)** | **Verified live (`v3.6.1` installed):** `file-workflow` / `ug-filemgr scan-dedupe` (`0` duplicates) + `ug-filemgr mediainfo` (`Aurelle Phone 15 Pro`, `Kestrel K4`, `1200×900`) + `sha256sum` (`4197824b...`) + **True Net Payout Waterfall** (`£2,199 → £1,500 cap → -£100 excess = £1,400 net / £699 shortfall`) |
+| **365-Day Pre-Trip & Home-Office Trap (Live NAS)** | **Verified live (`v3.6.1`):** flagged **`+£199` over Clause 4.8** (`£2,000` Away-from-Home cap) + verbatim **Clause 4.9** business-equipment exclusion + 3-line Offline Trip Emergency Card (`read_errors: 0`, `local_only: true`) |
 | **Burglary Check (Live NAS)** | **`2m 35s`** (3 experts): extracted policy limits (`£1,500` single-item → **`+£699` over-limit** verdict on `£2,199` laptop), SHA-256 `4197824be213b6c8...`, `ug-surveillance cameras` socket check |
 | **Room Recall `vision-vlm` (Live NAS)** | **`1m 55s`** (2 photos): on-device VLM spotted wristwatch & laptop across `IMG_0002.jpg`/`IMG_0003.jpg` and returned a clean confirmation tick-list with **0 files written** |
 | **EXIF Ghost-Gear (Live NAS)** | **Verified live:** `ug-photo meta` natively returns `camera_model: "Aurelle Phone 15 Pro"`, `lens_model: "Aurelle 24mm f/1.8"`, `create_timestamp` |
