@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
-"""Generate Still Home v3.4.0 Final Round Proposal PDF (A4 Swiss Hardware Manual via Headless Chrome).
-
-Drop measured Testing-Day numbers into MEASURED below and run: python build_proposal_pdf.py
-"""
+"""Generate Still Home v3.6.1 Final Round Proposal PDF (A4 Swiss Hardware Manual via Headless Chrome)."""
 from pathlib import Path
 from design_system import HERE, font_face_css, TOKENS_CSS, photo_uri, render_month_strip, render_html_to_pdf
 
-OUT = HERE / "home-inventory-claim-pack-proposal-v360.pdf"
+OUT = HERE / "home-inventory-claim-pack-proposal-v361.pdf"
 
 LIVE = '<span class="led led-ok-day" style="margin-right:5px"></span><b style="color:#1D6F42">LIVE</b> '
 
@@ -72,7 +69,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
   <div class="mono" style="text-align:right;font-size:7.3pt;color:#43454B;line-height:1.45;white-space:nowrap">
     <div><b>home-inventory-claim-pack</b> v3.6.1</div>
     <div>iDX6011 Pro · Qwen 3.5 35B Local · 5/5 Live</div>
-    <div>Pure Markdown ZIP (98.3 KB) · 38 Actions · 0/0/0</div>
+    <div>Pure Markdown ZIP (100,521 B · 98.2 KiB) · 38 Actions · 0/0/0</div>
   </div>
 </div>
 
@@ -80,7 +77,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
   <div class="kpi"><div class="v">£12,584.92</div><div class="k mono">Provable tonight · synthetic</div></div>
   <div class="kpi"><div class="v" style="color:#D9381E">£4,598</div><div class="k mono">Exposed clause 4.2 · synthetic</div></div>
   <div class="kpi"><div class="v">5 / 5</div><div class="k mono">Uliya experts orchestrated</div></div>
-  <div class="kpi"><div class="v">862 / 862</div><div class="k mono">Scorer checks (7 dates)</div></div>
+  <div class="kpi"><div class="v" style="color:#1D6F42">0 / 0 / 0</div><div class="k mono">Skill Kit v0.8.0 (Cat. 2.2.0)</div></div>
 </div>
 
 <div class="sec">
@@ -153,16 +150,16 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
 
 <div class="hdr">
   <div>
-    <div class="mono" style="font-size:7.5pt;letter-spacing:.12em;color:#6D7077">STILL HOME v3.6.0 // ARCHITECTURE, NAS FIT &amp; LIVE iDX6011 PRO VALIDATION</div>
+    <div class="mono" style="font-size:7.5pt;letter-spacing:.12em;color:#6D7077">STILL HOME v3.6.1 // ARCHITECTURE, NAS FIT &amp; LIVE iDX6011 PRO VALIDATION</div>
     <div style="font-size:15pt;font-weight:700;letter-spacing:-.02em;margin-top:2px">5-Expert Orchestration &amp; Live iDX6011 Pro Hardware Validation</div>
   </div>
   <div class="mono" style="font-size:7.5pt;color:#6D7077">PAGE 02 / 02</div>
 </div>
 
 <div class="sec">
-  <div class="sh mono"><span>04 // ALL 5 ULIYA EXPERTS ORCHESTRATED (PURE MARKDOWN · CATALOG 2.0.0)</span><span>0 SCRIPTS · 0 EXTERNAL APIS</span></div>
+  <div class="sh mono"><span>04 // ALL 5 ULIYA EXPERTS ORCHESTRATED (PURE MARKDOWN · CATALOG 2.2.0)</span><span>0 SCRIPTS · 0 EXTERNAL APIS</span></div>
   <table>
-    <thead><tr><th style="width:24%">Uliya Expert</th><th style="width:32%">Catalog 2.0.0 Actions Used</th><th>Role &amp; Privacy Boundary in Still Home</th></tr></thead>
+    <thead><tr><th style="width:24%">Uliya Expert</th><th style="width:32%">Catalog 2.2.0 Actions Used</th><th>Role &amp; Privacy Boundary in Still Home</th></tr></thead>
     <tbody>
       <tr><td class="mono"><b>photo-agent</b></td><td class="mono">health, object-albums, search-picture, search-screen, meta, vision-vlm, vision-ocr</td><td>Finds items &amp; room scenes, extracts unstripped Make/Model/LensModel for EXIF Ghost-Gear, performs ±15 min session anchoring, and quarantines all GPS coordinates inside the sub-agent.</td></tr>
       <tr><td class="mono"><b>file-agent</b></td><td class="mono">get-user-dir, ls, find, cat, stat, sha256sum, scan-dedupe, mediainfo, mkdir, cpmv</td><td>Discovers receipts/policies, collapses duplicate receipts (<span class="mono">scan-dedupe</span>), reads EXIF/container telemetry (<span class="mono">mediainfo</span>), builds &amp; diffs SHA-256 integrity baselines (≤10 paths/batch). Originals untouched.</td></tr>
@@ -193,7 +190,7 @@ tr:nth-child(even) td {{ background:#F9F8F5; }}
     <thead><tr><th style="width:32%">Verification Metric</th><th>Measured Live on iDX6011 Pro &amp; Open Synthetic Benchmark</th></tr></thead>
     <tbody>
       <tr><td class="mono">Hardware &amp; Model Mode</td><td>{MEASURED['hardware']} · {MEASURED['model_mode']}</td></tr>
-      <tr><td class="mono">Static Check &amp; Skill Hub</td><td><b>static-pass</b> (0/0/0, 19 files, 38 actions) · Published <span class="mono">10146894/home-inventory-claim-pack</span> (98.3 KB)</td></tr>
+      <tr><td class="mono">Static Check &amp; Skill Hub</td><td><b>static-pass</b> (Kit v0.8.0 · 0/0/0, 19 pure-LF files, 38 actions) · Published &amp; <b>natively installed live in Uliya</b> (<span class="mono">10146894/home-inventory-claim-pack</span> v3.6.1 · 98.2 KiB)</td></tr>
       <tr><td class="mono">Uliya Experts Verified</td><td>{MEASURED['experts_live']}</td></tr>
       <tr><td class="mono">Measured On-Device Timings</td><td>{MEASURED['live_timings']}</td></tr>
       <tr><td class="mono">Adjuster Red-Team (v3.6.1)</td><td>{MEASURED['redteam']}</td></tr>

@@ -345,19 +345,92 @@ def render_beat(beat_cfg: dict, tmp_dir: Path, idx: int) -> tuple[Path, float]:
     return out_clip, target_dur
 
 
-def make_two_part_xfade(tmp_dir: Path, name: str, img_a: Path, dur_a: float, img_b: Path, dur_b: float) -> Path:
-    """Crossfade two 1080p still plates cleanly into a single seamless video clip."""
+def make_live_uliya_frame_png(dst: Path, badge: str, title: str, sub: str, accent: str = "#E5942E"):
+    """Render a 1920x1080 Leica Darkroom obsidian frame with a transparent 1760x920 viewport for live Uliya recordings."""
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    {font_face_css()}
+    {TOKENS_CSS}
+    html, body {{ width:{W}px; height:{H}px; overflow:hidden; background:transparent; position:relative; }}
+    .top {{ position:absolute; left:0; right:0; top:0; height:104px; background:#0E0F11; border-bottom:1px solid #2A2D34;
+            padding:18px 48px 14px; display:flex; justify-content:space-between; align-items:flex-end; }}
+    .bot {{ position:absolute; left:0; right:0; bottom:0; height:24px; background:#0E0F11; border-top:1px solid #2A2D34; }}
+    .side-l {{ position:absolute; left:0; top:104px; bottom:24px; width:160px; background:#0E0F11; border-right:1px solid #2A2D34; }}
+    .side-r {{ position:absolute; right:0; top:104px; bottom:24px; width:160px; background:#0E0F11; border-left:1px solid #2A2D34; }}
+    </style></head><body>
+    <div class="top">
+      <div>
+        <div class="mono" style="font-size:14px;color:{accent};letter-spacing:.12em">● {badge}</div>
+        <div style="font-size:28px;font-weight:750;letter-spacing:-.02em;color:#F2F0EB;margin-top:4px">{title}</div>
+      </div>
+      <div class="mono" style="text-align:right;font-size:13px;color:#9DA1AA;line-height:1.45">
+        UGREEN iDX6011 PRO · INSTALLED v3.6.1<br>{sub}
+      </div>
+    </div>
+    <div class="side-l"></div><div class="side-r"></div><div class="bot"></div>
+    </body></html>"""
+    render_html_to_png(html, dst, W, H, transparent=True, scale=1)
+
+
+def make_live_uliya_clip(tmp_dir: Path, name: str, src_mp4: Path, segments: list[tuple[float, float, float]],
+                         badge: str, title: str, sub: str, accent: str = "#E5942E",
+                         redact_boxes: list[tuple[int, int, int, int, str]] | None = None) -> Path:
+    """Extract, center-crop, speed-ramp, redact, and Leica-frame live 1080p Uliya clips."""
+    frame_png = tmp_dir / f"{name}-frame.png"
+    make_live_uliya_frame_png(frame_png, badge, title, sub, accent)
+    parts = []
+    for si, (t0, t1, target_d) in enumerate(segments):
+        part = tmp_dir / f"{name}-p{si}.mp4"
+        raw_d = max(t1 - t0, 0.2)
+        pts_scale = target_d / raw_d
+        # Center-crop Uliya active chat pane (x=540..1540, y=58..1050 -> 1000x992) and fit cleanly inside 1600x952 viewport
+        drawboxes = ""
+        if redact_boxes:
+            for rx, ry, rw, rh, col in redact_boxes:
+                drawboxes += f",drawbox=x={rx}:y={ry}:w={rw}:h={rh}:color={col}:t=fill"
+        vf = (
+            f"setpts={pts_scale:.5f}*(PTS-STARTPTS),"
+            f"crop=1000:992:540:58{drawboxes},"
+            f"scale=1600:952:force_original_aspect_ratio=decrease,"
+            f"pad=1920:1080:(1920-iw)/2:104+(952-ih)/2:color=#FFFFFF,"
+            f"fps={FPS},format=rgba"
+        )
+        cmd = [
+            FFMPEG, "-y",
+            "-ss", f"{t0:.2f}", "-t", f"{raw_d:.2f}", "-i", str(src_mp4),
+            "-loop", "1", "-t", f"{target_d:.2f}", "-i", str(frame_png),
+            "-filter_complex", f"[0:v]{vf}[bg];[1:v]format=rgba[fr];[bg][fr]overlay=0:0,format=yuv420p[v]",
+            "-map", "[v]", "-an", "-t", f"{target_d:.2f}",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(FPS),
+            str(part),
+        ]
+        subprocess.run(cmd, check=True, capture_output=True)
+        parts.append(part)
+    if len(parts) == 1:
+        return parts[0]
+    out = tmp_dir / f"{name}.mp4"
+    lst = tmp_dir / f"{name}.txt"
+    lst.write_text("\n".join(f"file '{p.as_posix()}'" for p in parts), encoding="utf-8")
+    subprocess.run([FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)], check=True, capture_output=True)
+    return out
+
+
+def make_two_part_xfade(tmp_dir: Path, name: str, src_a: Path, dur_a: float, src_b: Path, dur_b: float, zoom_a: float = 1.0) -> Path:
+    """Crossfade two 1080p clips or still plates cleanly into a single seamless video clip."""
     out = tmp_dir / f"{name}.mp4"
     fade = 0.6
     offset = max(dur_a - fade, 0.5)
+    a_is_img = src_a.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
+    b_is_img = src_b.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
+    in_a = ["-loop", "1", "-t", f"{dur_a:.2f}", "-i", str(src_a)] if a_is_img else ["-i", str(src_a)]
+    in_b = ["-loop", "1", "-t", f"{dur_b:.2f}", "-i", str(src_b)] if b_is_img else ["-i", str(src_b)]
+    if a_is_img and zoom_a > 1.0:
+        fa = f"[0:v]scale=2200:-2,zoompan=z='min(zoom+0.0005,{zoom_a:.3f})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(round(dur_a * FPS))}:s={W}x{H}:fps={FPS},format=yuv420p[a]"
+    else:
+        fa = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},trim=0:{dur_a:.2f},setpts=PTS-STARTPTS,format=yuv420p[a]"
+    fb = f"[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},trim=0:{dur_b:.2f},setpts=PTS-STARTPTS,format=yuv420p[b]"
     cmd = [
-        FFMPEG, "-y",
-        "-loop", "1", "-t", f"{dur_a:.2f}", "-i", str(img_a),
-        "-loop", "1", "-t", f"{dur_b:.2f}", "-i", str(img_b),
-        "-filter_complex",
-        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[a];"
-        f"[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=#0E0F11,fps={FPS},format=yuv420p[b];"
-        f"[a][b]xfade=transition=fade:duration={fade:.2f}:offset={offset:.2f},format=yuv420p[v]",
+        FFMPEG, "-y", *in_a, *in_b,
+        "-filter_complex", f"{fa};{fb};[a][b]xfade=transition=fade:duration={fade:.2f}:offset={offset:.2f},format=yuv420p[v]",
         "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-r", str(FPS),
         str(out),
     ]
@@ -421,15 +494,70 @@ def build_dry_run_manifest(tmp_dir: Path, browser_clip: Path | None) -> list[dic
     else:
         hw_src = hw_cap if hw_cap.exists() else (gal / "gallery-1-tonight-check.png" if (gal / "gallery-1-tonight-check.png").exists() else pb / "scenes" / "rr0202.jpg")
 
-    # Beat 3: Laptop photo (15.5s) -> EXIF Ghost-Gear & 12-month matrix (gallery-4-proof-forensics.png, 12.5s)
-    b3_src = make_two_part_xfade(tmp_dir, "beat3-laptop-plus-exif", pb / "item-laptop.jpg", 15.5, gal / "gallery-4-proof-forensics.png", 13.0) if (gal / "gallery-4-proof-forensics.png").exists() else pb / "item-laptop.jpg"
-    # Beat 4: Live Adjuster Red-Team (plate-05, 16.5s) -> Live Pre-Trip & Home-Office Trap (plate-06, 11.5s)
-    b4_src = make_two_part_xfade(tmp_dir, "beat4-redteam-plus-pretrip", plates_dir / "plate-05-adjuster-redteam-v360.png", 16.5, plates_dir / "plate-06-pretrip-homeoffice-v360.png", 11.5) if (plates_dir / "plate-06-pretrip-homeoffice-v360.png").exists() else plates_dir / "plate-05-adjuster-redteam-v360.png"
-    # Beat 5: Live Zero-Trust Gate (plate-03, 12.5s) -> Live SHA-256 Verified Save (plate-04, 10.0s)
-    b5_src = make_two_part_xfade(tmp_dir, "beat5-gate-plus-sha256", plates_dir / "plate-03-zero-trust-write-gate.png", 12.5, plates_dir / "plate-04-knowledge-save-text.png", 10.0) if (plates_dir / "plate-04-knowledge-save-text.png").exists() else plates_dir / "plate-03-zero-trust-write-gate.png"
-    # Beat 6: Live 3-Expert Burglary Check (plate-01, 10.5s) -> 3-File Sealed Claim Pack Manifest (gallery-3, 11.5s)
-    b6_src = make_two_part_xfade(tmp_dir, "beat6-burglary-plus-files", plates_dir / "plate-01-burglary-fast-lane.png", 10.5, gal / "gallery-3-burglary-fast-lane.png", 11.5) if (gal / "gallery-3-burglary-fast-lane.png").exists() else plates_dir / "plate-01-burglary-fast-lane.png"
-    rr_src = plates_dir / "plate-02-room-recall-vlm.png" if (plates_dir / "plate-02-room-recall-vlm.png").exists() else pb / "scenes" / "rr0203.jpg"
+    cap_dir = HERE.parent.parent.parent / "testing-day-2026-12-02" / "captures"
+    live_01 = cap_dir / "v361-live-01-tonight-waterfall.mp4"
+    live_02 = cap_dir / "v361-live-02-burglary-allow-once.mp4"
+    live_03 = cap_dir / "v361-live-03-room-recall.mp4"
+
+    # Beat 3: Laptop photo (gentle 1.04x push-in, 15.0s) -> EXIF Ghost-Gear & 12-month matrix (12.8s)
+    b3_src = make_two_part_xfade(tmp_dir, "beat3-laptop-plus-exif", pb / "item-laptop.jpg", 15.0, gal / "gallery-4-proof-forensics.png", 12.8, zoom_a=1.04) if (gal / "gallery-4-proof-forensics.png").exists() else pb / "item-laptop.jpg"
+
+    # Beat 4: LIVE Installed v3.6.1 Adjuster Red-Team + Net Payout Waterfall streaming (17.0s) -> Pre-Trip & Home-Office Trap (10.4s)
+    if live_01.exists():
+        b4_live = make_live_uliya_clip(
+            tmp_dir, "b4-live-waterfall", live_01,
+            [(522.0, 557.0, 17.0)],
+            "LIVE HARDWARE // INSTALLED v3.6.1 ADJUSTER WATERFALL",
+            "Duplicate Guard + EXIF Check + True Net Payout Waterfall",
+            "QWEN 3.5 35B LOCAL · £2,199 -> £1,500 CAP -> -£100 = £1,400 NET",
+            "#D9381E",
+        )
+        b4_src = make_two_part_xfade(tmp_dir, "beat4-live-plus-pretrip", b4_live, 17.0, plates_dir / "plate-06-pretrip-homeoffice-v360.png", 10.4)
+    else:
+        b4_src = make_two_part_xfade(tmp_dir, "beat4-redteam-plus-pretrip", plates_dir / "plate-05-adjuster-redteam-v360.png", 16.5, plates_dir / "plate-06-pretrip-homeoffice-v360.png", 11.5)
+
+    # Beat 5: HERO LIVE [Allow once] Zero-Trust Write Gate clicked in real-time (13.5s) -> SHA-256 Verified Save (8.7s)
+    if live_02.exists():
+        b5_live = make_live_uliya_clip(
+            tmp_dir, "b5-live-allow-once", live_02,
+            [(396.0, 404.0, 8.0), (426.0, 431.5, 5.5)],
+            "LIVE HARDWARE // ZERO-TRUST WRITE GATE (1x REAL-TIME)",
+            "Every Write Pauses for Explicit [Decline] / [Allow once]",
+            "UGOS PRO ASK EACH TIME · CLICKED LIVE ON iDX6011 PRO",
+            "#34A867",
+            redact_boxes=[(200, 765, 170, 24, "#FFFFFF")],
+        )
+        b5_src = make_two_part_xfade(tmp_dir, "beat5-live-gate-plus-sha256", b5_live, 13.5, plates_dir / "plate-04-knowledge-save-text.png", 8.7)
+    else:
+        b5_src = make_two_part_xfade(tmp_dir, "beat5-gate-plus-sha256", plates_dir / "plate-03-zero-trust-write-gate.png", 12.5, plates_dir / "plate-04-knowledge-save-text.png", 10.0)
+
+    # Beat 6: LIVE Burglary Fast Lane (SHA-256 + Cameras + Skill Load, 10.5s) -> 3-File Claim Pack Manifest (10.8s)
+    if live_02.exists():
+        b6_live = make_live_uliya_clip(
+            tmp_dir, "b6-live-burglary", live_02,
+            [(20.0, 140.0, 10.5)],
+            "LIVE HARDWARE // BURGLARY FAST LANE (INSTALLED v3.6.1)",
+            "Receipt SHA-256 Verification + Camera Check + Claim Drafting",
+            "5 OF 5 ULIYA EXPERTS · ZERO CLOUD UPLOADS",
+            "#E5942E",
+        )
+        b6_src = make_two_part_xfade(tmp_dir, "beat6-live-burglary-plus-files", b6_live, 10.5, gal / "gallery-3-burglary-fast-lane.png", 10.8)
+    else:
+        b6_src = make_two_part_xfade(tmp_dir, "beat6-burglary-plus-files", plates_dir / "plate-01-burglary-fast-lane.png", 10.5, gal / "gallery-3-burglary-fast-lane.png", 11.5)
+
+    # Beat 7: HYBRID LIVE Room Recall vision-vlm running (8.5s) -> plate-02 laptop & watch tick-list (11.7s, 100% VO continuity!)
+    if live_03.exists():
+        b7_live = make_live_uliya_clip(
+            tmp_dir, "b7-live-vlm", live_03,
+            [(35.0, 150.0, 8.5)],
+            "LIVE HARDWARE // ON-DEVICE VISION-VLM ROOM RECALL",
+            "Loading home-inventory-claim-pack -> photo-agent vision-vlm",
+            "100% LOCAL ON iDX6011 PRO · NOTHING ADDED WITHOUT A TICK",
+            "#E5942E",
+        )
+        rr_src = make_two_part_xfade(tmp_dir, "beat7-live-vlm-plus-plate", b7_live, 8.5, plates_dir / "plate-02-room-recall-vlm.png", 11.7)
+    else:
+        rr_src = plates_dir / "plate-02-room-recall-vlm.png" if (plates_dir / "plate-02-room-recall-vlm.png").exists() else pb / "scenes" / "rr0203.jpg"
     return [
         {"audio": VO_DIR / "beat-01-hook.mp3", "source": pb / "scenes" / "rr0201.jpg", "zoom": 1.0, "fill_crop": True, "hud_fade_in": 5.2,
          "badge": "01 // ROOM RECALL · UNLISTED ITEM SPOTTED", "accent": "#D9381E",

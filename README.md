@@ -1,23 +1,26 @@
 # Still Home — Home Inventory & Claim Pack
 
-**Privacy-first Uliya Skill for UGREEN AI NAS (`home-inventory-claim-pack` · `v3.6.1`).**  
-Proves what you own from the photos, unstripped camera EXIF, receipts, bank statements, and policy PDFs already on your NAS — exposing underinsured gaps tonight, red-teaming your claim with an **Adversarial Adjuster Simulator** (`scan-dedupe` + True Net Payout Waterfall), protecting you 365 days a year (**Pre-Trip Bag Cover Check**, **Home-Office Business Trap**, **Move-In/Move-Out Deposit Shield**, **Background Photobomb Witness**, **Warranty Radar**), and building a **SHA-256 sealed 3-file claim pack** in 4 calm replies after burglary, fire, or flood.
+**Privacy-first Uliya Skill for UGREEN AI NAS (`10146894/home-inventory-claim-pack` · `v3.6.1`).**  
+Proves what you own from the photos, unstripped camera EXIF, receipts, and policy PDFs already on your NAS — exposing underinsured policy limits tonight, running an **Adversarial Adjuster Waterfall** (`£2,199 → £1,500 cap → -£100 excess = £1,400 net`), and building a **SHA-256 sealed 3-file claim pack** after burglary, fire, or flood.
 
-> **100% on-device with zero cloud uploads when UGOS is set to a local model (such as `Qwen 3.5 35B`); Still Home makes zero external calls itself.**  
-> **UGREEN Hackathon 2026 on AI NAS — Final Round** · **5 of 5 Uliya experts live-verified** + **native Skill Hub install verified live (`code: 0`)** on real **UGREEN iDX6011 Pro** (`UGOS Pro` · `Qwen 3.5 35B` local) · `Uliya Skill Kit v0.8.0`: `static-pass (0/0/0, catalog 2.2.0, pure LF)` across **19 files & 38 catalog-verified actions** · Skill Hub: `10146894/home-inventory-claim-pack` (`v3.6.1` published & live: `100,521 B`).
+> **100% on-device with zero cloud uploads** (`Qwen 3.5 35B` local) · **5 of 5 Uliya experts live-verified** + **native Skill Hub install live on `iDX6011 Pro`** · `Uliya Skill Kit v0.8.0`: `static-pass (0/0/0, catalog 2.2.0, pure LF)` · `100,521 B (98.2 KiB)`.
 
 ![Still Home Live iDX6011 Pro Hero Proof](docs/proof-plates/hero-composite-idx6011.png)
 
 ---
 
-## What to Type First in Uliya
+## What to Type First in Uliya (Judge Quick-Start)
 
 **Read-only by default. Your original photos, receipts, and documents are never deleted, moved, or altered.** Every file write pauses on UGOS Pro's native `Ask each time` `[Decline / Allow once]` gate.
 
-- **Morning after a burglary?** *(Works even with no prior inventory)*  
-  > `"We were burgled last night. The laptop, wristwatch, and games console were taken."`
-- **Quiet evening (Tonight Check, 0 writes)?**  
-  > `"If my home burned tonight, what could I prove? Start with my laptop."`
+1. **Install from UGREEN Skill Hub (verified live on `iDX6011 Pro`):**
+   > `"Please install 10146894/home-inventory-claim-pack"`
+2. **Run a Tonight Check + Adjuster Waterfall (deterministic Smart Task Agent trigger):**
+   > `"Load home-inventory-claim-pack, then scan my NAS Photos and Documents under /home/<your-user> to check proof for my laptop, EXIF camera metadata, duplicate receipts, and my insurance policy single-item limit."`
+3. **Morning after a burglary? (Works even with no prior inventory):**
+   > `"Load home-inventory-claim-pack for a Burglary Fast Lane claim pack on /home/<your-user>: my laptop was stolen last night."`
+
+> **Live `iDX6011 Pro` Calibration Note:** On UGOS Pro (`Qwen 3.5 35B` local), purely hypothetical questions (e.g., *"If my home burned tonight..."*) can be intercepted by Uliya's pre-router as general Q&A before reaching Smart Task Agent (`claw`). Starting with a concrete NAS action or `Load home-inventory-claim-pack` (with `/home/<your-user>` on builds without `get-user-dir`) guarantees 100% first-try Skill execution.
 
 ---
 
@@ -79,9 +82,9 @@ All **5 of 5 Uliya experts** orchestrated by `Still Home` were probed and verifi
 | :---: | :---: |
 | ![Live Adjuster Red-Team Proof Plate](docs/proof-plates/plate-05-adjuster-redteam-v360.png) | ![Live Pre-Trip & Home-Office Trap Proof Plate](docs/proof-plates/plate-06-pretrip-homeoffice-v360.png) |
 
-| Native Skill Hub Install Live on `iDX6011 Pro` (`10146894/home-inventory-claim-pack` `v3.6.1` · `code: 0`) |
-| :---: |
-| ![Native Skill Hub Install Proof Plate](docs/proof-plates/plate-07-skill-hub-install-v361.png) |
+| Native Skill Hub Install Live on `iDX6011 Pro` (`v3.6.1`) | Installed `v3.6.1` Multi-Expert Run (EXIF + Dedupe + Waterfall) |
+| :---: | :---: |
+| ![Native Skill Hub Install Proof Plate](docs/proof-plates/plate-07-skill-hub-install-v361.png) | ![Installed v3.6.1 Multi-Expert Waterfall](docs/proof-plates/plate-08-live-waterfall-v361.png) |
 
 <details>
 <summary><b>Audit Drawer: Raw Uncropped 1920×1080 UGOS Pro Captures</b></summary>
@@ -94,8 +97,8 @@ All **5 of 5 Uliya experts** orchestrated by `Still Home` were probed and verifi
 - [08-forensics-metadata-live-1080p.png](docs/hardware-captures/08-forensics-metadata-live-1080p.png) — Raw 1080p PDF metadata hygiene (`~50s`)
 - [09-save-permission-prompt-1080p.png](docs/hardware-captures/09-save-permission-prompt-1080p.png) — Raw 1080p `Ask each time` permission prompt
 - [10-knowledge-save-text-live-1080p.png](docs/hardware-captures/10-knowledge-save-text-live-1080p.png) — Raw 1080p `knowledge-agent save-text` verified write
-- [12-v360-adjuster-redteam-live-1080p.png](docs/hardware-captures/12-v360-adjuster-redteam-live-1080p.png) — Raw 1080p v3.6.0 Adversarial Adjuster Red-Team (`scan-dedupe` + `mediainfo` + Waterfall)
-- [13-v360-pretrip-homeoffice-live-1080p.png](docs/hardware-captures/13-v360-pretrip-homeoffice-live-1080p.png) — Raw 1080p v3.6.0 Pre-Trip Away-from-Home & Home-Office Business Trap (Clauses 4.8 & 4.9)
+- [12-v360-adjuster-redteam-live-1080p.png](docs/hardware-captures/12-v360-adjuster-redteam-live-1080p.png) — Raw 1080p Adversarial Adjuster Red-Team (`scan-dedupe` + `mediainfo` + Waterfall)
+- [13-v360-pretrip-homeoffice-live-1080p.png](docs/hardware-captures/13-v360-pretrip-homeoffice-live-1080p.png) — Raw 1080p Pre-Trip Away-from-Home & Home-Office Business Trap (Clauses 4.8 & 4.9)
 
 </details>
 
@@ -128,8 +131,8 @@ python run.py --scenario injection --scripted  # PASS: prompt-injection blocked 
 | :--- | :--- |
 | **Skill Entrypoint (`v3.6.1`)** | [`build-v331/home-inventory-claim-pack/SKILL.md`](build-v331/home-inventory-claim-pack/SKILL.md) |
 | **Live Hardware Capability Map** | [`build-v331/home-inventory-claim-pack/references/capability-map.md`](build-v331/home-inventory-claim-pack/references/capability-map.md) |
-| **Packaged Uliya Skill ZIP (`100,521 B`)** | [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) |
-| **2-Page A4 Proposal PDF (`v3.6.1`)** | [`build-v331/round2-docs/home-inventory-claim-pack-proposal-v360.pdf`](build-v331/round2-docs/home-inventory-claim-pack-proposal-v360.pdf) |
+| **Packaged Uliya Skill ZIP (`100,521 B · 98.2 KiB`)** | [`build-v331/home-inventory-claim-pack.zip`](build-v331/home-inventory-claim-pack.zip) |
+| **2-Page A4 Proposal PDF (`v3.6.1`)** | [`build-v331/round2-docs/home-inventory-claim-pack-proposal-v361.pdf`](build-v331/round2-docs/home-inventory-claim-pack-proposal-v361.pdf) |
 | **Offline Mock-NAS Harness** | [`build-v331/harness/`](build-v331/harness/) |
 | **Cropped Hardware Proof Plates** | [`docs/proof-plates/`](docs/proof-plates/) |
 
